@@ -316,6 +316,15 @@ local BlueArchiveCharacter = {
 			leftEye = "NORMAL";
 			mouth = "CLOSED";
 		};
+
+		callbacks = {
+			onAfterModelCopy = function ()
+				for _, modelPart in ipairs({ModelAlias.alias.head_block_avatar.head.HairTails.RightBackHairTail, ModelAlias.alias.head_block_avatar.head.HairTails.LeftBackHairTail}) do
+					modelPart:setScale(1, 0.65, 1)
+				end
+				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(-45, 0, 0)
+			end;
+		};
 	};
 
 	portrait = {
