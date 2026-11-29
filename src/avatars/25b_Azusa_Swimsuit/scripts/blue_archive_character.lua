@@ -1,17 +1,40 @@
+---右目のテクスチャの列挙型
+---@alias Character25a.RightEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "CLOSED2" # 閉じた目2
+---| "UNEQUAL" # 不等号目
+
+---左目のテクスチャの列挙型
+---@alias Character25b.LeftEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "CENTER" # 少し反対側を見る目
+---| "CLOSED2" # 閉じた目2
+---| "UNEQUAL" # 不等号目
+
 ---口のテクスチャの列挙型
----@alias Character00a.MouthTextures
----| "PLUSHIE" # 頭ブロックモデル用の口(他の口に置換可)
+---@alias Character25b.MouthTextures
+---| "CLOSED" # 閉じた口
+---| "CLOSED2" # 閉じた口2
+---| "SMALL" # 小さく開いている口
+---| "SHOCK" # 驚いた口
+---| "ANXIOUS" # への口
 
----@class (exact) Character00a : BlueArchiveCharacter キャラクターシート
+---@class (exact) Character25b : BlueArchiveCharacter キャラクターシート
 
----@type Character00a
+---@type Character25b
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "00a_Base";
+		avatarName = "25a_Azusa";
 
 		birth = {
-			month = 1;
-			day = 1;
+			month = 12;
+			day = 26;
 		};
 	};
 
@@ -21,6 +44,8 @@ local BlueArchiveCharacter = {
 			SURPRISED = vectors.vec2(2, 0); --必須
 			TIRED = vectors.vec2(3, 0); --必須
 			CLOSED = vectors.vec2(4, 0); --必須
+			CENTER = vectors.vec2(6, 0);
+			UNEQUAL = vectors.vec2(7, 0);
 		};
 
 		leftEye = {
@@ -28,10 +53,16 @@ local BlueArchiveCharacter = {
 			SURPRISED = vectors.vec2(1, 0); --必須
 			TIRED = vectors.vec2(2, 0); --必須
 			CLOSED = vectors.vec2(3, 0); --必須
+			CENTER = vectors.vec2(4, 0);
+			UNEQUAL = vectors.vec2(6, 0);
 		};
 
 		mouth = {
-			PLUSHIE = vectors.vec2(0, 0);
+			CLOSED = vectors.vec2(0, 0);
+			CLOSED2 = vectors.vec2(1, 0);
+			SMALL = vectors.vec2(2, 0);
+			SHOCK = vectors.vec2(3, 0);
+			ANXIOUS = vectors.vec2(4, 0);
 		};
 	};
 
@@ -116,14 +147,31 @@ local BlueArchiveCharacter = {
 
 						self.exSkill.primary.isInitialized = true
 					end
+
+					FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 9)
 				end;
 
-				onAnimationTick = function (self, tick)
-					if tick == 730 then
-						for _, modelName in ipairs(self.exSkill.primary.animations) do
-							animations["models."..modelName]["ex_skill_1"]:pause()
-						end
+				onAnimationTick = function (_, tick)
+					if tick == 9 then
+						FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED2", 2)
+					elseif tick == 11 then
+						FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 15)
+					elseif tick == 26 then
+						FaceParts:setEmotion("CENTER", "NORMAL", "SMALL", 11)
+					elseif tick == 37 then
+						FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED2", 2)
+					elseif tick == 39 then
+						ModelAlias.alias.avatar.head.FaceLayer:setVisible(true)
+						FaceParts:setEmotion("NORMAL", "NORMAL", "SHOCK", 12)
+					elseif tick == 51 then
+						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "ANXIOUS", 11)
+					elseif tick == 62 then
+						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 51)
 					end
+				end;
+
+				onPostAnimation = function ()
+					ModelAlias.alias.avatar.head.FaceLayer:setVisible(false)
 				end;
 			};
 
@@ -149,7 +197,7 @@ local BlueArchiveCharacter = {
 		emotion = {
 			rightEye = "NORMAL";
 			leftEye = "NORMAL";
-			mouth = "PLUSHIE";
+			mouth = "CLOSED";
 		};
 	};
 
