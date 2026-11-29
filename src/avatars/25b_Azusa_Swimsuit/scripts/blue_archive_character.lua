@@ -343,7 +343,33 @@ local BlueArchiveCharacter = {
 	};
 
 	deathAnimation = {
+		callbacks = {
+			onPhase1 = function ()
+				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTails.RightFrontHairTail, ModelAlias.alias.dummy_avatar.head.HairTails.LeftFrontHairTail}) do
+					modelPart:setRot(30, 0, 0)
+				end
+				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTails.RightBackHairTail, ModelAlias.alias.dummy_avatar.head.HairTails.LeftBackHairTail}) do
+					modelPart:setRot(20, 0, 0)
+				end
+				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-35, 0, 0)
+				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, 0, -20)
+				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 0, 20)
+				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(-55, 0, 0)
+			end;
 
+			onPhase2 = function ()
+				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTails.RightFrontHairTail, ModelAlias.alias.dummy_avatar.head.HairTails.LeftFrontHairTail}) do
+					modelPart:setRot(-15, 0, 0)
+				end
+				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTails.RightBackHairTail, ModelAlias.alias.dummy_avatar.head.HairTails.LeftBackHairTail}) do
+					modelPart:setRot(-17.5, 0, 0)
+				end
+				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-10, 0, -15)
+				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, -90, 0)
+				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 50, 0)
+				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(-10, 0, 0)
+			end;
+		};
 	};
 
 	actionWheelConfig = {
