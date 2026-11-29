@@ -300,6 +300,17 @@ local BlueArchiveCharacter = {
 
 	costume = {
 		isAltCostumeEnabled = false;
+
+		callbacks = {
+			onArmorChange = function (_, parts, isVisible)
+				if parts == "CHEST_PLATE" then
+					ModelAlias.alias.avatar.body.Hairs.FrontHair:setPos(0, 0, isVisible and -1 or 0)
+					ModelAlias.alias.avatar.body.Hairs.BackHair:setPos(0, 0, isVisible and 1 or 0)
+				elseif parts == "LEGGINGS" then
+					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
+				end
+			end;
+		};
 	};
 
 	bubble = {
@@ -776,25 +787,25 @@ local BlueArchiveCharacter = {
 				x = {
 					vertical = {
 						min = -150;
-						neutral = -15;
-						max = -15;
+						neutral = -10;
+						max = -10;
 
 						bodyX = {
 							multiplayer = -80;
 							min = -90;
-							max = -15;
+							max = -10;
 						};
 
 						bodyY = {
 							multiplayer = 80;
 							min = -150;
-							max = -15;
+							max = -10;
 						};
 
 						bodyRot = {
 							multiplayer = 0.05;
 							min = -90;
-							max = -15;
+							max = -10;
 						};
 					};
 
