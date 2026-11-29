@@ -2022,6 +2022,48 @@
 			},
 			"type": "cube",
 			"uuid": "bd78f3d2-c088-8177-0919-86916b1d6e53"
+		},
+		{
+			"name": "Transition",
+			"box_uv": false,
+			"render_order": "default",
+			"locked": false,
+			"export": true,
+			"scope": 0,
+			"allow_mirror_modeling": true,
+			"from": [-0.5, -0.5, 0],
+			"to": [0.5, 0.5, 0],
+			"autouv": 0,
+			"color": 9,
+			"origin": [0, 0, 0],
+			"faces": {
+				"north": {
+					"uv": [11, 38, 12, 39],
+					"texture": 0
+				},
+				"east": {
+					"uv": [0, 0, 0, 0],
+					"texture": null
+				},
+				"south": {
+					"uv": [0, 0, 0, 0],
+					"texture": null
+				},
+				"west": {
+					"uv": [0, 0, 0, 0],
+					"texture": null
+				},
+				"up": {
+					"uv": [0, 0, 0, 0],
+					"texture": null
+				},
+				"down": {
+					"uv": [0, 0, 0, 0],
+					"texture": null
+				}
+			},
+			"type": "cube",
+			"uuid": "2d4d32d4-cb1a-dec7-4fb4-ff68645e25d8"
 		}
 	],
 	"groups": [
@@ -2392,6 +2434,52 @@
 			"autouv": 0,
 			"isOpen": false,
 			"primary_selected": false
+		},
+		{
+			"name": "Transition",
+			"uuid": "7297a263-a35a-4d7c-43fc-8f3c981bb174",
+			"export": true,
+			"locked": false,
+			"scope": 0,
+			"selected": false,
+			"visibility": true,
+			"_static": {
+				"properties": {},
+				"temp_data": {}
+			},
+			"origin": [0, 0, 0],
+			"rotation": [0, 0, 0],
+			"color": 0,
+			"children": [],
+			"reset": false,
+			"shade": true,
+			"mirror_uv": false,
+			"autouv": 0,
+			"isOpen": false,
+			"primary_selected": false
+		},
+		{
+			"name": "TransitionOpacity",
+			"uuid": "9cdc4dc9-fcad-728d-999e-7c61c075b58f",
+			"export": true,
+			"locked": false,
+			"scope": 0,
+			"selected": false,
+			"visibility": true,
+			"_static": {
+				"properties": {},
+				"temp_data": {}
+			},
+			"origin": [0, 0, 0],
+			"rotation": [0, 0, 0],
+			"color": 0,
+			"children": [],
+			"reset": false,
+			"shade": true,
+			"mirror_uv": false,
+			"autouv": 0,
+			"isOpen": false,
+			"primary_selected": false
 		}
 	],
 	"outliner": [
@@ -2520,6 +2608,18 @@
 							]
 						}
 					]
+				},
+				{
+					"uuid": "7297a263-a35a-4d7c-43fc-8f3c981bb174",
+					"isOpen": false,
+					"children": [
+						"2d4d32d4-cb1a-dec7-4fb4-ff68645e25d8",
+						{
+							"uuid": "9cdc4dc9-fcad-728d-999e-7c61c075b58f",
+							"isOpen": false,
+							"children": []
+						}
+					]
 				}
 			]
 		}
@@ -2598,6 +2698,180 @@
 				}
 			],
 			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFIAAAA2CAYAAABUSc7XAAAJFElEQVR4AeyZa6gd1RXH1zmaPtL6ocV6m6SYQtOALVZroULboDTYSBMLIoVSK4FCb6ttNNXSIqRtalOKYnwkmmgE4eLji4ggRqKi+EB8fFR8cLmCEW80RvSDGtSox/1bd9ZkzT575sycV+5FT+Z/1tr/9Zg9/+w5s8+57UsuOL8DPr77sY5hy0V/6gAbx5YY8Dw9wP27X+54PP7w6x3guZRPDohjUvPVyV4107vSsvJGxjdpM5i88ELMQLAeZ/xy+ZSHNfVcyi/LM77KcvXb7/q9APyq3FRMa6Y3izSE1mUN21ec+VtZMf1mNuzf0INeVR3++48X1h987+B6y8GHs/EwbFMxVQwE5ORPzYjUBfmhTuuDrysy2AVzMHFD2aTrikkfXYU0QsDzbhWJQSzmGJNPLBNzrEL+8/ITprZetldYiQAfjvn0AhcNEMnAGLTCa8PZN/dqUR5HFMS55XflOT5CHvnUZfxYheScCLf4K4unAD5cLyCWiedzjSPueXxi8DGIlQJxEKk0IQSIkxdcf4xdSD4TPfxkUj5CIIrFWHnAxliLx7zFiBvoB18KREKsVAI88URs7EKyCj0ScypQ4a5tIZCBMbAxloIDz/xZPti7CVcBj3g6cG9wfYlZISLtxy4kJ20KhDNQa0IgCoAz/OY7X5bJU5bqVsg4RAU2psZ6GNdl45UXj6OCBSGknzMCIATw/K1TL8qObU94ShAP2H8CvgGukMyKSwEBUzyca7CghDQR3fxzsYxD0C8u36JDxAbUQSCegXEBCJYCgqV4ONdgwQiJGIjC3G1VYREGLgYxAE8d9fi1gYA+OR77WPDbf99zu8ysPDa4gx30oNdgXbQ6+YZgCAPwDcnkQFqc/DBsdiBatOJ0ow5f0klX5K5t20rC9Wnr8cC9e9d7WAfPpfyyPOOxJg5+XVCDmNhaNYgVi2iF8MRt7KwK6cYDu79Y++2Wx09P/2YLeC7lk/OT4zfJGas+nPLxgScUGgxFxNBHjxIxVchJ9+sPt+jbh1oC8LXYvcERA/gW8j2M++TDAx38V/b8r2M+FsCbxc/x6Nn5jxo5V+Hw2Xf1JasrMmqETl0hwkpDpBrp+W1OXZbf9esPv+J8bVFHAH6Wlxs4YgDfAvj+1x9Eemp6VrDf+vmkvPrQLvUt/8m71nee3v23AifHzz1tLWfUVlfqyvDzGSdCFMSMQSzmGJNPLNTTR1ck42EC8eh36splgpgAMeE+/ugWjPx47ZVqebN8fDlulZp+3/669UHhwurWa24QQ/MRpy4oCHVaH/yRCNn+wjdacsd/BCAmCOfS46ijz1OLoD9ac5JgNV/ZZm9Dua3DKVWMIIo0hNaFeo6RCMlnovz63/RXMeecw++Id3gkcujgVfpZ6rmF5nftI3mA8CAB+PEFwRED+BbHt30ktzGfiSqmCRoSvYA3XXpbYETMMnj+hQMiR1+AWwusCG5lD7haxS6Jld2RzdIYoVCyVxtre0B8Hho8SAA+nAccMYBvMd+DWzUX0xKCtds6uPKH/5+LUbto8cUtHYS31ik/yP0wlDDXyoMcj8rkKEidUjL3wGntn5G6kPBS4UOD4IoKiTNM2MMDMeO+rEq/CvHt1v7+iScWRLTazmMXyZ4tf6wEOZZ/Z/gbVBn40wIxcoMGHcTAR0CZCH9qiEEw5sJY80OMevqokKk9YMhpdDTpwWpEQIBfdSJu1daqazVlzWlfkhQIkkMufoxzwldgAw+Uc+S6QoqKEsSR/TX/1EBeyNe6rFPXPjLjGxtuc9tHcmvHDViJcHZ7IyCA87c2Yw/+t1ltCHjfI+9rKLbEyCGXBBPNLFwBPJ0LRDYI4pSImSUEk4kYvMKhK9Izs7Oz8u477yje2v+GpGBxcn2t+dP79nUefW5WDPAmYMq3jwJiMVhlrDZ4BEPE2BIjh1z8iycflF4gL4kqMUtEpE+XkJCDYuXSpa2lE8flbWbePFQQlQDCAvzUCoYHrDJWGz6IRbQxOeSSMzBSYlaIyPm6hFy2bJl89ZhjFF8PYqRgcXJpkoKJefoPT27tCysbYfFZpQhr4plN9TBOV1v4nDR75qYbBT+2ln/VrtXSC5ZbahHTB+OxjwW/ax8ZuL4O20eyKgzfXbJEty+nnXySpPzWomM1bvkp29dkahTZx0CeyopLAQFTPFxeLHPbH78HdLFGbqHHPa+JDAvZLO6R4f3LWhYNgqWAYCkeznXourWJXbr6XAH4Mfj2wreaTdfe0DrqV6tybN2xswUs/5r7LhMP4wexMxt2i8cgvXrWIqBPisc+FnwVsskesFbuuiWycfvO0N4dgZN+kLVYJ+u6esL1g6xluUG0aMXpZh2+pKrxPtLvF0t65rQX85oN50sKeXJwiAdTeYyiZ+GEiBWLaAnwxG3srK5INx6aiyiAhlw8MB8LjMO3XPP9GA7AAXxqgflYYBy+5Zrvx3BdQCTE6go4gjh5jsIdmZBckIETAcZYAxdm8Bx5wDizcAbPmY+1fljGAD+ugzd0JsKfGhBnInzXNrLKkhfytS7LG42QvZ7Y2clTZuOafxWf+FlSr2d2lpY0K7avLTzzLYktUEvmfvlRUYI4+hXRWwkvP858zQ8h6unTeB9p+8XQo+8DsTysEZz5TS1ieVg9nPkpiwiIQQxx6oJ86qjH1xVZ2APCVqBWbuXTeYnET+/8tkvVZXNp+nS2nqm6rGVuEENFkc3SyIZCyV7tK6/fIaB91s+kDsgFZd9CQu+hHdkcS80gJ4qb9tPL99AVyY+dZdAfQac35zVVJ8yTPoPOnJDRhV+xc4cYXtr5PblT/hJljH7Iiq86C/+hVfFxx1RIE81sPAnEjLnPx0UFVMizlk9ILxTL0iNWUb/wHenhx7E/31Yj81MhccYNxDCM+9yjOJ8KecLGZ6UXRnHyVM+FuBq5jratijqWglGhl4B2XvLKYDlHwuqKrHtixK6b208eAvVTR82o58Y5qtBIyKpGg8YGEWKQ2kHnbfXzRkgmhCBVICcG+TF3JMZHTEhuY0O/Fz48EfudweG6oQrJhfWLw1NKe4juI5zHj4+0P1Qhx3Ux801ErntBCOlX43wUccEIyUTBfBWRuX0KAAD//znqTfgAAAAGSURBVAMA+AKrzscbC90AAAAASUVORK5CYII="
+		}
+	],
+	"animations": [
+		{
+			"uuid": "50ef2f89-5302-73d2-0acb-ceea3ffa020d",
+			"name": "ex_skill_1",
+			"loop": "hold",
+			"override": false,
+			"length": 4.1,
+			"snapping": 20,
+			"selected": false,
+			"group_name": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "",
+			"animators": {
+				"9be15e1b-f97f-d7c7-87e8-0a47de4bd386": {
+					"name": "Suitcases",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"fd54333f-e0ce-c8c9-39b2-238df7a72050": {
+					"name": "Suitcase1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"2c0574cc-b9e2-d6d1-3738-3a719aca0067": {
+					"name": "SuitcaseHandle",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"c7551acc-4eb7-1f1b-8b6e-8180eea07cd4": {
+					"name": "ShulkerBox1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"760117fb-566e-5b1f-7baf-2820bc2b935a": {
+					"name": "ShulkerBox2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"200c835e-2e8a-6176-f4e9-532d3d9cb8f6": {
+					"name": "ShulkerBox3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"49b98934-ce5f-a9d8-60c7-ecee8b02e2c1": {
+					"name": "ShulkerBox4",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"d0c7164e-381d-56ca-6596-d10c7ba24647": {
+					"name": "SummerBag",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"4d885442-2396-f7e6-07b6-d0c15ad70573": {
+					"name": "SummerBagHandle1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"36bfe3ba-90e1-45b8-47d6-bd2a90d797b2": {
+					"name": "SummerBagHandle2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3c48c6c5-cece-e942-1b81-1694a21d9ee8": {
+					"name": "BagItems",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"feb91350-dae6-1ae1-867e-2c0eeb3d07d0": {
+					"name": "PetBottle1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"fec79518-1437-b66a-a033-a33d0dc769c1": {
+					"name": "PetBottle2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"aff92f5c-f02b-85f8-f971-47914b62e551": {
+					"name": "Gui",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"5525bd50-17b4-5cbc-a9e6-934db6565801": {
+					"name": "CameraGui",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"a399f16f-7b5c-6542-e504-18829b60d773": {
+					"name": "CrossHair",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"7297a263-a35a-4d7c-43fc-8f3c981bb174": {
+					"name": "Transition",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"9cdc4dc9-fcad-728d-999e-7c61c075b58f": {
+					"name": "TransitionOpacity",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false,
+					"keyframes": [
+						{
+							"channel": "scale",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0"
+								}
+							],
+							"uuid": "3c1a8d0b-860b-7d4e-ef1c-d08fdb2fcd19",
+							"time": 0,
+							"color": -1,
+							"uniform": true,
+							"interpolation": "step"
+						},
+						{
+							"channel": "scale",
+							"data_points": [
+								{
+									"x": "1",
+									"y": "1",
+									"z": "1"
+								}
+							],
+							"uuid": "f8880652-6441-e404-b85e-157420eebf0c",
+							"time": 3.8,
+							"color": -1,
+							"uniform": true,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "scale",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0"
+								}
+							],
+							"uuid": "bc6ff22a-a477-68b6-d500-308fb73fac3d",
+							"time": 4.1,
+							"color": -1,
+							"uniform": true,
+							"interpolation": "linear"
+						}
+					]
+				}
+			}
 		}
 	],
 	"reference_images": [

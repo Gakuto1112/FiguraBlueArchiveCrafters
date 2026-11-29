@@ -119,7 +119,7 @@ local BlueArchiveCharacter = {
 
 			models = {models.models.ex_skill_1.Suitcases, models.models.ex_skill_1.Gui};
 
-			animations = {"main"};
+			animations = {"main", "ex_skill_1"};
 
 			camera = {
 				start = {
@@ -171,6 +171,11 @@ local BlueArchiveCharacter = {
 						models.models.ex_skill_1.Gui.CameraGui.CrossHair:setScale(0.25, 0.25, 0.25)
 						models.models.ex_skill_1.Gui.CameraGui.Battery:setPos(-4 * (windowSize.x / windowSize.y) - 3, windowSize.y / 4 * -1 + 2 + 4, 0)
 						models.models.ex_skill_1.Gui.CameraGui.Flash:setPos(windowSize.x / 4 * -1 - (-4 * (windowSize.x / windowSize.y) - 3), windowSize.y / 4 * -1 + 2 + 5, 0)
+
+						models.models.ex_skill_1.Gui.Transition.Transition:setScale(windowSize.x * 2, windowSize.y * 2, 1)
+						events.RENDER:register(function ()
+							models.models.ex_skill_1.Gui.Transition:setOpacity(models.models.ex_skill_1.Gui.Transition.TransitionOpacity:getAnimScale().x)
+						end, "ex_skill_1_render")
 					end
 
 					FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 9)
@@ -192,6 +197,8 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "ANXIOUS", 11)
 					elseif tick == 62 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 51)
+					elseif tick == 75 and host:isHost() then
+						models.models.ex_skill_1.Gui.CameraGui:setVisible(false)
 					end
 
 					if tick >= 39 and tick < 51 then
@@ -207,6 +214,11 @@ local BlueArchiveCharacter = {
 				end;
 
 				onPostAnimation = function ()
+					if host:isHost() then
+						events.RENDER:remove("ex_skill_1_render")
+						models.models.ex_skill_1.Gui.CameraGui:setVisible(true)
+					end
+
 					ModelAlias.alias.avatar.head.FaceLayer:setVisible(false)
 				end;
 			};
