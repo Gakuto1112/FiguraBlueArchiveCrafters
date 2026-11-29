@@ -168,6 +168,17 @@ local BlueArchiveCharacter = {
 					elseif tick == 62 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 51)
 					end
+
+					if tick >= 39 and tick < 51 then
+						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.head)
+						for _ = 1, 2 do
+							local offset = vectors.vec3(math.random() * 0.5 - 0.25, math.random() * 0.5, math.random() * 0.5 - 0.25)
+							particles:newParticle("minecraft:splash", anchorPos:copy():add(offset)):setVelocity(offset:copy():scale(0.25):mul(1, 2, 1))
+						end
+						if (tick - 39) % 4 == 0 then
+							sounds:playSound("minecraft:block.bubble_column.bubble_pop", player:getPos(), 0.15, 2 - math.random() * 0.5)
+						end
+					end
 				end;
 
 				onPostAnimation = function ()
