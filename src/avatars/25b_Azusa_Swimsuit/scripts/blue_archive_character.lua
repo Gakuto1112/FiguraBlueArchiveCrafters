@@ -117,7 +117,7 @@ local BlueArchiveCharacter = {
 		primary = {
 			formationType = "STRIKER";
 
-			models = {models.models.ex_skill_1.Suitcases};
+			models = {models.models.ex_skill_1.Suitcases, models.models.ex_skill_1.Gui};
 
 			animations = {"main"};
 
@@ -136,6 +136,10 @@ local BlueArchiveCharacter = {
 			callbacks = {
 				onPreAnimation = function (self)
 					if not self.exSkill.primary.isInitialized then
+						if host:isHost() then
+							models.models.ex_skill_1.Gui.CameraGui:setScale(4, 4, 1)
+						end
+
 						for i = 1, 4 do
 							local task = models.models.ex_skill_1.Suitcases["ShulkerBox"..i]:newBlock("ex_skill_1_shulker_box_"..i)
 							task:setPos(-8, 0, -8)
@@ -146,6 +150,27 @@ local BlueArchiveCharacter = {
 						models.models.ex_skill_1.Suitcases.ShulkerBox4:getTask("ex_skill_1_shulker_box_4"):setBlock("minecraft:gray_shulker_box")
 
 						self.exSkill.primary.isInitialized = true
+					end
+
+					if host:isHost() then
+						local windowSize = client:getScaledWindowSize()
+						local outerYOffset = 4
+						local outerXOffset = outerYOffset * (windowSize.x / windowSize.y)
+						models.models.ex_skill_1.Gui.CameraGui.OuterTL:setPos(-outerXOffset, -outerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.OuterTR:setPos(windowSize.x / 4 * -1 + outerXOffset, -outerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.OuterBL:setPos(-outerXOffset, windowSize.y / 4 * -1 + outerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.OuterBR:setPos(windowSize.x / 4 * -1 + outerXOffset, windowSize.y / 4 * -1 + outerYOffset, 0)
+						local innerYOffset = 8
+						local innerXOffset = innerYOffset * (windowSize.x / windowSize.y)
+						local cameraCenter = windowSize:copy():scale(-0.125)
+						models.models.ex_skill_1.Gui.CameraGui.InnerTL:setPos(cameraCenter.x + innerXOffset, cameraCenter.y + innerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.InnerTR:setPos(cameraCenter.x - innerXOffset, cameraCenter.y + innerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.InnerBL:setPos(cameraCenter.x + innerXOffset, cameraCenter.y - innerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.InnerBR:setPos(cameraCenter.x - innerXOffset, cameraCenter.y - innerYOffset, 0)
+						models.models.ex_skill_1.Gui.CameraGui.CrossHair:setPos(cameraCenter.x, cameraCenter.y, 0)
+						models.models.ex_skill_1.Gui.CameraGui.CrossHair:setScale(0.25, 0.25, 0.25)
+						models.models.ex_skill_1.Gui.CameraGui.Battery:setPos(-4 * (windowSize.x / windowSize.y) - 3, windowSize.y / 4 * -1 + 2 + 4, 0)
+						models.models.ex_skill_1.Gui.CameraGui.Flash:setPos(windowSize.x / 4 * -1 - (-4 * (windowSize.x / windowSize.y) - 3), windowSize.y / 4 * -1 + 2 + 5, 0)
 					end
 
 					FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 9)
