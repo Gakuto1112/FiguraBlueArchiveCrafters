@@ -149,6 +149,8 @@ local BlueArchiveCharacter = {
 						models.models.ex_skill_1.Suitcases.ShulkerBox3:getTask("ex_skill_1_shulker_box_3"):setBlock("minecraft:yellow_shulker_box")
 						models.models.ex_skill_1.Suitcases.ShulkerBox4:getTask("ex_skill_1_shulker_box_4"):setBlock("minecraft:gray_shulker_box")
 
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffectSpriteArea:setScale(4, 4, 1)
+
 						self.exSkill.primary.isInitialized = true
 					end
 
@@ -175,13 +177,16 @@ local BlueArchiveCharacter = {
 						models.models.ex_skill_1.Gui.Transition.Transition:setScale(windowSize.x * 2, windowSize.y * 2, 1)
 						events.RENDER:register(function ()
 							models.models.ex_skill_1.Gui.Transition:setOpacity(models.models.ex_skill_1.Gui.Transition.TransitionOpacity:getAnimScale().x)
+							models.models.ex_skill_1.Gui.Photo.PhotoCore:setOpacity(models.models.ex_skill_1.Gui.Photo.PhotoCore.PhotoCoreOpacity:getAnimScale().x)
 						end, "ex_skill_1_render")
+
+						models.models.ex_skill_1.Gui.Photo:setVisible(false)
 					end
 
 					FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 9)
 				end;
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function (self, tick)
 					if tick == 9 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED2", 2)
 					elseif tick == 11 then
@@ -197,8 +202,38 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "ANXIOUS", 11)
 					elseif tick == 62 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 51)
+					elseif tick == 74 then
+						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.CameraGui, models.models.ex_skill_frame.Gui}) do
+							modelPart:setVisible(false)
+						end
 					elseif tick == 75 and host:isHost() then
-						models.models.ex_skill_1.Gui.CameraGui:setVisible(false)
+						self.exSkill.primary.photoTexture = host:screenshot("ex_skill_1")
+						models.models.ex_skill_frame.Gui:setVisible(true)
+					elseif tick == 76 and host:isHost() then
+						models.models.ex_skill_1.Gui.Photo:setVisible(true)
+						local windowSize = client:getScaledWindowSize()
+						models.models.ex_skill_1.Gui.Photo.PhotoBackground:setScale(windowSize.x, windowSize.y, 1)
+						models.models.ex_skill_1.Gui.Photo.PhotoCore:setPos(windowSize:copy():scale(-0.5):augmented(0))
+						models.models.ex_skill_1.Gui.Photo.PhotoCore:setScale(windowSize.x, windowSize.y, 1)
+						models.models.ex_skill_1.Gui.Photo.PhotoCore.Photo:setPrimaryTexture("CUSTOM", self.exSkill.primary.photoTexture)
+						local photoFrameWidth = 16
+						local inflateScale = vectors.vec2((windowSize.x + photoFrameWidth) / windowSize.x, (windowSize.y + photoFrameWidth) / windowSize.y)
+						models.models.ex_skill_1.Gui.Photo.PhotoCore.PhotoFrame:setScale(inflateScale.x, inflateScale.y, 1)
+
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects:setPos(windowSize:copy():scale(-0.5):augmented(0))
+						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB}) do
+							modelPart:setScale(inflateScale.x * windowSize.x * 0.8, photoFrameWidth / windowSize.y * windowSize.y * 0.8, 1)
+						end
+						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL}) do
+							modelPart:setScale(photoFrameWidth / windowSize.x * windowSize.x * 0.8, inflateScale.y * windowSize.y * 0.8, 1)
+						end
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT:setPos(0, windowSize.y * 0.4, 0)
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB:setPos(0, windowSize.y * -0.4, 0)
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR:setPos(windowSize.x * 0.4, 0, 0)
+						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL:setPos(windowSize.x * -0.4, 0, 0)
+						for i = 2, 10 do
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]:addChild(models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1:copy("PhotoEffect" .. i))
+						end
 					end
 
 					if tick >= 39 and tick < 51 then
@@ -211,12 +246,32 @@ local BlueArchiveCharacter = {
 							sounds:playSound("minecraft:block.bubble_column.bubble_pop", player:getPos(), 0.15, 2 - math.random() * 0.5)
 						end
 					end
+
+					if tick >= 77 then
+						for _ = 1, 5 do
+							local dir = math.random() * math.pi * 2
+							Character25b_ExSkill1ParticleManager:spawn(1, vectors.vec2(0, 0), vectors.vec2(math.cos(dir) * 3, math.sin(dir) * 3), vectors.vec2(1, 1):scale(5 + math.random() * 5 - 2.5))
+						end
+					end
 				end;
 
-				onPostAnimation = function ()
+				onPostAnimation = function (_, forcedStop)
+					if forcedStop and host:isHost() then
+						models.models.ex_skill_frame.Gui:setVisible(true)
+					end
+
 					if host:isHost() then
 						events.RENDER:remove("ex_skill_1_render")
 						models.models.ex_skill_1.Gui.CameraGui:setVisible(true)
+						models.models.ex_skill_1.Gui.Photo:setVisible(false)
+						if models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect2.PhotoEffect2 ~= nil then
+							for i = 2, 10 do
+								local model = models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]["PhotoEffect" .. i]
+								models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]:removeChild(model)
+								model:remove()
+							end
+						end
+						Character25b_ExSkill1ParticleManager:removeAll()
 					end
 
 					ModelAlias.alias.avatar.head.FaceLayer:setVisible(false)
@@ -226,6 +281,10 @@ local BlueArchiveCharacter = {
 			---このExスキルが初期化されたかどうか
 			---@type boolean
 			isInitialized = false;
+
+			---Exスキルの写真テクスチャ
+			---@type Texture
+			photoTexture = nil;
 		};
 	};
 
@@ -776,6 +835,15 @@ local BlueArchiveCharacter = {
 	---初期化関数
 	---この関数は消しても構わない。
 	init = function ()
+		---Exスキルで使用するパーティクルインスタンスのクラス
+		---@type Character25b.ExSkill1Particle
+		Character25b_ExSkill1Particle = require("scripts.ex_skill_1_particle")
+
+		---Exスキルで使用するパーティクルマネージャーのクラス
+		---@type Character25b.ExSkill1ParticleManager
+		Character25b_ExSkill1ParticleManager = require("scripts.ex_skill_1_particle_manager")
+		Character25b_ExSkill1ParticleManager = Character25b_ExSkill1ParticleManager.new()
+
 		events.RENDER:register(function ()
 			if not client:isPaused() then
 				local wingRotOffset = math.map(vanilla_model.RIGHT_LEG:getOriginRot().x, -90, 90, 20, 0)
