@@ -188,7 +188,6 @@ local BlueArchiveCharacter = {
 						end
 						if host:isHost() then
 							models.models.ex_skill_1.Gui.CameraGui:setScale(4, 4, 1)
-							local windowSize = client:getScaledWindowSize()
 							models.models.ex_skill_1.Gui.CameraGui:newText("ex_skill_1_camera_gui_rec"):setBackground(true):setBackgroundColor(0, 0, 0, 1)
 							models.models.ex_skill_1.Gui.CameraGui:newText("ex_skill_1_camera_gui_resolution"):setScale(0.25):setAlignment("LEFT")
 							models.models.ex_skill_1.Gui.CameraGui:newText("ex_skill_1_camera_gui_fps"):setScale(0.25):setAlignment("RIGHT")
