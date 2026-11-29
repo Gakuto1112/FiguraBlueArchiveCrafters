@@ -30,7 +30,7 @@
 ---@type Character25b
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "25a_Azusa";
+		avatarName = "25b_Azusa_Swimsuit";
 
 		birth = {
 			month = 12;
