@@ -193,13 +193,18 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 15)
 					elseif tick == 26 then
 						FaceParts:setEmotion("CENTER", "NORMAL", "SMALL", 11)
+					elseif tick == 35 then
+						sounds:playSound("minecraft:entity.item.pickup", player:getPos(), 1, 0.75)
 					elseif tick == 37 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED2", 2)
 					elseif tick == 39 then
 						ModelAlias.alias.avatar.head.FaceLayer:setVisible(true)
 						FaceParts:setEmotion("NORMAL", "NORMAL", "SHOCK", 12)
+						sounds:playSound("minecraft:entity.item.pickup", player:getPos(), 1, 1.5)
 					elseif tick == 51 then
 						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "ANXIOUS", 11)
+					elseif tick == 60 then
+						sounds:playSound("minecraft:entity.item.pickup", player:getPos(), 1, 2)
 					elseif tick == 62 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 51)
 					elseif tick == 74 then
@@ -209,31 +214,35 @@ local BlueArchiveCharacter = {
 					elseif tick == 75 and host:isHost() then
 						self.exSkill.primary.photoTexture = host:screenshot("ex_skill_1")
 						models.models.ex_skill_frame.Gui:setVisible(true)
-					elseif tick == 76 and host:isHost() then
-						models.models.ex_skill_1.Gui.Photo:setVisible(true)
-						local windowSize = client:getScaledWindowSize()
-						models.models.ex_skill_1.Gui.Photo.PhotoBackground:setScale(windowSize.x, windowSize.y, 1)
-						models.models.ex_skill_1.Gui.Photo.PhotoCore:setPos(windowSize:copy():scale(-0.5):augmented(0))
-						models.models.ex_skill_1.Gui.Photo.PhotoCore:setScale(windowSize.x, windowSize.y, 1)
-						models.models.ex_skill_1.Gui.Photo.PhotoCore.Photo:setPrimaryTexture("CUSTOM", self.exSkill.primary.photoTexture)
-						local photoFrameWidth = 16
-						local inflateScale = vectors.vec2((windowSize.x + photoFrameWidth) / windowSize.x, (windowSize.y + photoFrameWidth) / windowSize.y)
-						models.models.ex_skill_1.Gui.Photo.PhotoCore.PhotoFrame:setScale(inflateScale.x, inflateScale.y, 1)
+					elseif tick == 76 then
+						if host:isHost() then
+							models.models.ex_skill_1.Gui.Photo:setVisible(true)
+							local windowSize = client:getScaledWindowSize()
+							models.models.ex_skill_1.Gui.Photo.PhotoBackground:setScale(windowSize.x, windowSize.y, 1)
+							models.models.ex_skill_1.Gui.Photo.PhotoCore:setPos(windowSize:copy():scale(-0.5):augmented(0))
+							models.models.ex_skill_1.Gui.Photo.PhotoCore:setScale(windowSize.x, windowSize.y, 1)
+							models.models.ex_skill_1.Gui.Photo.PhotoCore.Photo:setPrimaryTexture("CUSTOM", self.exSkill.primary.photoTexture)
+							local photoFrameWidth = 16
+							local inflateScale = vectors.vec2((windowSize.x + photoFrameWidth) / windowSize.x, (windowSize.y + photoFrameWidth) / windowSize.y)
+							models.models.ex_skill_1.Gui.Photo.PhotoCore.PhotoFrame:setScale(inflateScale.x, inflateScale.y, 1)
 
-						models.models.ex_skill_1.Gui.Photo.PhotoEffects:setPos(windowSize:copy():scale(-0.5):augmented(0))
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB}) do
-							modelPart:setScale(inflateScale.x * windowSize.x * 0.8, photoFrameWidth / windowSize.y * windowSize.y * 0.8, 1)
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects:setPos(windowSize:copy():scale(-0.5):augmented(0))
+							for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB}) do
+								modelPart:setScale(inflateScale.x * windowSize.x * 0.8, photoFrameWidth / windowSize.y * windowSize.y * 0.8, 1)
+							end
+							for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL}) do
+								modelPart:setScale(photoFrameWidth / windowSize.x * windowSize.x * 0.8, inflateScale.y * windowSize.y * 0.8, 1)
+							end
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT:setPos(0, windowSize.y * 0.4, 0)
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB:setPos(0, windowSize.y * -0.4, 0)
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR:setPos(windowSize.x * 0.4, 0, 0)
+							models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL:setPos(windowSize.x * -0.4, 0, 0)
+							for i = 2, 10 do
+								models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]:addChild(models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1:copy("PhotoEffect" .. i))
+							end
 						end
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR, models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL}) do
-							modelPart:setScale(photoFrameWidth / windowSize.x * windowSize.x * 0.8, inflateScale.y * windowSize.y * 0.8, 1)
-						end
-						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectT:setPos(0, windowSize.y * 0.4, 0)
-						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectB:setPos(0, windowSize.y * -0.4, 0)
-						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectR:setPos(windowSize.x * 0.4, 0, 0)
-						models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1.PhotoEffectL:setPos(windowSize.x * -0.4, 0, 0)
-						for i = 2, 10 do
-							models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]:addChild(models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1:copy("PhotoEffect" .. i))
-						end
+
+						sounds:playSound("minecraft:block.piston.extend", player:getPos(), 1, 1.5)
 					end
 
 					if tick >= 39 and tick < 51 then
@@ -255,7 +264,7 @@ local BlueArchiveCharacter = {
 					end
 				end;
 
-				onPostAnimation = function (_, forcedStop)
+				onPostAnimation = function (self, forcedStop)
 					if forcedStop and host:isHost() then
 						models.models.ex_skill_frame.Gui:setVisible(true)
 					end
@@ -272,6 +281,7 @@ local BlueArchiveCharacter = {
 							end
 						end
 						Character25b_ExSkill1ParticleManager:removeAll()
+						self.exSkill.primary.photoTexture = nil
 					end
 
 					ModelAlias.alias.avatar.head.FaceLayer:setVisible(false)
