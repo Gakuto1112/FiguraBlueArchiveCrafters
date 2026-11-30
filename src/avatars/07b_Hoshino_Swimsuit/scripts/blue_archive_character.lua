@@ -307,7 +307,7 @@ local BlueArchiveCharacter = {
 		primary = {
 			formationType = "STRIKER";
 
-			models = {ModelAlias.alias.avatar.lowerBody.WhaleFloat, models.models.ex_skill_1.Waves};
+			models = {ModelAlias.alias.avatar.legs.WhaleFloat, models.models.ex_skill_1.Waves};
 
 			animations = {"main", "ex_skill_1"};
 
@@ -355,24 +355,24 @@ local BlueArchiveCharacter = {
 					elseif tick == 13 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "OPENED", 29, true)
 					elseif tick == 39 then
-						sounds:playSound("minecraft:entity.generic.splash", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
+						sounds:playSound("minecraft:entity.generic.splash", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
 					elseif tick == 42 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "W", 13, true)
 					elseif tick == 52 then
-						sounds:playSound("minecraft:entity.generic.swim", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
+						sounds:playSound("minecraft:entity.generic.swim", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
 					elseif tick == 55 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "W", 13, true)
 					elseif tick == 68 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "OPENED", 2, true)
 					elseif tick == 70 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "OPENED", 12, true)
-						sounds:playSound("minecraft:entity.generic.swim", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
+						sounds:playSound("minecraft:entity.generic.swim", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
 					elseif tick == 82 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "OPENED", 4, true)
 					elseif tick == 85 then
 						FaceParts:setEmotion("INVERTED", "CLOSED", "OPENED", 28, true)
 					elseif tick == 86 then
-						sounds:playSound("minecraft:item.bucket.empty", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
+						sounds:playSound("minecraft:item.bucket.empty", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor1), 1, 0.5)
 					end
 
 					if tick >= 8 and tick < 28 then
@@ -383,9 +383,9 @@ local BlueArchiveCharacter = {
 						end
 						sounds:playSound("minecraft:item.bucket.empty", anchorPos, 1, 0.5)
 					elseif tick >= 41 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor1)
-						local dirVector = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor2):sub(anchorPos):normalize()
-						local YVector = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.WhaleFloat.WhaleParticleAnchor3):sub(anchorPos):normalize()
+						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor1)
+						local dirVector = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor2):sub(anchorPos):normalize()
+						local YVector = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.legs.WhaleFloat.WhaleParticleAnchor3):sub(anchorPos):normalize()
 						for _ = 1, 20 do
 							local particleDirection = math.random() * 60 - 30
 							particleDirection = particleDirection > 0 and particleDirection + 30 or particleDirection - 30
@@ -570,7 +570,7 @@ local BlueArchiveCharacter = {
 			end;
 
 			onBeforeModelCopy = function (self)
-				ModelAlias.alias.avatar.lowerBody.WhaleFloat:setVisible(false)
+				ModelAlias.alias.avatar.legs.WhaleFloat:setVisible(false)
 				self.deathAnimation.hasShield = Character07b_HoshinoShield.hasShield
 				if self.deathAnimation.hasShield then
 					Character07b_HoshinoShield:setShield(false, false)
