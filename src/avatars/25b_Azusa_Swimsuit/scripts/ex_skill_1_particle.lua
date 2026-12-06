@@ -30,9 +30,14 @@ local ExSkill1Particle = {
             onInit = function (self)
                 self.object:setTexture(textures["textures.ex_skill_1"])
                 self.object:setDimensions(textures["textures.ex_skill_1"]:getDimensions())
-                self.object:setRegion(5, 5)
-                self.object:setUVPixels(51, 38)
                 self.object:setSize(self.size)
+                if self.type == 1 then
+                    self.object:setRegion(9, 9)
+                    self.object:setUVPixels(51, 38)
+                else
+                    self.object:setRegion(5, 5)
+                    self.object:setUVPixels(60, 38)
+                end
             end;
 
             ---@param self Character25b.ExSkill1Particle

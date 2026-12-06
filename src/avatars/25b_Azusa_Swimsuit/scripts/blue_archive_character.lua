@@ -250,7 +250,11 @@ local BlueArchiveCharacter = {
 					if tick >= 77 then
 						for _ = 1, 5 do
 							local dir = math.random() * math.pi * 2
-							Character25b_ExSkill1ParticleManager:spawn(1, vectors.vec2(0, 0), vectors.vec2(math.cos(dir) * 3, math.sin(dir) * 3), vectors.vec2(1, 1):scale(5 + math.random() * 5 - 2.5))
+							if math.random() < 0.5 then
+								Character25b_ExSkill1ParticleManager:spawn(1, vectors.vec2(0, 0), vectors.vec2(math.cos(dir) * 3, math.sin(dir) * 3), vectors.vec2(7, 7))
+							else
+								Character25b_ExSkill1ParticleManager:spawn(2, vectors.vec2(0, 0), vectors.vec2(math.cos(dir) * 3, math.sin(dir) * 3), vectors.vec2(3, 3))
+							end
 						end
 					end
 				end;
