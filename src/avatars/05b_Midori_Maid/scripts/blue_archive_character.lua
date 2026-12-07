@@ -69,7 +69,7 @@ local BlueArchiveCharacter = {
 
 		birth = {
 			month = 12;
-			day = 18;
+			day = 8;
 		};
 	};
 
