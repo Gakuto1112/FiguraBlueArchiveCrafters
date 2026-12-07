@@ -40,7 +40,7 @@ local BlueArchiveCharacter = {
 	};
 
 	skirt = {
-		skirtModels = {};
+		skirtModels = {models.models.main.Avatar.UpperBody.Body.Skirt};
 	};
 
 	gun = {
