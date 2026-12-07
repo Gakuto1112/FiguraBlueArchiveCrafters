@@ -1,17 +1,17 @@
 ---口のテクスチャの列挙型
----@alias Character00a.MouthTextures
+---@alias Character25c.MouthTextures
 ---| "PLUSHIE" # 頭ブロックモデル用の口(他の口に置換可)
 
----@class (exact) Character00a : BlueArchiveCharacter キャラクターシート
+---@class (exact) Character25c : BlueArchiveCharacter キャラクターシート
 
----@type Character00a
+---@type Character25c
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "00a_Base";
+		avatarName = "25c_Azusa_Racing";
 
 		birth = {
-			month = 1;
-			day = 1;
+			month = 12;
+			day = 26;
 		};
 	};
 
