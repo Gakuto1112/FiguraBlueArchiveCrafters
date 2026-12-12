@@ -104,7 +104,10 @@ local BlueArchiveCharacter = {
 
 			callbacks = {
 				onAnimationTick = function (_, tick)
-					if tick == 59 then
+					if tick == 32 then
+						ModelAlias.alias.avatar.leftArmBottom.Parasol.OpenedParasol:setVisible(true)
+						ModelAlias.alias.avatar.leftArmBottom.Parasol.ClosedParasol:setVisible(false)
+					elseif tick == 59 then
 						ModelUtils.moveTo(ModelAlias.alias.avatar.leftArmBottom.Parasol, models.models.ex_skill_1, ModelAlias.alias.avatar.leftArmBottom)
 					end
 				end;
@@ -113,6 +116,8 @@ local BlueArchiveCharacter = {
 					if models.models.ex_skill_1.Parasol ~= nil then
 						ModelUtils.moveTo(models.models.ex_skill_1.Parasol, ModelAlias.alias.avatar.leftArmBottom, models.models.ex_skill_1)
 					end
+					ModelAlias.alias.avatar.leftArmBottom.Parasol.OpenedParasol:setVisible(false)
+					ModelAlias.alias.avatar.leftArmBottom.Parasol.ClosedParasol:setVisible(true)
 				end
 			};
 		};
