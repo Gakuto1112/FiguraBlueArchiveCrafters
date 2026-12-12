@@ -21171,6 +21171,825 @@
 			"source": "data:image/png;base64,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"
 		}
 	],
+	"animations": [
+		{
+			"uuid": "db2dded7-300d-c5c9-7e9e-51eb87d11ca8",
+			"name": "ex_skill_1",
+			"loop": "hold",
+			"override": true,
+			"length": 6.1,
+			"snapping": 20,
+			"selected": false,
+			"group_name": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "",
+			"animators": {
+				"fe6f1bd6-1610-e28d-40d2-5f0c818bb8e7": {
+					"name": "Tank",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"cfa78964-fd87-f952-bf87-7701fe918a80": {
+					"name": "TankBody",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"44eb0e75-bf2e-a217-3fb5-bafef4ba6199": {
+					"name": "BaseRearTop2Hook",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"7ad8d78d-f460-fd47-82aa-daa12e37f7ce": {
+					"name": "BaseRearTop3Hook",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f49263dd-d2a1-f818-8d4d-9d73825b5e79": {
+					"name": "SideTools",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"e68b9627-d0c1-a89f-106d-28b408d85f22": {
+					"name": "SideTool2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"bcd908b0-26b1-122e-c718-d110d9b83ddf": {
+					"name": "SideTool3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"733b87cd-6e0d-2b84-6992-02b112f6d0d5": {
+					"name": "Turret",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"a2ed13bf-85d1-12da-7c46-6f64dbefb2b7": {
+					"name": "TurretTank",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"b82af972-1635-edb5-36fb-9c68cb7683ca": {
+					"name": "TurretShield",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"32cf4aac-b1c9-388c-183c-f02188330b4b": {
+					"name": "TurretHandleBase",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f3a9dfd9-38b7-a474-c775-e758a7063265": {
+					"name": "TurretHandle",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ac3d5d10-c6f0-79c8-7537-a79023d0567a": {
+					"name": "TurretLight",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"c85b5a92-a95e-26b8-a77d-c5e680d45e30": {
+					"name": "TurretAntenna",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"eb30bfa5-260f-25ad-e056-3f13c976c3c9": {
+					"name": "TurretExhaust",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"09d7347a-a59a-b57c-0d03-a06508a68e12": {
+					"name": "CannonBase",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"04344e90-8456-12df-be90-3285e714b20b": {
+					"name": "Cannon",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"8f6acdf8-962e-d265-5e07-6d7dd1815989": {
+					"name": "MuzzleAnchor",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f884a078-a625-0f5c-a518-3e741debe7eb": {
+					"name": "FrontGun",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"c2b553c5-92ba-440c-a114-ae266650f102": {
+					"name": "FrontSensor",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"6d7d8747-c855-8789-6c73-f540a14dbeaa": {
+					"name": "FrontLights",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"05538a8d-d0a2-97f0-0738-1363cea9aa0a": {
+					"name": "FrontLight1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"0e06fdff-2c5c-e881-3790-c32d3a3b0658": {
+					"name": "FrontLight2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f20ca546-e17d-d624-6f7f-32461fe647c3": {
+					"name": "FrontLight3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"20998db8-b7b8-e6a3-ce74-d09693f87191": {
+					"name": "RightFrontHookBase",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"1826bc49-c611-027b-6f17-303e6151e599": {
+					"name": "RightFrontHook",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"809d80ed-f041-7c5f-59a5-685f3714b020": {
+					"name": "LeftFrontHookBase",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3ad821e1-c362-9d02-d911-ed14144f3426": {
+					"name": "LeftFrontHook",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"4b69cc07-7154-1d54-20b4-7ab5eb7d2ab3": {
+					"name": "BackTank",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"8db8959b-3532-dfee-eec3-6b237f43c502": {
+					"name": "BaseBackHook1Base",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"bc3a564a-02be-ef3b-1460-92957226d6ef": {
+					"name": "BaseBackHook1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"d273336f-bb5f-3aac-677e-c0a8b0dbe917": {
+					"name": "BaseBackHook2Base",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"d879a174-cf54-daf9-9525-189391ddc526": {
+					"name": "BaseBackHook2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"b704ce62-4027-862e-675d-d07f0dafa70c": {
+					"name": "BaseBackHook3Base",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f0ae8fb2-878e-f476-aa9b-c97c736bdfa6": {
+					"name": "BaseBackHook3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"f74aecc4-7e60-6a29-497f-914fc071d735": {
+					"name": "RightCrawler",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"cbe67a28-b291-2c41-140c-5aefc3835b52": {
+					"name": "RightCrawlerBelt",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"253094ca-e56d-b78c-60bc-049d17331b58": {
+					"name": "RightCrawlerWheel1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"aa3f6b37-e1f3-f223-46f3-fd0e3e1b186d": {
+					"name": "RightCrawlerWheel2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"1008aa53-3d87-4dbb-0673-90125a129a4a": {
+					"name": "RightCrawlerWheel3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"79879417-d789-548f-c028-3b03330e6736": {
+					"name": "RightCrawlerWheel4",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"4ce413c1-78d3-1ecb-634a-c1b39d9285c5": {
+					"name": "RightCrawlerWheel5",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"34caeed3-5f17-4ece-06cb-c3b70a990680": {
+					"name": "RightCrawlerFrontSmallWheel",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"1ef29cee-a8ce-d91a-c6e7-5e6d142bce53": {
+					"name": "RightCrawlerBackSmallWheel",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ed0ff6c5-8ebb-a532-3487-b5dc98798667": {
+					"name": "LeftCrawler",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"8a61a3de-75a7-9c00-06f3-9f2c6cf789fe": {
+					"name": "LeftCrawlerBelt",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"fe73321d-25a4-8b34-855e-03478ca13646": {
+					"name": "LeftCrawlerWheel1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"7571e947-04a3-702e-4075-c0ec119d0efb": {
+					"name": "LeftCrawlerWheel2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"d79c043a-47bf-96df-ee2e-0232742e9f94": {
+					"name": "LeftCrawlerWheel3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"70f175e2-8ade-c8e1-e948-bc5e961903d9": {
+					"name": "LeftCrawlerWheel4",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"7b025e2c-1229-6983-0f8b-b76411e98b27": {
+					"name": "LeftCrawlerWheel5",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"aae3c345-9cd1-8da3-b269-78f44c25b6ee": {
+					"name": "LeftCrawlerFrontSmallWheel",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"44a2f1e0-6196-dcf9-73a4-26d458873bc6": {
+					"name": "LeftCrawlerBackSmallWheel",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"b0a58dcb-f33a-8c53-78e9-cd28b38705e3": {
+					"name": "Parasol",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false,
+					"keyframes": [
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-55",
+									"y": "0",
+									"z": "0"
+								}
+							],
+							"uuid": "525c7538-c461-20d9-1dd9-0bdb35d21965",
+							"time": 2.2,
+							"color": -1,
+							"interpolation": "bezier",
+							"bezier_linked": true,
+							"bezier_left_time": [-0.20315, -0.1, -0.1],
+							"bezier_left_value": [0, 0, 0],
+							"bezier_right_time": [0.20315, 0.1, 0.1],
+							"bezier_right_value": [0, 0, 0]
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-37.5",
+									"y": "0",
+									"z": "0"
+								}
+							],
+							"uuid": "bdfae681-2161-25d1-6f1e-235d94b27cd8",
+							"time": 2.5,
+							"color": -1,
+							"interpolation": "bezier",
+							"bezier_linked": false,
+							"bezier_left_time": [-0.04589, -0.1, -0.1],
+							"bezier_left_value": [-2.18537, 0, 0],
+							"bezier_right_time": [0.08985, 0.1, 0.1],
+							"bezier_right_value": [3.27805, 0, 0]
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-37.5",
+									"y": "0",
+									"z": "0"
+								}
+							],
+							"uuid": "647175e0-5a07-fe85-60ba-43830629d94e",
+							"time": 2.8,
+							"color": -1,
+							"interpolation": "step"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "2.6686",
+									"y": "27.7307",
+									"z": "34.394"
+								}
+							],
+							"uuid": "20faba6a-c726-520b-037e-65964a8c42ef",
+							"time": 2.95,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "2.67",
+									"y": "27.73",
+									"z": "34.39"
+								}
+							],
+							"uuid": "2ce1074c-4258-fa94-1b7f-52d9df990c87",
+							"time": 3.5,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "5.0338",
+									"y": "27.8481",
+									"z": "28.7393"
+								}
+							],
+							"uuid": "d17da37e-90ec-490f-4f77-db4f3b6bc949",
+							"time": 3.7,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "11.8971",
+									"y": "-25.827",
+									"z": "172.2534"
+								}
+							],
+							"uuid": "415dc906-304b-f672-2e7d-ff5aab43c678",
+							"time": 4.75,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "3.8214",
+									"y": "10.6963",
+									"z": "87.496"
+								}
+							],
+							"uuid": "3f9818bd-4358-f6c9-5a91-9c81eb60909f",
+							"time": 5.6,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "19.8118",
+									"y": "-16.1192",
+									"z": "45.992"
+								}
+							],
+							"uuid": "67f97571-281c-255a-5af2-eb9077e299f4",
+							"time": 6.1,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-177.538",
+									"y": "-0.434",
+									"z": "9.9906"
+								}
+							],
+							"uuid": "161e1360-159e-a6d4-1bed-7af00a085f3b",
+							"time": 0,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-179.1446",
+									"y": "-2.3489",
+									"z": "69.9824"
+								}
+							],
+							"uuid": "57d24eaf-533b-9848-e13c-67d1f8d2d792",
+							"time": 0.35,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "rotation",
+							"data_points": [
+								{
+									"x": "-179.1446",
+									"y": "-2.3489",
+									"z": "69.9824"
+								}
+							],
+							"uuid": "7d78d59f-f26a-7ee6-49a1-3194e543b57e",
+							"time": 1.25,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "-4",
+									"y": "8",
+									"z": "0"
+								}
+							],
+							"uuid": "455848b5-4c46-248b-4031-7e1ab5ef330b",
+							"time": 2.2,
+							"color": -1,
+							"interpolation": "step"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "27",
+									"y": "50",
+									"z": "-7"
+								}
+							],
+							"uuid": "a74a139d-68df-88d8-eb43-871fd7ad65ba",
+							"time": 2.95,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "27",
+									"y": "50",
+									"z": "-7"
+								}
+							],
+							"uuid": "502d0d11-791e-2080-a1a0-2b5b2faa8c56",
+							"time": 3.5,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "27",
+									"y": "50",
+									"z": "-7.75"
+								}
+							],
+							"uuid": "a1d3cb72-02dd-27ed-f61e-c635cb690443",
+							"time": 3.7,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "50",
+									"y": "46.75",
+									"z": "10.25"
+								}
+							],
+							"uuid": "7702796b-aa20-31f3-0243-4d09a85ff316",
+							"time": 4.75,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "37.82",
+									"y": "67.47",
+									"z": "3.67"
+								}
+							],
+							"uuid": "81d2588e-8d7d-e2c8-45d1-7a5c2b9bbba5",
+							"time": 4.2,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "48.21",
+									"y": "61.92",
+									"z": "7.98"
+								}
+							],
+							"uuid": "46c78937-640e-f2f8-66d9-d544ec449460",
+							"time": 4.5,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "75",
+									"y": "12.75",
+									"z": "10.25"
+								}
+							],
+							"uuid": "f66e8acd-f7d6-b0a1-34a3-985074c86c39",
+							"time": 5.6,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "60.58",
+									"y": "50.23",
+									"z": "10.42"
+								}
+							],
+							"uuid": "6e1de338-122d-66d7-62e9-c3f0cae978ed",
+							"time": 5.1,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "75",
+									"y": "-1.75",
+									"z": "10.25"
+								}
+							],
+							"uuid": "00743e52-8d36-2481-3bac-82e965f1d971",
+							"time": 6.1,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "-8",
+									"y": "23",
+									"z": "3"
+								}
+							],
+							"uuid": "52771bc5-123f-c92c-907a-95241033be5d",
+							"time": 0,
+							"color": -1,
+							"interpolation": "catmullrom"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "-13.5",
+									"y": "12",
+									"z": "3"
+								}
+							],
+							"uuid": "5c15e66f-cfb9-0ec0-b5b4-f91390e1d901",
+							"time": 0.35,
+							"color": -1,
+							"interpolation": "linear"
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "-13.5",
+									"y": "12",
+									"z": "3"
+								}
+							],
+							"uuid": "c9493b4b-de4d-4e6b-cafb-2da7b4eb9ac5",
+							"time": 1.25,
+							"color": -1,
+							"interpolation": "linear"
+						}
+					]
+				},
+				"29de05e9-b84e-d25c-2998-92c058248677": {
+					"name": "OuterBone1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"e50b6d2a-93d1-8187-b6fe-8e89b3b4fc8c": {
+					"name": "OuterBone1_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"9581a517-e776-5b5c-ed7b-d2650d95ac5c": {
+					"name": "InnerBone1",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"40a443b3-3b65-20a4-38ab-cb2fc21b0cd4": {
+					"name": "InnerBone2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"d1349cc3-32a3-6ba2-24fd-38f7ffc17fb9": {
+					"name": "InnerBone3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"e41ac900-2187-4ea4-6f97-11d74dee7499": {
+					"name": "InnerBone4",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"15b683a9-ad40-cd01-bb3e-7fd7017ed96e": {
+					"name": "InnerBone5",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"6746e003-3715-3395-634b-c40e4b19522b": {
+					"name": "InnerBone6",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"6c87117e-2e14-8f3c-065e-e781e64c5570": {
+					"name": "Band",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"00195689-8c66-a9e5-5cb8-5b4a5be02158": {
+					"name": "OuterBone2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"a08fd1bc-64de-2a2d-fa04-99607447ae5b": {
+					"name": "OuterBone2_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"573b6710-b85e-68ff-6266-be3bb5d2100e": {
+					"name": "OuterBone3",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"8d84c1c6-8fc5-fd12-23b7-30fdaf19aa42": {
+					"name": "OuterBone3_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"de7296f4-d793-9704-ddc7-ddcb49b5fbb0": {
+					"name": "OuterBone4",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"01e6fe55-ae92-bf64-6ea9-1ee49ea5f533": {
+					"name": "OuterBone4_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"0b67e018-9749-d774-c9b8-2c2e77a424d3": {
+					"name": "OuterBone5",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"487e5d41-0418-1c0f-5da1-353091a9d70f": {
+					"name": "OuterBone5_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"5f62325b-52f1-d010-7da2-f20478702d5f": {
+					"name": "OuterBone6",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"c86f107b-c520-fadc-552f-cffa908d0f13": {
+					"name": "OuterBone6_2",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				}
+			}
+		}
+	],
 	"reference_images": [
 		{
 			"name": "Pasted",

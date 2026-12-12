@@ -86,9 +86,9 @@ local BlueArchiveCharacter = {
 		primary = {
 			formationType = "STRIKER";
 
-			models = {};
+			models = {models.models.ex_skill_1.Tank, ModelAlias.alias.avatar.leftArmBottom.Parasol};
 
-			animations = {"main"};
+			animations = {"main", "ex_skill_1"};
 
 			camera = {
 				start = {
@@ -100,6 +100,20 @@ local BlueArchiveCharacter = {
 					rot = vectors.vec3(0, 180, 0);
 					pos = vectors.vec3(0, 28, -64);
 				};
+			};
+
+			callbacks = {
+				onAnimationTick = function (_, tick)
+					if tick == 59 then
+						ModelUtils.moveTo(ModelAlias.alias.avatar.leftArmBottom.Parasol, models.models.ex_skill_1, ModelAlias.alias.avatar.leftArmBottom)
+					end
+				end;
+
+				onPostAnimation = function ()
+					if models.models.ex_skill_1.Parasol ~= nil then
+						ModelUtils.moveTo(models.models.ex_skill_1.Parasol, ModelAlias.alias.avatar.leftArmBottom, models.models.ex_skill_1)
+					end
+				end
 			};
 		};
 	};
