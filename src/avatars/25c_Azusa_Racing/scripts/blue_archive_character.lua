@@ -150,18 +150,26 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("NORMAL", "NORMAL", "ANXIOUS", 8, true)
 					elseif tick == 10 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 18, true)
+						sounds:playSound("minecraft:entity.item.pickup", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root), 1, 1.2)
 					elseif tick == 28 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "ANXIOUS", 4, true)
+					elseif tick == 29 and host:isHost() then
+						sounds:playSound("minecraft:entity.player.attack.sweep", player:getPos(), 0.5, 0.75)
 					elseif tick == 32 then
 						ModelAlias.alias.avatar.leftArmBottom.Parasol.OpenedParasol:setVisible(true)
 						ModelAlias.alias.avatar.leftArmBottom.Parasol.ClosedParasol:setVisible(false)
 						FaceParts:setEmotion("NORMAL", "NORMAL", "ANXIOUS", 47, true)
+						sounds:playSound("minecraft:entity.bat.takeoff", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root), 0.5, 2)
+					elseif tick == 50 then
+						sounds:playSound("minecraft:entity.item.pickup", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root), 1, 1.2)
 					elseif tick == 59 then
 						ModelUtils.moveTo(ModelAlias.alias.avatar.leftArmBottom.Parasol, models.models.ex_skill_1, ModelAlias.alias.avatar.leftArmBottom)
 					elseif tick == 78 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "NORMAL", 10, true)
+						sounds:playSound("minecraft:entity.item.pickup", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root), 1, 0.7)
 					elseif tick == 88 then
 						FaceParts:setEmotion("NORMAL", math.random() > 0.75 and "CLOSED" or "NORMAL", "SMALL", 45, true)
+						sounds:playSound("minecraft:entity.egg.throw", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root), 1, 1.5)
 					elseif tick == 90 then
 						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth)
 						local bodyYaw = player:getBodyYaw()
