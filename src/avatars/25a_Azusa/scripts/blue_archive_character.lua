@@ -6,6 +6,9 @@
 ---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
 ---| "NARROW" # 細目
 ---| "CLOSED2" # 閉じた目2
+---| "MILD" # 和らいだ目
+---| "VANITAS" # ᓀ‸ᓂ
+---| "MILD_CENTER" # 和らぎつつ少し反対側を見る目
 
 ---左目のテクスチャの列挙型
 ---@alias Character25a.LeftEyeTextures
@@ -16,12 +19,17 @@
 ---| "CENTER" # 少し反対側を見る目
 ---| "NARROW" # 細目
 ---| "CLOSED2" # 閉じた目2
+---| "MILD" # 和らいだ目
+---| "VANITAS" # ᓀ‸ᓂ
 
 ---口のテクスチャの列挙型
 ---@alias Character25a.MouthTextures
 ---| "NORMAL" # 通常
 ---| "CLOSED" # 閉じた口
 ---| "CLOSED2" # 閉じた口2
+---| "SMILE" # にっこり
+---| "OPENED" # 開いた口
+---| "ANXIOUS" # への口
 
 ---@class (exact) Character25a : BlueArchiveCharacter キャラクターシート
 ---@type Character25a
@@ -43,6 +51,9 @@ local BlueArchiveCharacter = {
 			CLOSED = vectors.vec2(4, 0); --必須
 			NARROW = vectors.vec2(6, 0);
 			CLOSED2 = vectors.vec2(8, 0);
+			MILD = vectors.vec2(9, 0);
+			VANITAS = vectors.vec2(11, 0);
+			MILD_CENTER = vectors.vec2(12, 0);
 		};
 
 		leftEye = {
@@ -53,11 +64,16 @@ local BlueArchiveCharacter = {
 			CENTER = vectors.vec2(4, 0);
 			NARROW = vectors.vec2(6, 0);
 			CLOSED2 = vectors.vec2(7, 0);
+			MILD = vectors.vec2(9, 0);
+			VANITAS = vectors.vec2(10, 0);
 		};
 
 		mouth = {
 			CLOSED = vectors.vec2(0, 0);
 			CLOSED2 = vectors.vec2(1, 0);
+			SMILE = vectors.vec2(2, 0);
+			OPENED = vectors.vec2(3, 0);
+			ANXIOUS = vectors.vec2(4, 0);
 		};
 	};
 
@@ -250,7 +266,27 @@ local BlueArchiveCharacter = {
 	};
 
 	bubble = {
+		callbacks = {
+			onPlay = function(_, type, duration)
+				if type == "GOOD" then
+					FaceParts:setEmotion("NORMAL", "NORMAL", "CLOSED", duration, true)
+				elseif type == "HEART" then
+					FaceParts:setEmotion("MILD", "MILD", "SMILE", duration, true)
+				elseif type == "NOTE" then
+					FaceParts:setEmotion("CLOSED", "CLOSED", "OPENED", duration, true)
+				elseif type == "QUESTION" then
+					FaceParts:setEmotion("VANITAS", "VANITAS", "ANXIOUS", duration, true)
+				elseif type == "SWEAT" then
+					FaceParts:setEmotion("MILD_CENTER", "MILD", "ANXIOUS", duration, true)
+				end
+			end;
 
+			onStop = function(_, _, forcedStop)
+				if forcedStop then
+					FaceParts:resetEmotion()
+				end
+			end;
+		};
 	};
 
 	headModel = {
