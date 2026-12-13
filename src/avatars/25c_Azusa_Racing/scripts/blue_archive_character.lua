@@ -163,6 +163,16 @@ local BlueArchiveCharacter = {
 					elseif tick == 88 then
 						FaceParts:setEmotion("NORMAL", math.random() > 0.75 and "CLOSED" or "NORMAL", "SMALL", 45, true)
 					end
+
+					local player = player:getPos()
+					for _ = 1, 2 do
+						particles:newParticle("minecraft:firework", player:copy():add(math.random() * 15 - 7.5, 12, math.random() * 15 - 7.5))
+							:setScale(1)
+							:setVelocity(math.random() * 0.5 - 0.25, 0, math.random() * 0.5 - 0.25)
+							:setColor(math.random() > 0.5 and vectors.vec3(0.952, 0.213, 0.248) or vectors.vec3(1, 1, 1))
+							:setGravity(0.5)
+							:setLifetime(80)
+					end
 				end;
 
 				onPostAnimation = function ()
