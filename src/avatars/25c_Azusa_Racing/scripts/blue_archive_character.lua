@@ -112,7 +112,7 @@ local BlueArchiveCharacter = {
 		primary = {
 			formationType = "SPECIAL";
 
-			models = {models.models.ex_skill_1.Tank, ModelAlias.alias.avatar.leftArmBottom.Parasol};
+			models = {models.models.ex_skill_1.Tank, ModelAlias.alias.avatar.leftArmBottom.Parasol, models.models.ex_skill_1.Gui};
 
 			animations = {"main", "ex_skill_1"};
 
@@ -130,6 +130,18 @@ local BlueArchiveCharacter = {
 
 			callbacks = {
 				onPreAnimation = function ()
+					if host:isHost() then
+						local windowSize = client:getScaledWindowSize()
+						local transitionTilt = math.abs(models.models.ex_skill_1.Gui.Transition.Transition2:getRot().z)
+						models.models.ex_skill_1.Gui.Transition:setPos(windowSize:copy():scale(-0.5):augmented(0))
+						local transitionHeight = windowSize.y / math.cos(math.rad(transitionTilt)) * 3
+						models.models.ex_skill_1.Gui.Transition.Transition2:setScale(windowSize.x / math.cos(math.rad(transitionTilt)) + (windowSize.y - windowSize.x * math.sin(math.rad(transitionTilt))) * math.tan(math.rad(transitionTilt)), transitionHeight, 1)
+
+						events.RENDER:register(function ()
+							models.models.ex_skill_1.Gui.Transition.Transition2.Transition:setPos(0, models.models.ex_skill_1.Gui.Transition.TransitionAnimation:getAnimPos().y * 1.5, 0)
+						end, "ex_skill_1_render")
+					end
+
 					FaceParts:setEmotion("CENTER", "NORMAL", "ANXIOUS", 2, true)
 				end;
 
@@ -154,6 +166,10 @@ local BlueArchiveCharacter = {
 				end;
 
 				onPostAnimation = function ()
+					if host:isHost() then
+						events.RENDER:remove("ex_skill_1_render")
+					end
+
 					if models.models.ex_skill_1.Parasol ~= nil then
 						ModelUtils.moveTo(models.models.ex_skill_1.Parasol, ModelAlias.alias.avatar.leftArmBottom, models.models.ex_skill_1)
 					end
