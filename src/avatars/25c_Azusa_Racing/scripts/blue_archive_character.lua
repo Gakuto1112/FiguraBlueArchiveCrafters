@@ -92,13 +92,13 @@ local BlueArchiveCharacter = {
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 180, 0);
-					pos = vectors.vec3(0, 28, -64);
+					rot = vectors.vec3(-10, -160, 0);
+					pos = vectors.vec3(-27, 24, -85);
 				};
 
 				fin = {
-					rot = vectors.vec3(0, 180, 0);
-					pos = vectors.vec3(0, 28, -64);
+					rot = vectors.vec3(-10, -117.5, 0);
+					pos = vectors.vec3(-78, 22.625, -50.25);
 				};
 			};
 
