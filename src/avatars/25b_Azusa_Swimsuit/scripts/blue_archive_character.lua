@@ -245,9 +245,9 @@ local BlueArchiveCharacter = {
 							for i = 2, 10 do
 								models.models.ex_skill_1.Gui.Photo.PhotoEffects["PhotoEffect" .. i]:addChild(models.models.ex_skill_1.Gui.Photo.PhotoEffects.PhotoEffect1:copy("PhotoEffect" .. i))
 							end
-						end
 
-						sounds:playSound("minecraft:block.piston.extend", player:getPos(), 1, 1.5)
+							sounds:playSound("minecraft:block.piston.extend", player:getPos(), 1, 1.5)
+						end
 					end
 
 					if tick >= 39 and tick < 51 then
