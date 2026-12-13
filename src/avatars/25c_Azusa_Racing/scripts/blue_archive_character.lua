@@ -253,7 +253,21 @@ local BlueArchiveCharacter = {
 	};
 
 	deathAnimation = {
+		callbacks = {
+			onPhase1 = function ()
+				ModelAlias.alias.dummy_avatar.head.HairTail:setRot(15, 0, 0)
+				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, 0, -20)
+				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 0, 20)
+				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(50, 0, 0)
+			end;
 
+			onPhase2 = function ()
+				ModelAlias.alias.dummy_avatar.head.HairTail:setRot(-20, 0, 0)
+				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, -90, 0)
+				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 50, 0)
+				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(7.5, 0, 0)
+			end;
+		};
 	};
 
 	actionWheelConfig = {
