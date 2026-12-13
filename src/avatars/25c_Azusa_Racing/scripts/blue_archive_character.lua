@@ -219,8 +219,19 @@ local BlueArchiveCharacter = {
 
 	costume = {
 		isAltCostumeEnabled = false;
-	};
 
+		callbacks = {
+			onArmorChange = function (_, parts, isVisible)
+				if parts == "HELMET" then
+					ModelAlias.alias.avatar.head.HairTailRibbon:setVisible(not isVisible)
+				elseif parts == "CHEST_PLATE" then
+					ModelAlias.alias.avatar.body.FrontHair:setPos(0, 0, isVisible and -1 or 0)
+				elseif parts == "LEGGINGS" then
+					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
+				end
+			end;
+		};
+	};
 	bubble = {
 
 	};
