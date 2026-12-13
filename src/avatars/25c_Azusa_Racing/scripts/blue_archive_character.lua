@@ -162,6 +162,24 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("CLOSED", "CLOSED", "NORMAL", 10, true)
 					elseif tick == 88 then
 						FaceParts:setEmotion("NORMAL", math.random() > 0.75 and "CLOSED" or "NORMAL", "SMALL", 45, true)
+					elseif tick == 90 then
+						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth)
+						local bodyYaw = player:getBodyYaw()
+						particles:newParticle("minecraft:heart", anchorPos)
+							:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 - 53.5, 0, -0.3, 0.4, 0, 1, 0))
+						for i = 0, 35 do
+							local t = math.rad(i * 10)
+							local x = -16 * math.sin(t) ^ 3
+							local y = 13 * math.cos(t) - 5 * math.cos(2 * t)
+								- 2 * math.cos(3 * t) - math.cos(4 * t)
+							local scale = 0.15 / 16
+
+							particles:newParticle("minecraft:dust 1 1 1 1", anchorPos)
+								:setScale(1)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 - 57.5, vectors.rotateAroundAxis(30, x * scale, y * scale, 0.15, 1, 0, 0), 0, 1, 0))
+								:setColor(0.991, 0.819, 0.955)
+								:setLifetime(60)
+						end
 					end
 
 					local player = player:getPos()
