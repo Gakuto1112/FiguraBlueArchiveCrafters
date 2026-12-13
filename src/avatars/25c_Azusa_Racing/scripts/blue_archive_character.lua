@@ -1,6 +1,26 @@
+---右目のテクスチャの列挙型
+---@alias Character25c.RightEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "CENTER" # 少し反対側を見る目
+---| "CLOSED2" # 閉じた目2
+
+---左目のテクスチャの列挙型
+---@alias Character25c.LeftEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "CENTER" # 少し反対側を見る目
+---| "CLOSED2" # 閉じた目2
+
 ---口のテクスチャの列挙型
 ---@alias Character25c.MouthTextures
----| "PLUSHIE" # 頭ブロックモデル用の口(他の口に置換可)
+---| "CLOSED" # 閉じた口
+---| "ANXIOUS" # への口
+---| "SMALL" # 小さく開いている口
 
 ---@class (exact) Character25c : BlueArchiveCharacter キャラクターシート
 
@@ -21,6 +41,8 @@ local BlueArchiveCharacter = {
 			SURPRISED = vectors.vec2(2, 0); --必須
 			TIRED = vectors.vec2(3, 0); --必須
 			CLOSED = vectors.vec2(4, 0); --必須
+			CENTER = vectors.vec2(5, 0);
+			CLOSED2 = vectors.vec2(7, 0);
 		};
 
 		leftEye = {
@@ -28,10 +50,14 @@ local BlueArchiveCharacter = {
 			SURPRISED = vectors.vec2(1, 0); --必須
 			TIRED = vectors.vec2(2, 0); --必須
 			CLOSED = vectors.vec2(3, 0); --必須
+			CENTER = vectors.vec2(5, 0);
+			CLOSED2 = vectors.vec2(6, 0);
 		};
 
 		mouth = {
-			PLUSHIE = vectors.vec2(0, 0);
+			CLOSED = vectors.vec2(0, 0);
+			ANXIOUS = vectors.vec2(1, 0);
+			SMALL = vectors.vec2(2, 0);
 		};
 	};
 
@@ -103,12 +129,27 @@ local BlueArchiveCharacter = {
 			};
 
 			callbacks = {
+				onPreAnimation = function ()
+					FaceParts:setEmotion("CENTER", "NORMAL", "ANXIOUS", 2, true)
+				end;
+
 				onAnimationTick = function (_, tick)
-					if tick == 32 then
+					if tick == 2 then
+						FaceParts:setEmotion("NORMAL", "NORMAL", "ANXIOUS", 8, true)
+					elseif tick == 10 then
+						FaceParts:setEmotion("NORMAL", "CENTER", "ANXIOUS", 18, true)
+					elseif tick == 28 then
+						FaceParts:setEmotion("CLOSED2", "CLOSED2", "ANXIOUS", 4, true)
+					elseif tick == 32 then
 						ModelAlias.alias.avatar.leftArmBottom.Parasol.OpenedParasol:setVisible(true)
 						ModelAlias.alias.avatar.leftArmBottom.Parasol.ClosedParasol:setVisible(false)
+						FaceParts:setEmotion("NORMAL", "NORMAL", "ANXIOUS", 47, true)
 					elseif tick == 59 then
 						ModelUtils.moveTo(ModelAlias.alias.avatar.leftArmBottom.Parasol, models.models.ex_skill_1, ModelAlias.alias.avatar.leftArmBottom)
+					elseif tick == 78 then
+						FaceParts:setEmotion("CLOSED", "CLOSED", "NORMAL", 10, true)
+					elseif tick == 88 then
+						FaceParts:setEmotion("NORMAL", math.random() > 0.75 and "CLOSED" or "NORMAL", "SMALL", 45, true)
 					end
 				end;
 
@@ -139,7 +180,7 @@ local BlueArchiveCharacter = {
 		emotion = {
 			rightEye = "NORMAL";
 			leftEye = "NORMAL";
-			mouth = "PLUSHIE";
+			mouth = "CLOSED";
 		};
 	};
 

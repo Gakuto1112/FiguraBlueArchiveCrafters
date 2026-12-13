@@ -1,5 +1,5 @@
 ---右目のテクスチャの列挙型
----@alias Character25a.RightEyeTextures
+---@alias Character25b.RightEyeTextures
 ---| "NORMAL" # 通常
 ---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
 ---| "TIRED" # 疲れた目（死亡アニメーションなど）
