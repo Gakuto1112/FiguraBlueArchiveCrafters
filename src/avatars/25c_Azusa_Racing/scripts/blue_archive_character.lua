@@ -135,7 +135,15 @@ local BlueArchiveCharacter = {
 			};
 
 			callbacks = {
-				onPreAnimation = function ()
+				onPreAnimation = function (self)
+					if not self.exSkill.primary.isInitialized then
+						models.models.ex_skill_1.Tank.TankBody.BaseLeftSide4:newText("ex_skill_1_tank_text_1"):setText("§02年3組 備品"):setPos(0, 7, 14):setRot(0, 90, 0):setScale(0.55):setAlignment("CENTER")
+						models.models.ex_skill_1.Tank.TankBody.BaseLeftSide4:newText("ex_skill_1_tank_text_2"):setText("§0使用後、元の位置に！"):setPos(0, 2.25, 20):setRot(0, 90, 0):setScale(0.15):setAlignment("CENTER")
+						models.models.ex_skill_1.Tank.TankBody.Turret.TurretTank:newItem("ex_skill_1_tank_item_6"):setItem("minecraft:iron_shovel"):setPos(0, 0, 0.5):setRot(0, 0, 45)
+
+						self.exSkill.primary.isInitialized = true
+					end
+
 					if host:isHost() then
 						local windowSize = client:getScaledWindowSize()
 						local transitionTilt = math.abs(models.models.ex_skill_1.Gui.Transition.Transition2:getRot().z)
@@ -219,6 +227,10 @@ local BlueArchiveCharacter = {
 					ModelAlias.alias.avatar.leftArmBottom.Parasol.ClosedParasol:setVisible(true)
 				end
 			};
+
+			---このExスキルが初期化されたかどうか。
+			---@type boolean
+			isInitialized = false;
 		};
 	};
 
