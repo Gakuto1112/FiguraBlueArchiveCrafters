@@ -84,7 +84,7 @@ local BlueArchiveCharacter = {
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "SPECIAL";
 
 			models = {models.models.ex_skill_1.Tank, ModelAlias.alias.avatar.leftArmBottom.Parasol};
 
