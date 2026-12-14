@@ -13,6 +13,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.0
+      - name: Check Lua formatting
+        uses: JohnnyMorganz/stylua-action@v5.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2.6.0
+          args: --check src/core/scripts src/avatars
       - name: Set up uv
         uses: astral-sh/setup-uv@v8.2.0
         with:
