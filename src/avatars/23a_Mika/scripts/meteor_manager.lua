@@ -5,34 +5,34 @@
 local MeteorManager = {
 	---コンストラクタ
 	---@return Character23a.MeteorManager
-	new = function ()
+	new = function()
 		---@type Character23a.MeteorManager
 		local instance = MiscUtils.instantiate(Character23a_MeteorManager, SpawnObjectManager)
 
 		instance.managerName = "ex_skill_meteor"
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function ()
+	init = function()
 		---@diagnostic disable-next-line: discard-returns
 		models:newPart("script_meteor", "World")
-	end;
+	end,
 
 	---隕石のインスタンスを生成して返す。
 	---@param targetPos Vector3 隕石を落とす目標座標
 	---@return Character23a.MeteorManager instance 生成したインスタンス
-	getObject = function (_, targetPos)
+	getObject = function(_, targetPos)
 		return Character23a_Meteor.new(targetPos)
-	end;
+	end,
 
-    ---隕石をスポーンさせる。
+	---隕石をスポーンさせる。
 	---@param self Character23a.MeteorManager
 	---@param targetPos Vector3 隕石を落とす目標座標
-    spawn = function (self, targetPos)
-        SpawnObjectManager.spawn(self, targetPos)
-    end;
+	spawn = function(self, targetPos)
+		SpawnObjectManager.spawn(self, targetPos)
+	end,
 }
 
 return MeteorManager

@@ -20,15 +20,15 @@
 ---@field public changeDisplayNameAction Action プレイヤーの表示名を切り替えるアクション
 ---@field package localePrev string 前ティックの設定言語
 local Nameplate = {
-	nameDisplayType = 1;
-	selectingNameDisplayType = 1;
-	shouldShowClubName = false;
-	selectingShouldShowClubName = false;
-	changeDisplayNameAction = nil;
+	nameDisplayType = 1,
+	selectingNameDisplayType = 1,
+	shouldShowClubName = false,
+	selectingShouldShowClubName = false,
+	changeDisplayNameAction = nil,
 
-    ---コンストラクタ
-    ---@param self Nameplate
-    init = function (self)
+	---コンストラクタ
+	---@param self Nameplate
+	init = function(self)
 		if host:isHost() then
 			self.nameDisplayType = Config:loadConfig("PRIVATE", "name.name_display_type", 1)
 			self.selectingNameDisplayType = self.nameDisplayType
@@ -41,17 +41,19 @@ local Nameplate = {
 
 			self.changeDisplayNameAction = ActionWheel:getAction()
 				:setItem("minecraft:name_tag")
-				:setOnScroll(function (direction)
+				:setOnScroll(function(direction)
 					local lang = client:getActiveLang()
 					local maxNumber = (lang ~= "en_us" and Locale.availableLocales[lang] ~= nil) and 7 or 4
 					if direction < 0 then
-						self.selectingNameDisplayType = self.selectingNameDisplayType >= maxNumber and 1 or self.selectingNameDisplayType + 1
+						self.selectingNameDisplayType = self.selectingNameDisplayType >= maxNumber and 1
+							or self.selectingNameDisplayType + 1
 					else
-						self.selectingNameDisplayType = self.selectingNameDisplayType == 1 and maxNumber or self.selectingNameDisplayType - 1
+						self.selectingNameDisplayType = self.selectingNameDisplayType == 1 and maxNumber
+							or self.selectingNameDisplayType - 1
 					end
 					self:setChangeDisplayNameActionTitle()
 				end)
-				:setOnLeftClick(function (action)
+				:setOnLeftClick(function(action)
 					if self.selectingNameDisplayType >= 2 then
 						self.selectingShouldShowClubName = not self.selectingShouldShowClubName
 						self:setChangeDisplayNameActionTitle()
@@ -61,13 +63,20 @@ local Nameplate = {
 
 			ActionWheel:setAction(self.changeDisplayNameAction, 2)
 
-			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function ()
-				if self.selectingNameDisplayType ~= self.nameDisplayType or self.selectingShouldShowClubName ~= self.shouldShowClubName then
-					local displayNameData2 = self.getDisplayNameData(self.selectingNameDisplayType, self.selectingShouldShowClubName)
+			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function()
+				if
+					self.selectingNameDisplayType ~= self.nameDisplayType
+					or self.selectingShouldShowClubName ~= self.shouldShowClubName
+				then
+					local displayNameData2 =
+						self.getDisplayNameData(self.selectingNameDisplayType, self.selectingShouldShowClubName)
 					pings.nameplate_setName(displayNameData2)
 					Config.syncConfigs["displayNameData"] = displayNameData2
 					if self.selectingNameDisplayType ~= self.nameDisplayType then
-						print(Locale:getLocalizedText("message.action_wheel.change_display_name.done"):format(self.getDisplayName(self.selectingNameDisplayType)))
+						print(
+							Locale:getLocalizedText("message.action_wheel.change_display_name.done")
+								:format(self.getDisplayName(self.selectingNameDisplayType))
+						)
 						Config:saveConfig("PRIVATE", "name.name_display_type", self.selectingNameDisplayType)
 						Config:saveConfig("PRIVATE", "name.should_show_club_name", self.selectingShouldShowClubName)
 					elseif self.selectingShouldShowClubName then
@@ -84,28 +93,30 @@ local Nameplate = {
 			end)
 		end
 
-        events.RENDER:register(function (delta, context)
-            if context ~= "PAPERDOLL" then
-				nameplate.ENTITY:setPivot(ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.nameplate):sub(player:getPos(delta)))
-            else
-                nameplate.ENTITY:setPivot()
-            end
-        end)
+		events.RENDER:register(function(delta, context)
+			if context ~= "PAPERDOLL" then
+				nameplate.ENTITY:setPivot(
+					ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.nameplate):sub(player:getPos(delta))
+				)
+			else
+				nameplate.ENTITY:setPivot()
+			end
+		end)
 
-		EventManager.events["ON_LOCALE_READY"]:register(function ()
+		EventManager.events["ON_LOCALE_READY"]:register(function()
 			self:setChangeDisplayNameActionTitle()
 			self.setName(self.getDisplayNameData(self.nameDisplayType, self.shouldShowClubName))
 		end)
 
-		EventManager.events["ON_CONFIG_SYNC"]:register(function (syncData)
+		EventManager.events["ON_CONFIG_SYNC"]:register(function(syncData)
 			self.setName(syncData["displayNameData"])
 		end)
-    end;
+	end,
 
 	---入力された表示タイプに対応するプレイヤーの表示名を返す。
 	---@param type integer 表示名の種類：1. プレイヤー名, 2. 名のみ（英語）, 3. 名性（英語）, 4. 性名（英語）, 5. 名のみ（ローカル）, 6. 名性（ローカル）, 7. 性名（ローカル）
 	---@return string displayName プレイヤーの表示名
-	getDisplayName = function (type)
+	getDisplayName = function(type)
 		if type == 1 then
 			return player:getName()
 		else
@@ -121,17 +132,25 @@ local Nameplate = {
 				end
 			end
 		end
-	end;
+	end,
 
 	---プレイヤー表示名切り替えアクションのタイトルを更新する。
 	---@param self Nameplate
-	setChangeDisplayNameActionTitle = function (self)
+	setChangeDisplayNameActionTitle = function(self)
 		local text = Locale:getLocalizedText("action_wheel.main_page.change_display_name.title") .. "§b"
 		text = text .. self.getDisplayName(self.selectingNameDisplayType)
 		if self.selectingNameDisplayType == 1 then
-			text = text .. "\n" .. "§8" .. Locale:getLocalizedText("action_wheel.main_page.change_display_name.sub_option") .. "§8" .. Locale:getLocalizedText("action_wheel.action.toggle_off")
+			text = text
+				.. "\n"
+				.. "§8"
+				.. Locale:getLocalizedText("action_wheel.main_page.change_display_name.sub_option")
+				.. "§8"
+				.. Locale:getLocalizedText("action_wheel.action.toggle_off")
 		else
-			text = text .. "\n" .. "§r" .. Locale:getLocalizedText("action_wheel.main_page.change_display_name.sub_option")
+			text = text
+				.. "\n"
+				.. "§r"
+				.. Locale:getLocalizedText("action_wheel.main_page.change_display_name.sub_option")
 			if self.selectingShouldShowClubName then
 				text = text .. "§a" .. Locale:getLocalizedText("action_wheel.action.toggle_on")
 			else
@@ -139,33 +158,36 @@ local Nameplate = {
 			end
 		end
 		self.changeDisplayNameAction:setTitle(text)
-	end;
+	end,
 
 	---表示名設定用のデータ構造体を返す。
 	---@param displayNameType integer 表示名の種類：1. プレイヤー名, 2. 名のみ（英語）, 3. 名性（英語）, 4. 性名（英語）, 5. 名のみ（ローカル）, 6. 名性（ローカル）, 7. 性名（ローカル）
 	---@param shouldShowClubName boolean 部活名を表示するかどうか
 	---@return Nameplate.DisplayNameData displayNameData 表示名のデータ構造体
-	getDisplayNameData = function (displayNameType, shouldShowClubName)
+	getDisplayNameData = function(displayNameType, shouldShowClubName)
 		local today = client:getDate()
 		---@type Nameplate.DisplayNameData
 		local displayNameData = {
-			displayType = displayNameType;
-			shouldShowClubName = displayNameType >= 2 and shouldShowClubName or false;
-			isBirthday = (today.month == BlueArchiveCharacter.basic.birth.month and today.day == BlueArchiveCharacter.basic.birth.day);
+			displayType = displayNameType,
+			shouldShowClubName = displayNameType >= 2 and shouldShowClubName or false,
+			isBirthday = (
+				today.month == BlueArchiveCharacter.basic.birth.month
+				and today.day == BlueArchiveCharacter.basic.birth.day
+			),
 		}
 		displayNameData.displayType = displayNameType
 		if displayNameType >= 2 then
 			local activeLang = client:getActiveLang()
 			displayNameData.globalName = {
-				firstName = Locale:getLocalizedText("character.first_name", true);
-				lastName = Locale:getLocalizedText("character.last_name", true);
+				firstName = Locale:getLocalizedText("character.first_name", true),
+				lastName = Locale:getLocalizedText("character.last_name", true),
 			}
 			if (displayNameType >= 5 or shouldShowClubName) and activeLang ~= "en_us" then
 				displayNameData.locale = activeLang
 				if displayNameType >= 5 and activeLang ~= "en_us" then
 					displayNameData.localName = {
-						firstName = Locale:getLocalizedText("character.first_name");
-						lastName = Locale:getLocalizedText("character.last_name");
+						firstName = Locale:getLocalizedText("character.first_name"),
+						lastName = Locale:getLocalizedText("character.last_name"),
 					}
 				end
 			end
@@ -178,11 +200,11 @@ local Nameplate = {
 		end
 
 		return displayNameData
-	end;
+	end,
 
-    ---入力された設定でプレイヤーの表示名を設定する。
+	---入力された設定でプレイヤーの表示名を設定する。
 	---@param displayNameData Nameplate.DisplayNameData 表示名のデータ
-    setName = function (displayNameData)
+	setName = function(displayNameData)
 		local displayName = ""
 		local lang = client:getActiveLang()
 		if displayNameData.displayType == 1 then
@@ -207,9 +229,16 @@ local Nameplate = {
 		end
 		nameplate.ALL:setText(displayName)
 		if displayNameData.displayType >= 2 and displayNameData.shouldShowClubName then
-			nameplate.ENTITY:setText(displayName .. "\n§7" .. (lang ~= displayNameData.locale and displayNameData.globalClubName or displayNameData.localClubName))
+			nameplate.ENTITY:setText(
+				displayName
+					.. "\n§7"
+					.. (
+						lang ~= displayNameData.locale and displayNameData.globalClubName
+						or displayNameData.localClubName
+					)
+			)
 		end
-	end;
+	end,
 }
 
 ---プレイヤーの表示名を設定する。

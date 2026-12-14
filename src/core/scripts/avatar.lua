@@ -30,7 +30,6 @@ DebugUtils = require("scripts.utils.debug_utils")
 
 -- [[ RELEASE_EXCLUSION_END ]] --
 
-
 -- **.抽象クラス群 **
 
 ---動的オブジェクトスポーン制御の抽象クラス
@@ -40,7 +39,6 @@ SpawnObject = require("scripts.ex_skill.spawn_object")
 ---動的オブジェクトスポーンのマネージャーの抽象クラス
 ---@type SpawnObjectManager
 SpawnObjectManager = require("scripts.ex_skill.spawn_object_manager")
-
 
 -- **.イベントモジュール **
 
@@ -67,7 +65,6 @@ ActionWheelOpenEvent = require("scripts.events.action_wheel_open_event")
 ---アクションホイール閉イベント
 ---@type ActionWheelCloseEvent
 ActionWheelCloseEvent = require("scripts.events.action_wheel_close_event")
-
 
 -- ** アバターモジュール **
 
@@ -198,7 +195,7 @@ UpdateChecker = require("scripts.action_wheel.update_checker")
 HeadBlock:init()
 Halo:init()
 
-events.ENTITY_INIT:register(function ()
+events.ENTITY_INIT:register(function()
 	LocaleReadyEvent:init()
 	ConfigSyncEvent:init()
 	ActionWheelOpenEvent:init()

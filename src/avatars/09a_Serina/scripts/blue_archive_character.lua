@@ -66,164 +66,182 @@
 ---@type Character09a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "09a_Serina";
+		avatarName = "09a_Serina",
 
 		birth = {
-			month = 1;
-			day = 6;
-		};
-	};
+			month = 1,
+			day = 6,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CLOSED2 = vectors.vec2(5, 0);
-			INVERTED = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CLOSED2 = vectors.vec2(5, 0),
+			INVERTED = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CLOSED2 = vectors.vec2(4, 0);
-			INVERTED = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-			CENTER = vectors.vec2(9, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CLOSED2 = vectors.vec2(4, 0),
+			INVERTED = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+			CENTER = vectors.vec2(9, 0),
+		},
 
 		mouth = {
-			SMILE = vectors.vec2(0, 0);
-			TIRED = vectors.vec2(1, 0);
-			OPENED_SMALL = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-			SAD = vectors.vec2(4, 0);
-		};
-	};
+			SMILE = vectors.vec2(0, 0),
+			TIRED = vectors.vec2(1, 0),
+			OPENED_SMALL = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+			SAD = vectors.vec2(4, 0),
+		},
+	},
 
 	arms = {
 		callbacks = {
-			onAdditionalRightArmProcess = function (self, state)
+			onAdditionalRightArmProcess = function(self, state)
 				if state == "MEDICAL_BOX_HELD" then
 					ModelAlias.alias.avatar.rightArm:setParentType("Body")
 					events.TICK:remove("right_arm_tick")
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						if self.costume.medicalBoxPos == 0 then
 							Arms:setArmState("DEFAULT", "DEFAULT")
 						end
 					end, "right_arm_tick")
 					events.RENDER:remove("right_arm_render")
-					events.RENDER:register(function (delta)
-						local swingPos = (player:getSwingTime() + (player:isSwingingArm() and delta or 0)) / player:getSwingDuration()
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.rightArm, ModelAlias.alias.avatar.leftArm}) do
+					events.RENDER:register(function(delta)
+						local swingPos = (player:getSwingTime() + (player:isSwingingArm() and delta or 0))
+							/ player:getSwingDuration()
+						for _, modelPart in ipairs({ ModelAlias.alias.avatar.rightArm, ModelAlias.alias.avatar.leftArm }) do
 							modelPart:setRot(swingPos < 0.25 and (360 * swingPos + 40) or (-120 * swingPos + 160), 0, 0)
 						end
 					end, "right_arm_render")
 				end
-			end;
+			end,
 
-			onAdditionalLeftArmProcess = function (_, state)
+			onAdditionalLeftArmProcess = function(_, state)
 				if state == "MEDICAL_BOX_HELD" then
 					ModelAlias.alias.avatar.leftArm:setParentType("Body")
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.5;
+		scale = 1.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0, 1, -4);
-					left = vectors.vec3(0, 1, -4);
-				};
+					right = vectors.vec3(0, 1, -4),
+					left = vectors.vec3(0, 1, -4),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-2, 1, -5);
-					left = vectors.vec3(2, 1, -5);
-				};
-			};
+					right = vectors.vec3(-2, 1, -5),
+					left = vectors.vec3(2, 1, -5),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
 	placementObjects = {
 		{
-			model = models.models.ex_skill_1.MedicalBox;
+			model = models.models.ex_skill_1.MedicalBox,
 
 			boundingBox = {
-				size = vectors.vec3(12, 8, 12)
-			};
+				size = vectors.vec3(12, 8, 12),
+			},
 
-			placementMode = "COPY";
+			placementMode = "COPY",
 
 			callbacks = {
-				onInit = function (_, placementObject)
+				onInit = function(_, placementObject)
 					placementObject.tick = 0
-				end;
+				end,
 
-				onTick = function (self, placementObject)
-					local targetEntry = raycast:entity(placementObject.currentPos, placementObject.currentPos:copy():add(0, 0.5, 0))
-					if  targetEntry ~= nil and  targetEntry:isPlayer() then
+				onTick = function(self, placementObject)
+					local targetEntry =
+						raycast:entity(placementObject.currentPos, placementObject.currentPos:copy():add(0, 0.5, 0))
+					if targetEntry ~= nil and targetEntry:isPlayer() then
 						for _ = 1, 50 do
-							particles:newParticle("minecraft:effect", placementObject.currentPos):setScale(1.2):setVelocity(vectors.rotateAroundAxis(math.random() * 360, 0, 0, math.random() * 0.25, 0, 1, 0)):setColor(0.961, 0.141, 0.137)
+							particles
+								:newParticle("minecraft:effect", placementObject.currentPos)
+								:setScale(1.2)
+								:setVelocity(
+									vectors.rotateAroundAxis(math.random() * 360, 0, 0, math.random() * 0.25, 0, 1, 0)
+								)
+								:setColor(0.961, 0.141, 0.137)
 						end
 						sounds:playSound("minecraft:block.chest.open", placementObject.currentPos, 1, 2)
 						--host:sendChatCommand("/effect give "..targetEntry:getName().." minecraft:instant_health 1 1 true")
 						PlacementObjectManager:remove(placementObject.index)
 					else
 						if placementObject.tick % 2 == 0 then
-							particles:newParticle("minecraft:end_rod", placementObject.currentPos:copy():add(math.random() - 0.5, math.random(), math.random() - 0.5)):setVelocity(0, 0.1, 0):setColor(1, 0.984, 0.4)
+							particles
+								:newParticle(
+									"minecraft:end_rod",
+									placementObject.currentPos
+										:copy()
+										:add(math.random() - 0.5, math.random(), math.random() - 0.5)
+								)
+								:setVelocity(0, 0.1, 0)
+								:setColor(1, 0.984, 0.4)
 						end
 						placementObject.tick = placementObject.tick + 1
 					end
-				end;
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	exSkill = {
 		primary = {
-			formationType = "SPECIAL";
+			formationType = "SPECIAL",
 
-			models = {ModelAlias.alias.avatar.head.Sweat};
+			models = { ModelAlias.alias.avatar.head.Sweat },
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(-5, 190, -5);
-					pos = vectors.vec3(-2.5, 13, -16);
-				};
+					rot = vectors.vec3(-5, 190, -5),
+					pos = vectors.vec3(-2.5, 13, -16),
+				},
 
 				fin = {
-					rot = vectors.vec3(-20, 210, -30);
-					pos = vectors.vec3(-7, 10, -11);
-				};
-			};
+					rot = vectors.vec3(-20, 210, -30),
+					pos = vectors.vec3(-7, 10, -11),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function ()
-					events.RENDER:register(function ()
-						ModelAlias.alias.avatar.head.Sweat:setOpacity(ModelAlias.alias.avatar.head.Sweat.SweatOpacity:getAnimScale().x)
+				onPreAnimation = function()
+					events.RENDER:register(function()
+						ModelAlias.alias.avatar.head.Sweat:setOpacity(
+							ModelAlias.alias.avatar.head.Sweat.SweatOpacity:getAnimScale().x
+						)
 					end, "ex_skill_1_render")
 					PlacementObjectManager:removeAll()
 					models.models.ex_skill_1.MedicalBox:setPos()
@@ -231,15 +249,23 @@ local BlueArchiveCharacter = {
 					models.models.ex_skill_1.MedicalBox:setScale()
 					models.models.ex_skill_1.MedicalBox:setParentType("None")
 					FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", 10, true)
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 10 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SMILE", 3, true)
 					elseif tick == 13 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "TIRED", 11, true)
 					elseif tick == 15 then
-						particles:newParticle("minecraft:snowflake", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth)):setScale(0.5):setVelocity(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, -0.01, 0.01, 0, 1, 0)):setGravity(0):setLifetime(11)
+						particles
+							:newParticle(
+								"minecraft:snowflake",
+								ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth)
+							)
+							:setScale(0.5)
+							:setVelocity(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, -0.01, 0.01, 0, 1, 0))
+							:setGravity(0)
+							:setLifetime(11)
 						sounds:playSound("minecraft:entity.item.pickup", player:getPos(), 0.1, 0.7)
 					elseif tick == 24 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "TIRED", 8, true)
@@ -252,30 +278,48 @@ local BlueArchiveCharacter = {
 						local anchorPos = player:getPos():add(0, 0.8, 0)
 						local bodyYaw = player:getBodyYaw()
 						local isHost = host:isHost()
-						local colorTable = {vectors.vec3(0.337, 1, 1), vectors.vec3(0.984, 1, 0.533)}
+						local colorTable = { vectors.vec3(0.337, 1, 1), vectors.vec3(0.984, 1, 0.533) }
 						for _ = 1, 10 do
-							particles:newParticle("minecraft:end_rod", anchorPos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, (math.random() < 0.5 and (isHost and -0.075 or -0.1) or 0.1) * (math.random() * 0.2 + 0.8), math.random() * 0.2 - 0.05, 0, 0, 1, 0)):setColor(colorTable[math.floor(math.random() * 2) + 1])
+							particles
+								:newParticle("minecraft:end_rod", anchorPos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										(math.random() < 0.5 and (isHost and -0.075 or -0.1) or 0.1)
+											* (math.random() * 0.2 + 0.8),
+										math.random() * 0.2 - 0.05,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(colorTable[math.floor(math.random() * 2) + 1])
 						end
 						sounds:playSound("minecraft:entity.item.pickup", anchorPos, 1, 1.8)
 					end
-				end;
+				end,
 
-				onPostAnimation = function (_, forcedStop)
+				onPostAnimation = function(_, forcedStop)
 					events.RENDER:remove("ex_skill_1_render")
 					if not forcedStop then
-						PlacementObjectManager:spawn(1, player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, 3, 5, 0, 1, 0)), 0)
+						PlacementObjectManager:spawn(
+							1,
+							player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, 3, 5, 0, 1, 0)),
+							0
+						)
 					end
 					models.models.ex_skill_1.MedicalBox:setParentType("Item")
-				end;
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "HELMET" then
 					ModelAlias.alias.avatar.head.NurseCap:setVisible(not isVisible)
 				elseif parts == "CHEST_PLATE" then
@@ -283,17 +327,17 @@ local BlueArchiveCharacter = {
 				elseif parts == "LEGGINGS" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 				end
-			end;
-		};
+			end,
+		},
 
 		---救急箱の位置：0. 持っていない, 1. メインハンドに持っている, 2. オフハンドに持っている
 		---@type integer
-		medicalBoxPos = 0;
-	};
+		medicalBoxPos = 0,
+	},
 
 	bubble = {
 		callbacks = {
-			onPlay = function (_, type, duration)
+			onPlay = function(_, type, duration)
 				if duration > 0 then
 					if type == "GOOD" then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", duration, true)
@@ -307,227 +351,259 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SAD", duration, true)
 					end
 				end
-			end;
+			end,
 
-			onStop = function (_, _, forcedStop)
+			onStop = function(_, _, forcedStop)
 				if not forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "SMILE";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "SMILE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.head.Feather:setScale(1, 0.67, 1)
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(40, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
-				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTail, ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip1, ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip2}) do
+			onPhase1 = function()
+				for _, modelPart in ipairs({
+					ModelAlias.alias.dummy_avatar.head.HairTail,
+					ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip1,
+					ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip2,
+				}) do
 					modelPart:setRot(30, 0, 0)
 				end
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.Feather:setRot(55, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
-				for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.HairTail, ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip1, ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip2}) do
+			onPhase2 = function()
+				for _, modelPart in ipairs({
+					ModelAlias.alias.dummy_avatar.head.HairTail,
+					ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip1,
+					ModelAlias.alias.dummy_avatar.head.HairTailRibbon.HairTailRibbonTip2,
+				}) do
 					modelPart:setRot(-20, 0, 0)
 				end
 				ModelAlias.alias.dummy_avatar.rightArmBottom:setPivot(2, 6, -2)
 				ModelAlias.alias.dummy_avatar.head.Feather:setRot(-20, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.HairTail, ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip1, ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip2};
+				models = {
+					ModelAlias.alias.avatar.head.HairTail,
+					ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip1,
+					ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip2,
+				},
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						headX = {
-							multiplayer = -80;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 			{
-				models = {ModelAlias.alias.avatar.head.HairTail.HairTailZPivot};
+				models = { ModelAlias.alias.avatar.head.HairTail.HairTailZPivot },
 
 				z = {
 					vertical = {
-						min = -60;
-						neutral = -5;
-						max = 0;
+						min = -60,
+						neutral = -5,
+						max = 0,
 
 						headZ = {
-							multiplayer = -80;
-							min = -60;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -60,
+							max = 0,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -60;
-							max = 0;
-						};
+							multiplayer = 0.05,
+							min = -60,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -60;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -60,
+							max = 0,
+						},
+					},
+				},
+			},
 			{
-				models = {ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip1.HairTailRibbonTip1ZPivot, ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip2.HairTailRibbonTip2ZPivot};
+				models = {
+					ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip1.HairTailRibbonTip1ZPivot,
+					ModelAlias.alias.avatar.head.HairTailRibbon.HairTailRibbonTip2.HairTailRibbonTip2ZPivot,
+				},
 
 				z = {
 					vertical = {
-						min = -150;
-						neutral = -5;
-						max = 0;
+						min = -150,
+						neutral = -5,
+						max = 0,
 
 						headZ = {
-							multiplayer = -160;
-							min = -80;
-							max = 0;
-						};
+							multiplayer = -160,
+							min = -80,
+							max = 0,
+						},
 
 						headRot = {
-							multiplayer = 0.1;
-							min = -80;
-							max = 0;
-						};
+							multiplayer = 0.1,
+							min = -80,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 160;
-							min = -150;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = 160,
+							min = -150,
+							max = 0,
+						},
+					},
+				},
+			},
 			{
-				models = {ModelAlias.alias.avatar.head.Feather};
+				models = { ModelAlias.alias.avatar.head.Feather },
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -120;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -120,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						headX = {
-							multiplayer = -120;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -120,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 			{
-				models = {ModelAlias.alias.avatar.head.Feather.FeatherZPivot};
+				models = { ModelAlias.alias.avatar.head.Feather.FeatherZPivot },
 
 				z = {
 					vertical = {
-						min = -160;
-						neutral = 0;
-						max = 75;
+						min = -160,
+						neutral = 0,
+						max = 75,
 
 						headZ = {
-							multiplayer = -120;
-							min = -80;
-							max = 75;
-						};
+							multiplayer = -120,
+							min = -80,
+							max = 75,
+						},
 
 						headRot = {
-							multiplayer = 0.075;
-							min = -80;
-							max = 75;
-						};
+							multiplayer = 0.075,
+							min = -80,
+							max = 75,
+						},
 
 						bodyY = {
-							multiplayer = 120;
-							min = -160;
-							max = 0;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = 120,
+							min = -160,
+							max = 0,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function (self)
-		events.TICK:register(function ()
+	init = function(self)
+		events.TICK:register(function()
 			if Gun.currentGunPosition == "NONE" and ExSkill.animationCount == -1 then
 				local healingPotionPos = 0
 				for i = 1, 2 do
 					local heldItem = player:getHeldItem(i == 2)
 					local isNewerNbt = StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.20.5")
-					if (heldItem.id == "minecraft:potion" or heldItem.id == "minecraft:splash_potion" or heldItem.id == "minecraft:lingering_potion") and ((isNewerNbt and heldItem.tag["minecraft:potion_contents"].potion ~= nil and heldItem.tag["minecraft:potion_contents"].potion:match("minecraft:.*healing") ~= nil) or (not isNewerNbt and heldItem.tag.Potion ~= nil and heldItem.tag.Potion:match("minecraft:.*healing") ~= nil)) then
+					if
+						(
+							heldItem.id == "minecraft:potion"
+							or heldItem.id == "minecraft:splash_potion"
+							or heldItem.id == "minecraft:lingering_potion"
+						)
+						and (
+							(
+								isNewerNbt
+								and heldItem.tag["minecraft:potion_contents"].potion ~= nil
+								and heldItem.tag["minecraft:potion_contents"].potion:match("minecraft:.*healing")
+									~= nil
+							)
+							or (
+								not isNewerNbt
+								and heldItem.tag.Potion ~= nil
+								and heldItem.tag.Potion:match("minecraft:.*healing") ~= nil
+							)
+						)
+					then
 						healingPotionPos = i
 						break
 					end
@@ -541,9 +617,12 @@ local BlueArchiveCharacter = {
 			end
 		end)
 
-		events.ITEM_RENDER:register(function (_, mode)
+		events.ITEM_RENDER:register(function(_, mode)
 			local isLeftHanded = player:isLeftHanded()
-			if (isLeftHanded and self.costume.medicalBoxPos == 2) or (not isLeftHanded and self.costume.medicalBoxPos == 1) then
+			if
+				(isLeftHanded and self.costume.medicalBoxPos == 2)
+				or (not isLeftHanded and self.costume.medicalBoxPos == 1)
+			then
 				--右手に救急箱を持つ
 				if mode == "THIRD_PERSON_RIGHT_HAND" then
 					models.models.ex_skill_1.MedicalBox:setPos(-5.5, -4, 0)
@@ -556,7 +635,10 @@ local BlueArchiveCharacter = {
 					models.models.ex_skill_1.MedicalBox:setScale(0.8, 0.8, 0.8)
 					return models.models.ex_skill_1.MedicalBox
 				end
-			elseif (isLeftHanded and self.costume.medicalBoxPos == 1) or (not isLeftHanded and self.costume.medicalBoxPos == 2) then
+			elseif
+				(isLeftHanded and self.costume.medicalBoxPos == 1)
+				or (not isLeftHanded and self.costume.medicalBoxPos == 2)
+			then
 				--左手に救急箱を持つ
 				if mode == "THIRD_PERSON_LEFT_HAND" then
 					models.models.ex_skill_1.MedicalBox:setPos(5.5, -4, 0)
@@ -571,7 +653,7 @@ local BlueArchiveCharacter = {
 				end
 			end
 		end)
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

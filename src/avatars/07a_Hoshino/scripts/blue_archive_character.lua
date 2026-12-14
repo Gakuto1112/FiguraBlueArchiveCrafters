@@ -72,203 +72,251 @@
 ---@type Character07a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "07a_Hoshino";
+		avatarName = "07a_Hoshino",
 
 		birth = {
-			month = 1;
-			day = 2;
-		};
-	};
+			month = 1,
+			day = 2,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(4, 0); --必須
-			CLOSED = vectors.vec2(6, 0); --必須
-			ANGRY = vectors.vec2(7, 0);
-			CLOSED2 = vectors.vec2(10, 0);
-			INVERTED = vectors.vec2(11, 0);
-			ANGRY_INVERTED = vectors.vec2(12, 0);
-			NARROW = vectors.vec2(14, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(4, 0), --必須
+			CLOSED = vectors.vec2(6, 0), --必須
+			ANGRY = vectors.vec2(7, 0),
+			CLOSED2 = vectors.vec2(10, 0),
+			INVERTED = vectors.vec2(11, 0),
+			ANGRY_INVERTED = vectors.vec2(12, 0),
+			NARROW = vectors.vec2(14, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(4, 0); --必須
-			CLOSED = vectors.vec2(5, 0); --必須
-			ANGRY = vectors.vec2(7, 0);
-			ANGRY_CENTER = vectors.vec2(8, 0);
-			ANGRY_INVERTED = vectors.vec2(12, 0);
-			CLOSED2 = vectors.vec2(9, 0);
-			NARROW = vectors.vec2(14, 0);
-			INVERTED = vectors.vec2(15, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(4, 0), --必須
+			CLOSED = vectors.vec2(5, 0), --必須
+			ANGRY = vectors.vec2(7, 0),
+			ANGRY_CENTER = vectors.vec2(8, 0),
+			ANGRY_INVERTED = vectors.vec2(12, 0),
+			CLOSED2 = vectors.vec2(9, 0),
+			NARROW = vectors.vec2(14, 0),
+			INVERTED = vectors.vec2(15, 0),
+		},
 
 		mouth = {
-			CLOSED = vectors.vec2(1, 0);
-			W = vectors.vec2(2, 0);
-			YAWN = vectors.vec2(3, 0);
-			OPENED = vectors.vec2(0, 0);
-			OUT_OF_BREATH = vectors.vec2(4, 0);
-			TEETH = vectors.vec2(5, 0);
-			SAD = vectors.vec2(6, 0);
-		};
+			CLOSED = vectors.vec2(1, 0),
+			W = vectors.vec2(2, 0),
+			YAWN = vectors.vec2(3, 0),
+			OPENED = vectors.vec2(0, 0),
+			OUT_OF_BREATH = vectors.vec2(4, 0),
+			TEETH = vectors.vec2(5, 0),
+			SAD = vectors.vec2(6, 0),
+		},
 
 		emotionSet = {
 			onSleep = {
-				rightEye = "CLOSED";
-				leftEye = "CLOSED";
-				mouth = "YAWN";
-			};
-		};
-	};
+				rightEye = "CLOSED",
+				leftEye = "CLOSED",
+				mouth = "YAWN",
+			},
+		},
+	},
 
 	arms = {
 		callbacks = {
-			onArmStateChanged = function (_, right, left)
+			onArmStateChanged = function(_, right, left)
 				if right == "GUN_MAIN_HAND" and left == "GUN_OFF_HAND" then
 					local isLeftHanded = player:isLeftHanded()
-					if (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem().id == "minecraft:shield" and isLeftHanded) then
-						return {right = "GUN_MAIN_HAND", left = "SHIELD_HAND"}
+					if
+						(player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)
+						or (player:getHeldItem().id == "minecraft:shield" and isLeftHanded)
+					then
+						return { right = "GUN_MAIN_HAND", left = "SHIELD_HAND" }
 					end
 				elseif right == "GUN_OFF_HAND" and left == "GUN_MAIN_HAND" then
 					local isLeftHanded = player:isLeftHanded()
-					if (player:getHeldItem().id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded) then
-						return {right = "SHIELD_HAND", left = "GUN_MAIN_HAND"}
+					if
+						(player:getHeldItem().id == "minecraft:shield" and not isLeftHanded)
+						or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)
+					then
+						return { right = "SHIELD_HAND", left = "GUN_MAIN_HAND" }
 					end
 				end
-			end;
+			end,
 
-			onAdditionalRightArmProcess = function (_, state)
+			onAdditionalRightArmProcess = function(_, state)
 				if state == "GUN_OFF_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)) and Arms.armState.right == "GUN_OFF_HAND" then
+						if
+							(
+								(player:getHeldItem().id == "minecraft:shield" and not isLeftHanded)
+								or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)
+							) and Arms.armState.right == "GUN_OFF_HAND"
+						then
 							Arms:setArmState("SHIELD_HAND", nil)
 						end
 					end, "right_arm_tick")
 					Arms:registerRightArmRenderEvent("GUN_OFF_HAND")
 					return true
 				elseif state == "SHIELD_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id ~= "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id ~= "minecraft:shield" and isLeftHanded)) and Arms.armState.right == "SHIELD_HAND" then
+						if
+							(
+								(player:getHeldItem().id ~= "minecraft:shield" and not isLeftHanded)
+								or (player:getHeldItem(true).id ~= "minecraft:shield" and isLeftHanded)
+							) and Arms.armState.right == "SHIELD_HAND"
+						then
 							Arms:setArmState("GUN_OFF_HAND", nil)
 						end
 					end, "right_arm_tick")
-					events.RENDER:register(function (delta, context)
+					events.RENDER:register(function(delta, context)
 						local isSwingingArm = player:isSwingingArm() and not player:isLeftHanded()
-						ModelAlias.alias.avatar.rightArm:setParentType((isSwingingArm or context == "FIRST_PERSON") and "RightArm" or "Body")
-						ModelAlias.alias.avatar.rightArm:setRot(isSwingingArm and vectors.vec3() or vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 40, 30, 0))
+						ModelAlias.alias.avatar.rightArm:setParentType(
+							(isSwingingArm or context == "FIRST_PERSON") and "RightArm" or "Body"
+						)
+						ModelAlias.alias.avatar.rightArm:setRot(
+							isSwingingArm and vectors.vec3()
+								or vectors.vec3(
+									math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 40,
+									30,
+									0
+								)
+						)
 					end, "right_arm_render")
 				end
-			end;
+			end,
 
-			onAdditionalLeftArmProcess = function (_, state)
+			onAdditionalLeftArmProcess = function(_, state)
 				if state == "GUN_OFF_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id == "minecraft:shield" and isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)) and Arms.armState.left == "GUN_OFF_HAND" then
+						if
+							(
+								(player:getHeldItem().id == "minecraft:shield" and isLeftHanded)
+								or (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)
+							) and Arms.armState.left == "GUN_OFF_HAND"
+						then
 							Arms:setArmState(nil, "SHIELD_HAND")
 						end
 					end, "left_arm_tick")
 					Arms:registerLeftArmRenderEvent("GUN_OFF_HAND")
 					return true
 				elseif state == "SHIELD_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id ~= "minecraft:shield" and isLeftHanded) or (player:getHeldItem(true).id ~= "minecraft:shield" and not isLeftHanded)) and Arms.armState.left == "SHIELD_HAND" then
+						if
+							(
+								(player:getHeldItem().id ~= "minecraft:shield" and isLeftHanded)
+								or (player:getHeldItem(true).id ~= "minecraft:shield" and not isLeftHanded)
+							) and Arms.armState.left == "SHIELD_HAND"
+						then
 							Arms:setArmState(nil, "GUN_OFF_HAND")
 						end
 					end, "left_arm_tick")
-					events.RENDER:register(function (delta, context)
+					events.RENDER:register(function(delta, context)
 						local isSwingingArm = player:isSwingingArm() and player:isLeftHanded()
-						ModelAlias.alias.avatar.leftArm:setParentType((isSwingingArm or context == "FIRST_PERSON") and "LeftArm" or "Body")
-						ModelAlias.alias.avatar.leftArm:setRot(isSwingingArm and vectors.vec3() or vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * -2.5 + 40, -30, 0))
+						ModelAlias.alias.avatar.leftArm:setParentType(
+							(isSwingingArm or context == "FIRST_PERSON") and "LeftArm" or "Body"
+						)
+						ModelAlias.alias.avatar.leftArm:setRot(
+							isSwingingArm and vectors.vec3()
+								or vectors.vec3(
+									math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * -2.5 + 40,
+									-30,
+									0
+								)
+						)
 					end, "left_arm_render")
-				end;
-			end;
-		};
-	};
+				end
+			end,
+		},
+	},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.3;
+		scale = 1.3,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(-1, 0, -8);
-					left = vectors.vec3(1, 0, -8);
-				};
+					right = vectors.vec3(-1, 0, -8),
+					left = vectors.vec3(1, 0, -8),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-1.75, 0, -8);
-					left = vectors.vec3(1.75, 0, -8);
-				};
-			};
+					right = vectors.vec3(-1.75, 0, -8),
+					left = vectors.vec3(1.75, 0, -8),
+				},
+			},
 
 			put = {
-				type = "BODY";
+				type = "BODY",
 
 				pos = {
-					right = vectors.vec3(-3, 3.5, 3);
-					left = vectors.vec3(3, 3.5, 3);
-				};
+					right = vectors.vec3(-3, 3.5, 3),
+					left = vectors.vec3(3, 3.5, 3),
+				},
 
 				rot = {
-					right = vectors.vec3(-45, -90, 0);
-					left = vectors.vec3(-45, 90, 0);
-				};
-			};
-		};
+					right = vectors.vec3(-45, -90, 0),
+					left = vectors.vec3(-45, 90, 0),
+				},
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.generic.explode";
-			pitch = 2;
-		};
-	};
+			name = "minecraft:entity.generic.explode",
+			pitch = 2,
+		},
+	},
 
-	placementObjects = {
-
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {ModelAlias.alias.avatar.gun.Barrel.ShineEffect};
+			models = { ModelAlias.alias.avatar.gun.Barrel.ShineEffect },
 
-			animations = {"main", "gun", "ex_skill_1"};
+			animations = { "main", "gun", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, -160, 0);
-					pos = vectors.vec3(-4.5, 7.75, -44.5);
-				};
+					rot = vectors.vec3(0, -160, 0),
+					pos = vectors.vec3(-4.5, 7.75, -44.5),
+				},
 
 				fin = {
-					rot = vectors.vec3(-15, 215, 0);
-					pos = vectors.vec3(-13.5, 13.5, -25);
-				};
-			};
+					rot = vectors.vec3(-15, 215, 0),
+					pos = vectors.vec3(-13.5, 13.5, -25),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (_)
-					ModelAlias.alias.avatar.gun.Barrel.ShineEffect:setColor(client:hasShaderPack() and vectors.vec3(1, 0.5, 0.5) or vectors.vec3(1, 1, 1))
+				onPreAnimation = function(_)
+					ModelAlias.alias.avatar.gun.Barrel.ShineEffect:setColor(
+						client:hasShaderPack() and vectors.vec3(1, 0.5, 0.5) or vectors.vec3(1, 1, 1)
+					)
 					FaceParts:setEmotion("ANGRY", "ANGRY", "CLOSED", 53, true)
-				end;
+				end,
 
-				onAnimationTick = function (self, tick)
+				onAnimationTick = function(self, tick)
 					if tick == 0 then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.rightArmBottom, ModelAlias.alias.avatar.body)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.gun,
+							ModelAlias.alias.avatar.rightArmBottom,
+							ModelAlias.alias.avatar.body
+						)
 						ModelAlias.alias.avatar.gun = ModelAlias.alias.avatar.rightArmBottom.Gun
 						ModelAlias.alias.avatar.gun:setPos()
 						ModelAlias.alias.avatar.gun:setRot()
@@ -277,65 +325,191 @@ local BlueArchiveCharacter = {
 						sounds:playSound("minecraft:block.chest.locked", player:getPos(), 1, 2)
 					elseif tick == 12 then
 						local bodyYaw = player:getBodyYaw()
-						local particlePos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Shield.Section2):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 3.66, -1, 0, 1, 0):scale(0.0625))
+						local particlePos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Shield.Section2)
+							:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 3.66, -1, 0, 1, 0):scale(0.0625))
 						for _ = 1, 10 do
-							particles:newParticle("S1", particlePos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.6 - 0.3, math.random() * 0.2 - 0.1, 0, 0, 1, 0)):setColor(1, 0.64, 0.59):setLifetime(4)
+							particles
+								:newParticle("S1", particlePos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * 0.6 - 0.3,
+										math.random() * 0.2 - 0.1,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(1, 0.64, 0.59)
+								:setLifetime(4)
 						end
 					elseif tick == 19 then
 						local bodyYaw = player:getBodyYaw()
-						local particlePos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Shield.Section2.Section1):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 3.66, -1, 0, 1, 0):scale(0.0625))
+						local particlePos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Shield.Section2.Section1)
+								:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 3.66, -1, 0, 1, 0):scale(0.0625))
 						for _ = 1, 10 do
-							particles:newParticle("S1", particlePos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.6 - 0.3, math.random() * 0.2 - 0.1, 0, 0, 1, 0)):setColor(1, 0.64, 0.59):setLifetime(4)
+							particles
+								:newParticle("S1", particlePos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * 0.6 - 0.3,
+										math.random() * 0.2 - 0.1,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(1, 0.64, 0.59)
+								:setLifetime(4)
 						end
 					elseif tick == 36 or tick == 45 then
 						sounds:playSound("minecraft:block.anvil.place", player:getPos(), 1, 2)
 					elseif tick == 38 then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.body.Shield.Section2.Section1.GasCylinder1.GasPiston1, ModelAlias.alias.avatar.body.Shield.Section2.Section1.GasCylinder2.GasPiston2}) do
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.body.Shield.Section2.Section1.GasCylinder1.GasPiston1,
+							ModelAlias.alias.avatar.body.Shield.Section2.Section1.GasCylinder2.GasPiston2,
+						}) do
 							local bodyYaw = player:getBodyYaw()
-							local particlePos = ModelUtils.getModelWorldPos(modelPart):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0):scale(0.0625))
+							local particlePos = ModelUtils.getModelWorldPos(modelPart):add(
+								vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0):scale(0.0625)
+							)
 							for _ = 1, 5 do
-								particles:newParticle("S1", particlePos):setScale(0.25):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.06 - 0.03, -0.05, 0, 0, 1, 0)):setColor(1, 0.64, 0.59):setLifetime(4)
+								particles
+									:newParticle("S1", particlePos)
+									:setScale(0.25)
+									:setVelocity(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.06 - 0.03,
+											-0.05,
+											0,
+											0,
+											1,
+											0
+										)
+									)
+									:setColor(1, 0.64, 0.59)
+									:setLifetime(4)
 							end
 						end
 					elseif tick == 47 then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.body.Shield.Section2.GasCylinder3.GasPiston3, ModelAlias.alias.avatar.body.Shield.Section2.GasCylinder4.GasPiston4}) do
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.body.Shield.Section2.GasCylinder3.GasPiston3,
+							ModelAlias.alias.avatar.body.Shield.Section2.GasCylinder4.GasPiston4,
+						}) do
 							local bodyYaw = player:getBodyYaw()
-							local particlePos = ModelUtils.getModelWorldPos(modelPart):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0):scale(0.0625))
+							local particlePos = ModelUtils.getModelWorldPos(modelPart):add(
+								vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0):scale(0.0625)
+							)
 							for _ = 1, 5 do
-								particles:newParticle("S1", particlePos):setScale(0.25):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.06 - 0.03, -0.025, 0, 0, 1, 0)):setColor(1, 0.64, 0.59):setLifetime(4)
+								particles
+									:newParticle("S1", particlePos)
+									:setScale(0.25)
+									:setVelocity(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.06 - 0.03,
+											-0.025,
+											0,
+											0,
+											1,
+											0
+										)
+									)
+									:setColor(1, 0.64, 0.59)
+									:setLifetime(4)
 							end
 						end
 					elseif tick == 53 then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.body.Shield, ModelAlias.alias.avatar.leftArmBottom, ModelAlias.alias.avatar.body)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.body.Shield,
+							ModelAlias.alias.avatar.leftArmBottom,
+							ModelAlias.alias.avatar.body
+						)
 						FaceParts:setEmotion("ANGRY", "ANGRY_CENTER", "CLOSED", 19, true)
 					elseif tick == 55 then
 						local bodyYaw = player:getBodyYaw()
-						local particlePos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Shield.Section2):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 10, 4, 0, 1, 0):scale(0.0625))
+						local particlePos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Shield.Section2)
+								:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 10, 4, 0, 1, 0):scale(0.0625))
 						for _ = 1, 5 do
-							particles:newParticle("S1", particlePos):setScale(0.5):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125, 0, 0, 1, 0)):setColor(0.973, 0.714, 0.29):setLifetime(2)
+							particles
+								:newParticle("S1", particlePos)
+								:setScale(0.5)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * 0.25 - 0.125,
+										math.random() * 0.25 - 0.125,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(0.973, 0.714, 0.29)
+								:setLifetime(2)
 						end
 						sounds:playSound("minecraft:block.anvil.place", player:getPos(), 0.25, 4)
 					elseif tick == 70 then
 						local bodyYaw = player:getBodyYaw()
-						local particlePos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Shield.Section2):add(vectors.rotateAroundAxis(bodyYaw * -1, -2, 3, 4, 0, 1, 0):scale(0.0625))
+						local particlePos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Shield.Section2)
+								:add(vectors.rotateAroundAxis(bodyYaw * -1, -2, 3, 4, 0, 1, 0):scale(0.0625))
 						for _ = 1, 5 do
-							particles:newParticle("S1", particlePos):setScale(0.5):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125, 0, 0, 1, 0)):setColor(0.973, 0.714, 0.29):setLifetime(2)
+							particles
+								:newParticle("S1", particlePos)
+								:setScale(0.5)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * 0.25 - 0.125,
+										math.random() * 0.25 - 0.125,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(0.973, 0.714, 0.29)
+								:setLifetime(2)
 						end
 						sounds:playSound("minecraft:block.anvil.place", player:getPos(), 0.25, 4)
 					elseif tick == 72 then
 						FaceParts:setEmotion("ANGRY", "CLOSED2", "CLOSED", 32, true)
 						sounds:playSound("minecraft:item.flintandsteel.use", player:getPos(), 1, 2)
 					elseif tick == 79 then
-						local particlePos = player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 1, 0, -3, 0, 1, 0))
+						local particlePos =
+							player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 1, 0, -3, 0, 1, 0))
 						particles:newParticle("S1", particlePos)
 						for _ = 1, 100 do
-							local particleOffset = vectors.vec3(math.random() - 0.5, math.random() * 0.5, math.random() - 0.5)
-							particles:newParticle("S1", particlePos:copy():add(particleOffset)):setScale(5):setVelocity(particleOffset)
+							local particleOffset =
+								vectors.vec3(math.random() - 0.5, math.random() * 0.5, math.random() - 0.5)
+							particles
+								:newParticle("S1", particlePos:copy():add(particleOffset))
+								:setScale(5)
+								:setVelocity(particleOffset)
 						end
 						local particleBlock = world.getBlockState(particlePos:copy():add(0, -1, 0)).id
-						if particleBlock ~= "minecraft:air" and particleBlock ~= "minecraft:void_air" and particleBlock ~= "minecraft:cave_air" then
+						if
+							particleBlock ~= "minecraft:air"
+							and particleBlock ~= "minecraft:void_air"
+							and particleBlock ~= "minecraft:cave_air"
+						then
 							for _ = 1, 50 do
-								particles:newParticle("minecraft:block " .. particleBlock, particlePos):setScale(0.75):setVelocity(math.random() * 0.8 - 0.4, math.random() * 1, math.random() * 0.8 - 0.4):setLifetime(40)
+								particles
+									:newParticle("minecraft:block " .. particleBlock, particlePos)
+									:setScale(0.75)
+									:setVelocity(
+										math.random() * 0.8 - 0.4,
+										math.random() * 1,
+										math.random() * 0.8 - 0.4
+									)
+									:setLifetime(40)
 							end
 						end
 						local playerPos = player:getPos()
@@ -347,69 +521,127 @@ local BlueArchiveCharacter = {
 					if tick % 2 == 0 then
 						local particlePos = math.random()
 						if particlePos < 0.4 then
-							self.exSkill.primary.showAmmoParticle(self, player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, -1, particlePos * 7.5, 4, 0, 1, 0)))
+							self.exSkill.primary.showAmmoParticle(
+								self,
+								player:getPos():add(
+									vectors.rotateAroundAxis(
+										player:getBodyYaw() * -1,
+										-1,
+										particlePos * 7.5,
+										4,
+										0,
+										1,
+										0
+									)
+								)
+							)
 						elseif particlePos < 0.6 then
-							self.exSkill.primary.showAmmoParticle(self, player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, (particlePos - 0.4) * 10 - 1, 3, 4, 0, 1, 0)))
+							self.exSkill.primary.showAmmoParticle(
+								self,
+								player:getPos():add(
+									vectors.rotateAroundAxis(
+										player:getBodyYaw() * -1,
+										(particlePos - 0.4) * 10 - 1,
+										3,
+										4,
+										0,
+										1,
+										0
+									)
+								)
+							)
 						else
-							self.exSkill.primary.showAmmoParticle(self, player:getPos():add(vectors.rotateAroundAxis(player:getBodyYaw() * -1, 1, (particlePos - 0.6) * 7.5, 4, 0, 1, 0)))
+							self.exSkill.primary.showAmmoParticle(
+								self,
+								player:getPos():add(
+									vectors.rotateAroundAxis(
+										player:getBodyYaw() * -1,
+										1,
+										(particlePos - 0.6) * 7.5,
+										4,
+										0,
+										1,
+										0
+									)
+								)
+							)
 						end
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self, forcedStop)
+				onPostAnimation = function(self, forcedStop)
 					if ModelAlias.alias.avatar.rightArmBottom.Gun ~= nil then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.rightArmBottom.Gun, ModelAlias.alias.avatar.body, ModelAlias.alias.avatar.rightArmBottom)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.rightArmBottom.Gun,
+							ModelAlias.alias.avatar.body,
+							ModelAlias.alias.avatar.rightArmBottom
+						)
 					end
 					if player:isLeftHanded() then
-						ModelAlias.alias.avatar.gun:setPos(vectors.vec3(0, 12, 0):add(self.gun.gunPosition.put.pos.left))
+						ModelAlias.alias.avatar.gun:setPos(
+							vectors.vec3(0, 12, 0):add(self.gun.gunPosition.put.pos.left)
+						)
 						ModelAlias.alias.avatar.gun:setRot(self.gun.gunPosition.put.rot.left)
 					else
-						ModelAlias.alias.avatar.gun:setPos(vectors.vec3(0, 12, 0):add(self.gun.gunPosition.put.pos.right))
+						ModelAlias.alias.avatar.gun:setPos(
+							vectors.vec3(0, 12, 0):add(self.gun.gunPosition.put.pos.right)
+						)
 						ModelAlias.alias.avatar.gun:setRot(self.gun.gunPosition.put.rot.right)
 					end
 					if ModelAlias.alias.avatar.leftArmBottom.Shield ~= nil then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.leftArmBottom.Shield, ModelAlias.alias.avatar.body, ModelAlias.alias.avatar.leftArmBottom)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.leftArmBottom.Shield,
+							ModelAlias.alias.avatar.body,
+							ModelAlias.alias.avatar.leftArmBottom
+						)
 					end
 					if ExSkill.animationCount >= 0 then
 						ModelAlias.alias.avatar.body.Shield.Section2.ShoulderBelt:setVisible(true)
 					end
-				end;
-			};
+				end,
+			},
 
 			---銃弾を表現するパーティクル
 			---@param self Character07a
 			---@param pos Vector3 パーティクルをスポーンさせる場所
-			showAmmoParticle = function (self, pos)
+			showAmmoParticle = function(self, pos)
 				local bodyYaw = player:getBodyYaw()
-				particles:newParticle("S1", pos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -1, 0, 1, 0)):setLifetime(20)
+				particles
+					:newParticle("S1", pos)
+					:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -1, 0, 1, 0))
+					:setLifetime(20)
 				local smokePos = pos:copy()
 				for _ = 1, 5 do
-					particles:newParticle("S1", smokePos:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.5, 0, 1, 0))):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0)):setGravity(0):setLifetime(20)
+					particles
+						:newParticle("S1", smokePos:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.5, 0, 1, 0)))
+						:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, -0.5, 0, 1, 0))
+						:setGravity(0)
+						:setLifetime(20)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = true;
+		isAltCostumeEnabled = true,
 
 		callbacks = {
-			onAltChange = function (_, isAlt)
+			onAltChange = function(_, isAlt)
 				ModelAlias.alias.avatar.head.CMaskedH:setVisible(isAlt)
-				for _, modelPart in ipairs({ModelAlias.alias.avatar.head.HairEnds, ModelAlias.alias.avatar.body.Hairs}) do
+				for _, modelPart in ipairs({ ModelAlias.alias.avatar.head.HairEnds, ModelAlias.alias.avatar.body.Hairs }) do
 					modelPart:setVisible(not isAlt)
 				end
-			end;
+			end,
 
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "CHEST_PLATE" then
 					ModelAlias.alias.avatar.body.Hairs.BackHair:setPos(0, 0, isVisible and 1 or 0)
 				elseif parts == "LEGGINGS" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
@@ -427,171 +659,169 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SAD", duration, true)
 					end
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "W";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "W",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(40, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(25, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Shield:setPos(4.5, -2.5, 0)
 				ModelAlias.alias.dummy_avatar.body.Shield:setRot(70, 90, 0)
 				ModelAlias.alias.dummy_avatar.body.Shield.Section2.ShoulderBelt:setRot(-55, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-35, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.body.Shield:setPos()
 				ModelAlias.alias.dummy_avatar.body.Shield:setRot(0, 90, 0)
 				ModelAlias.alias.dummy_avatar.body.Shield.Section2.ShoulderBelt:setRot()
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-9.6599, -3.2113, -12.0868)
-			end;
+			end,
 
-			onBeforeModelCopy = function (self)
+			onBeforeModelCopy = function(self)
 				self.deathAnimation.hasShield = Character07a_HoshinoShield.hasShield
 				if self.deathAnimation.hasShield then
 					Character07a_HoshinoShield:setShield(false, false)
 				end
-			end;
+			end,
 
-			onAfterModelCopy = function (self)
+			onAfterModelCopy = function(self)
 				if self.deathAnimation.hasShield then
 					Character07a_HoshinoShield:setShield(true, false)
 				end
-			end;
-		};
+			end,
+		},
 
 		---盾を持っているかどうか
 		---@type boolean
-		hasShield = false;
-	};
+		hasShield = false,
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.body.Hairs.BackHair};
+				models = { ModelAlias.alias.avatar.body.Hairs.BackHair },
 
 				x = {
 					vertical = {
-						min = -150;
-						neutral = -5;
-						max = -5;
+						min = -150,
+						neutral = -5,
+						max = -5,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -90;
-							max = -5;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = -5,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -150;
-							max = -5;
-						};
+							multiplayer = 80,
+							min = -150,
+							max = -5,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = -5;
-						};
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = -5,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = -5;
-						max = -5;
-					};
-				};
-			};
+						min = -90,
+						neutral = -5,
+						max = -5,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.Cowlick};
+				models = { ModelAlias.alias.avatar.head.Cowlick },
 
 				x = {
 					vertical = {
-						min = -30;
-						neutral = -20;
-						max = 0;
+						min = -30,
+						neutral = -20,
+						max = 0,
 
 						bodyY = {
-							multiplayer = -40;
-							min = -30;
-							max = 0;
-						};
-					};
+							multiplayer = -40,
+							min = -30,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -30;
-						neutral = -20;
-						max = 0;
+						min = -30,
+						neutral = -20,
+						max = 0,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 150;
-						};
-					};
-				};
+							multiplayer = -80,
+							min = 0,
+							max = 150,
+						},
+					},
+				},
 
 				y = {
 					vertical = {
-						min = 40;
-						neutral = 40;
-						max = 40;
-					};
+						min = 40,
+						neutral = 40,
+						max = 40,
+					},
 
 					horizontal = {
-						min = 40;
-						neutral = 40;
-						max = 40;
-					};
-				};
-			};
-		};
-	};
+						min = 40,
+						neutral = 40,
+						max = 40,
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		---盾を制御するクラス
 		---@type Character07a.HoshinoShield
 		Character07a_HoshinoShield = require("scripts.hoshino_shield")
 
 		Character07a_HoshinoShield:init()
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

@@ -10,17 +10,17 @@
 ---@field public shouldDeinit boolean このオブジェクトを破棄するかどうか。trueにするとオブジェクトが破棄され、その際に、onDeinit()コールバック関数が呼ばれる。
 ---@field public callbacks? SpawnObject.CallbackSet スポーンオブジェクトのコールバック関数
 local SpawnObject = {
-    ---コンストラクタ
-    ---@return SpawnObject
-    new = function ()
-        ---@type SpawnObject
-        local instance = MiscUtils.instantiate(SpawnObject)
+	---コンストラクタ
+	---@return SpawnObject
+	new = function()
+		---@type SpawnObject
+		local instance = MiscUtils.instantiate(SpawnObject)
 
-        instance.uuid = client.intUUIDToString(client.generateUUID())
-        instance.shouldDeinit = false
+		instance.uuid = client.intUUIDToString(client.generateUUID())
+		instance.shouldDeinit = false
 
-        return instance
-    end;
+		return instance
+	end,
 }
 
 return SpawnObject

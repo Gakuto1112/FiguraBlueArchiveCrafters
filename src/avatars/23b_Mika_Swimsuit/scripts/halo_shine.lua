@@ -13,12 +13,13 @@ local HaloShine = {
 	---コンストラクタ
 	---@param target ModelPart 制御対象のモデルパーツ
 	---@param uvOffset Vector2 白いパーティクルからの相対UVオフセット値
-	new = function (target, uvOffset)
-        ---@type Character23b.HaloShine
-        local instance = MiscUtils.instantiate(Character23b_HaloShine, SpawnObject)
+	new = function(target, uvOffset)
+		---@type Character23b.HaloShine
+		local instance = MiscUtils.instantiate(Character23b_HaloShine, SpawnObject)
 
 		instance.object = target
-		instance.posOffset = instance.object:getPivot():copy():sub(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable:getPivot())
+		instance.posOffset =
+			instance.object:getPivot():copy():sub(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable:getPivot())
 		instance.uvOffset = uvOffset:copy()
 		instance.isShineVisible = false
 		instance.shineCount = math.random(0, 400)
@@ -28,14 +29,14 @@ local HaloShine = {
 
 		instance.callbacks = {
 			---@param self Character23b.HaloShine
-			onInit = function (self)
+			onInit = function(self)
 				self.object:setVisible(false)
 				self.object:setPos(self.posOffset:copy():scale(-1))
 				self.object:setUVPixels(self.uvOffset:copy():scale(-1))
-			end;
+			end,
 
 			---@param self Character23b.HaloShine
-			onTick = function (self)
+			onTick = function(self)
 				if self.shineCount == 0 then
 					if self.isShineVisible then
 						self.shineCount = math.random(0, 400) + 1
@@ -49,7 +50,11 @@ local HaloShine = {
 						local cMagenta = vectors.vec3(0.969, 0.906, 1.000)
 						local shineColor = cBlue:copy():sub(cPink):scale(math.abs(math.cos(yaw + 45))):add(cPink)
 						shineColor = cMagenta:copy():sub(shineColor):scale(heightRandomValue):add(shineColor)
-						self.object:setPos(vectors.rotateAroundAxis(yaw, 0, heightRandomValue * 3 - 2, 2 + math.random() * 5, 0, 1, 0):sub(self.posOffset))
+						self.object:setPos(
+							vectors
+								.rotateAroundAxis(yaw, 0, heightRandomValue * 3 - 2, 2 + math.random() * 5, 0, 1, 0)
+								:sub(self.posOffset)
+						)
 						self.object:setColor(shineColor)
 						self.shineCount = self.shineLength + 1
 					end
@@ -64,12 +69,12 @@ local HaloShine = {
 						self.flickerCount = 1
 					end
 
-					self.flickerCount = math.max(self.flickerCount - 1 / self.flickerLength , 0)
+					self.flickerCount = math.max(self.flickerCount - 1 / self.flickerLength, 0)
 				end
-			end;
+			end,
 
 			---@param self Character23b.HaloShine
-			onRender = function (self, delta)
+			onRender = function(self, delta)
 				if self.isShineVisible then
 					local trueTick = self.shineCount + delta
 					local baseScale = 1
@@ -83,13 +88,15 @@ local HaloShine = {
 					trueFlickScale = trueFlickScale < 0 and trueFlickScale * -1 or trueFlickScale
 
 					self.object:setScale(baseScale * (1 - trueFlickScale * 0.2))
-					self.object:setColor(vectors.vec3(1, 1, 1):scale(1 - trueFlickScale * (client:hasShaderPack() and 0.2 or 0.05)))
+					self.object:setColor(
+						vectors.vec3(1, 1, 1):scale(1 - trueFlickScale * (client:hasShaderPack() and 0.2 or 0.05))
+					)
 				end
-			end;
+			end,
 		}
 
 		return instance
-	end;
+	end,
 }
 
 return HaloShine

@@ -5,34 +5,34 @@
 local PieManager = {
 	---コンストラクタ
 	---@return Character24a.PieManager
-	new = function ()
+	new = function()
 		---@type Character24a.PieManager
 		local instance = MiscUtils.instantiate(Character24a_PieManager, SpawnObjectManager)
 
 		instance.managerName = "pie"
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function ()
+	init = function()
 		---@diagnostic disable-next-line: discard-returns
 		models:newPart("script_pie", "World")
-	end;
+	end,
 
 	---パイオブジェクトインスタンスを生成して返す
 	---@param startPos Vector3 パイオブジェクトをスポーンさせるワールド位置
 	---@return Character24a.Pie instance 生成したインスタンス
-	getObject = function (_, startPos)
+	getObject = function(_, startPos)
 		return Character24a_Pie.new(startPos)
-	end;
+	end,
 
-    ---パイオブジェクトをスポーンさせる
+	---パイオブジェクトをスポーンさせる
 	---@param self Character24a.PieManager
 	---@param startPos Vector3 パイオブジェクトをスポーンさせるワールド位置
-    spawn = function (self, startPos)
-        SpawnObjectManager.spawn(self, startPos)
-    end;
+	spawn = function(self, startPos)
+		SpawnObjectManager.spawn(self, startPos)
+	end,
 }
 
 return PieManager

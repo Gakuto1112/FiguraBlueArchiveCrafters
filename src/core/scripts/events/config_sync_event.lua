@@ -4,17 +4,17 @@
 local ConfigSyncEvent = {
 	---コンストラクタ
 	---@return ConfigSyncEvent instance
-	new = function ()
+	new = function()
 		---@type ConfigSyncEvent
 		local instance = MiscUtils.instantiate(ConfigSyncEvent, AbstractEvent)
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function (self)
+	init = function(self)
 		EventManager.events["ON_CONFIG_SYNC"] = self:new()
-	end;
+	end,
 }
 
 return ConfigSyncEvent

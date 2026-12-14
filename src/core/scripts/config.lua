@@ -11,19 +11,19 @@
 ---@field public syncConfigs {[string]: any} 同期する設定値を格納するテーブル
 ---@field package isSynced boolean 設定値がホストと同期されているかどうか
 local Config = {
-	SYNC_INTERVAL = 300;
+	SYNC_INTERVAL = 300,
 
-	defaultValues = {};
-	nextSyncCount = 0;
-	syncConfigs = {};
-	isSynced = false;
+	defaultValues = {},
+	nextSyncCount = 0,
+	syncConfigs = {},
+	isSynced = false,
 
-    ---初期化関数
-    ---@param self Config
-    init = function (self)
+	---初期化関数
+	---@param self Config
+	init = function(self)
 		if host:isHost() then
 			self.isSynced = true
-			events.TICK:register(function ()
+			events.TICK:register(function()
 				if self.nextSyncCount == 0 then
 					pings.config_syncAvatarConfigs(self.syncConfigs)
 					self.nextSyncCount = self.SYNC_INTERVAL
@@ -32,7 +32,7 @@ local Config = {
 				end
 			end)
 		end
-    end;
+	end,
 
 	---設定を読み出す。
 	---@param self Config
@@ -40,7 +40,7 @@ local Config = {
 	---@param keyName string 読み出す設定の名前
 	---@param defaultValue any 該当の設定が無い場合や、ホスト外での実行の場合はこの値が返される。
 	---@return any loadedValue 読み出した値
-	loadConfig = function (self, storage, keyName, defaultValue)
+	loadConfig = function(self, storage, keyName, defaultValue)
 		if host:isHost() then
 			if storage == "PUBLIC" then
 				config:setName("FiguraBlueArchiveCrafters_public")
@@ -58,14 +58,14 @@ local Config = {
 		else
 			return defaultValue
 		end
-	end;
+	end,
 
 	---設定を保存する。
 	---@param self Config
 	---@param storage Config.StorageType 書き込み先のストレージ
 	---@param keyName string 保存する設定の名前
 	---@param valueToSave any 保存する値
-	saveConfig = function (self, storage, keyName, valueToSave)
+	saveConfig = function(self, storage, keyName, valueToSave)
 		if host:isHost() then
 			if storage == "PUBLIC" then
 				config:setName("FiguraBlueArchiveCrafters_public")
@@ -78,7 +78,7 @@ local Config = {
 				config:save(keyName, valueToSave)
 			end
 		end
-	end;
+	end,
 }
 
 ---アバター設定を他Figuraクライアントと同期する。

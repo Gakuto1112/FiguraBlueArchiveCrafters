@@ -1,35 +1,35 @@
 ---@class Character04a.ExSkill1TextObjectManager : SpawnObjectManager Exスキル1で使用するテキストオブジェクトのマネージャークラス
 local ExSkill1TextObjectManager = {
-    ---コンストラクタ
-    ---@return Character04a.ExSkill1TextObjectManager
-    new = function ()
-        ---@type Character04a.ExSkill1TextObjectManager
-        local instance = MiscUtils.instantiate(Character04a_ExSkill1TextObjectManager, SpawnObjectManager)
+	---コンストラクタ
+	---@return Character04a.ExSkill1TextObjectManager
+	new = function()
+		---@type Character04a.ExSkill1TextObjectManager
+		local instance = MiscUtils.instantiate(Character04a_ExSkill1TextObjectManager, SpawnObjectManager)
 
-        instance.managerName = "ex_skill_1_text_object"
+		instance.managerName = "ex_skill_1_text_object"
 
-        return instance
-    end;
+		return instance
+	end,
 
-    ---初期化関数
-    init = function ()
-        ---@diagnostic disable-next-line: discard-returns
-        models:newPart("script_ex_skill_1_text_object")
-    end;
+	---初期化関数
+	init = function()
+		---@diagnostic disable-next-line: discard-returns
+		models:newPart("script_ex_skill_1_text_object")
+	end,
 
-    ---テキストオブジェクトのインスタンスを生成して返す。
-    ---@param text string オブジェクトに設定するテキスト
-    ---@return Character04a.ExSkill1TextObject instance 生成したインスタンス
-    getObject = function (_, text)
-        return Character04a_ExSkill1TextObject.new(text)
-    end;
+	---テキストオブジェクトのインスタンスを生成して返す。
+	---@param text string オブジェクトに設定するテキスト
+	---@return Character04a.ExSkill1TextObject instance 生成したインスタンス
+	getObject = function(_, text)
+		return Character04a_ExSkill1TextObject.new(text)
+	end,
 
-    ---テキストオブジェクトを生成する。
-    ---@param self Character04a.ExSkill1TextObjectManager
-    ---@param text string オブジェクトに設定するテキスト
-    spawn = function (self, text)
-        SpawnObjectManager.spawn(self, text)
-    end;
+	---テキストオブジェクトを生成する。
+	---@param self Character04a.ExSkill1TextObjectManager
+	---@param text string オブジェクトに設定するテキスト
+	spawn = function(self, text)
+		SpawnObjectManager.spawn(self, text)
+	end,
 }
 
 return ExSkill1TextObjectManager

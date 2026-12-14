@@ -2,19 +2,19 @@
 local FadingBlockManager = {
 
 	---コンストラクタ
-	new = function ()
+	new = function()
 		local instance = MiscUtils.instantiate(Character20c_FadingBlockManager, SpawnObjectManager)
 
 		instance.managerName = "fading_block"
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function ()
+	init = function()
 		local areaModel = models:newPart("script_fading_block_area")
 		areaModel:setPos(-8, -15.9, -8)
-	end;
+	end,
 
 	---消えるブロックのインスタンスを生成して返す。
 	---@param pos Vector3 ブロックをスポーンさせる座標
@@ -23,9 +23,9 @@ local FadingBlockManager = {
 	---@param lifetime integer このブロックが消えるまでの時間
 	---@param shouldShine boolean `lifetime`が0になったときに光って消えるかどうか
 	---@param shineTime? integer ブロックが輝く時間
-	getObject = function (_, pos, block, blockProperty, lifetime, shouldShine, shineTime)
+	getObject = function(_, pos, block, blockProperty, lifetime, shouldShine, shineTime)
 		return Character20c_FadingBlock.new(pos, block, blockProperty, lifetime, shouldShine, shineTime)
-	end;
+	end,
 
 	---消えるブロックをスポーンさせる。
 	---@param pos Vector3 ブロックをスポーンさせる座標
@@ -34,9 +34,9 @@ local FadingBlockManager = {
 	---@param lifetime integer このブロックが消えるまでの時間
 	---@param shouldShine boolean `lifetime`が0になったときに光って消えるかどうか
 	---@param shineTime? integer ブロックが輝く時間
-	spawn = function (self, pos, block, blockProperty, lifetime, shouldShine, shineTime)
+	spawn = function(self, pos, block, blockProperty, lifetime, shouldShine, shineTime)
 		SpawnObjectManager.spawn(self, pos, block, blockProperty, lifetime, shouldShine, shineTime)
-	end;
+	end,
 }
 
 return FadingBlockManager

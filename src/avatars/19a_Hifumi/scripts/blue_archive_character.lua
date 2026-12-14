@@ -59,173 +59,204 @@
 ---@type Character19a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "19a_Hifumi";
+		avatarName = "19a_Hifumi",
 
 		birth = {
-			month = 11;
-			day = 27;
-		};
-	};
+			month = 11,
+			day = 27,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			INVERTED = vectors.vec2(5, 0);
-			WORRY = vectors.vec2(6, 0);
-			WORRY_CENTER = vectors.vec2(8, 0);
-			UNEQUAL = vectors.vec2(10, 0);
-			SURPRISED_INVERTED = vectors.vec2(12, 0);
-			NORMAL_CENTER = vectors.vec2(13, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			INVERTED = vectors.vec2(5, 0),
+			WORRY = vectors.vec2(6, 0),
+			WORRY_CENTER = vectors.vec2(8, 0),
+			UNEQUAL = vectors.vec2(10, 0),
+			SURPRISED_INVERTED = vectors.vec2(12, 0),
+			NORMAL_CENTER = vectors.vec2(13, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			WORRY = vectors.vec2(6, 0);
-			WORRY_CENTER = vectors.vec2(8, 0);
-			UNEQUAL = vectors.vec2(9, 0);
-			WORRY_INVERTED = vectors.vec2(10, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			WORRY = vectors.vec2(6, 0),
+			WORRY_CENTER = vectors.vec2(8, 0),
+			UNEQUAL = vectors.vec2(9, 0),
+			WORRY_INVERTED = vectors.vec2(10, 0),
+		},
 
 		mouth = {
-			ANXIOUS = vectors.vec2(0, 0);
-			O = vectors.vec2(1, 0);
-			SURPRISED = vectors.vec2(2, 0);
-			SMILE = vectors.vec2(3, 0);
-			OPENED = vectors.vec2(4, 0);
-			OPENED_SMALL = vectors.vec2(5, 0);
-			ANXIOUS_SMALL = vectors.vec2(6, 0);
-			CLOSED = vectors.vec2(7, 0);
-		};
-	};
+			ANXIOUS = vectors.vec2(0, 0),
+			O = vectors.vec2(1, 0),
+			SURPRISED = vectors.vec2(2, 0),
+			SMILE = vectors.vec2(3, 0),
+			OPENED = vectors.vec2(4, 0),
+			OPENED_SMALL = vectors.vec2(5, 0),
+			ANXIOUS_SMALL = vectors.vec2(6, 0),
+			CLOSED = vectors.vec2(7, 0),
+		},
+	},
 
-	arms = {
-
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.5;
+		scale = 1.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0.5, 1, -5);
-					left = vectors.vec3(0.5, 1, -5);
-				};
+					right = vectors.vec3(0.5, 1, -5),
+					left = vectors.vec3(0.5, 1, -5),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-1.75, 0, -6);
-					left = vectors.vec3(1.75, 0, -6);
-				};
-			};
+					right = vectors.vec3(-1.75, 0, -6),
+					left = vectors.vec3(1.75, 0, -6),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
 	placementObjects = {
 		{
-			model = models.models.ex_skill_1.PeroroDisc;
+			model = models.models.ex_skill_1.PeroroDisc,
 
 			boundingBox = {
-				size = vectors.vec3(8, 42, 8);
-			};
+				size = vectors.vec3(8, 42, 8),
+			},
 
-			placementMode = "MOVE";
+			placementMode = "MOVE",
 
 			---デコイペロロのアニメーションカウンター。-1はアニメーション停止を示す。
 			---@type integer
-			animationTick = -1;
+			animationTick = -1,
 
 			callbacks = {
-				onDeinit = function (self, placementObject)
+				onDeinit = function(self, placementObject)
 					placementObject.object.Peroro:setVisible(false)
-					for _, animName in ipairs({"peroro_start", "peroro_loop"}) do
+					for _, animName in ipairs({ "peroro_start", "peroro_loop" }) do
 						animations["models.ex_skill_1"][animName]:stop()
 					end
 					self.placementObjects[1].animationTick = -1
-				end;
+				end,
 
-				onTick = function (self, placementObject)
+				onTick = function(self, placementObject)
 					if self.placementObjects[1].animationTick >= 0 then
 						if self.placementObjects[1].animationTick == 8 then
 							animations["models.ex_skill_1"]["peroro_loop"]:play()
 						end
-						if self.placementObjects[1].animationTick > 0 and self.placementObjects[1].animationTick % 12 == 0 then
-							local colors = {vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1)}
+						if
+							self.placementObjects[1].animationTick > 0
+							and self.placementObjects[1].animationTick % 12 == 0
+						then
+							local colors =
+								{ vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1) }
 							for _ = 1, 4 do
-								particles:newParticle("minecraft:note", placementObject.currentPos:copy():add(math.random() * 3 - 1.5, math.random() * 2, math.random() * 3 - 1.5)):setColor(colors[math.random(#colors)])
+								particles
+									:newParticle(
+										"minecraft:note",
+										placementObject.currentPos
+											:copy()
+											:add(math.random() * 3 - 1.5, math.random() * 2, math.random() * 3 - 1.5)
+									)
+									:setColor(colors[math.random(#colors)])
 							end
-							sounds:playSound("minecraft:entity.experience_orb.pickup", placementObject.currentPos, 0.25, math.random() * 0.5 + 1.5)
+							sounds:playSound(
+								"minecraft:entity.experience_orb.pickup",
+								placementObject.currentPos,
+								0.25,
+								math.random() * 0.5 + 1.5
+							)
 						end
-						if self.placementObjects[1].animationTick >= 21 and (self.placementObjects[1].animationTick - 8) % 19 == 0 then
-							local colors = {vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1)}
+						if
+							self.placementObjects[1].animationTick >= 21
+							and (self.placementObjects[1].animationTick - 8) % 19 == 0
+						then
+							local colors =
+								{ vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1) }
 							local color = colors[math.random(#colors)]
 							for i = 0, 12 do
-								particles:newParticle("minecraft:electric_spark", placementObject.currentPos):setScale(1):setVelocity(vectors.rotateAroundAxis(i * 30, 0, 0, math.random() * 0.05 + 0.05, 0, 1, 0)):setColor(color):setLifetime(math.random(12, 16))
+								particles
+									:newParticle("minecraft:electric_spark", placementObject.currentPos)
+									:setScale(1)
+									:setVelocity(
+										vectors.rotateAroundAxis(i * 30, 0, 0, math.random() * 0.05 + 0.05, 0, 1, 0)
+									)
+									:setColor(color)
+									:setLifetime(math.random(12, 16))
 							end
 						end
 						self.placementObjects[1].animationTick = self.placementObjects[1].animationTick + 1
 					end
-				end;
+				end,
 
-				onGround = function (self, placementObject)
+				onGround = function(self, placementObject)
 					if self.placementObjects[1].animationTick == -1 then
 						placementObject.object.Peroro:setVisible(true)
 						animations["models.ex_skill_1"]["peroro_start"]:play()
-						local colors = {vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1)}
+						local colors = { vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1) }
 						for _ = 1, 20 do
-							local offset = vectors.vec3(math.random() * 3 - 1.5, math.random() * 2, math.random() * 3 - 1.5)
+							local offset =
+								vectors.vec3(math.random() * 3 - 1.5, math.random() * 2, math.random() * 3 - 1.5)
 							local velocityOffset = offset:copy():scale(0.025)
 							velocityOffset.y = 0.2
-							particles:newParticle("minecraft:electric_spark", placementObject.currentPos:copy():add(offset)):setScale(1.5):setVelocity(velocityOffset):setColor(colors[math.random(#colors)]):setLifetime(math.random(8, 12))
+							particles
+								:newParticle("minecraft:electric_spark", placementObject.currentPos:copy():add(offset))
+								:setScale(1.5)
+								:setVelocity(velocityOffset)
+								:setColor(colors[math.random(#colors)])
+								:setLifetime(math.random(8, 12))
 						end
 						sounds:playSound("minecraft:entity.item.pickup", placementObject.currentPos, 1, 1)
 						self.placementObjects[1].animationTick = 0
 					end
-				end;
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {models.models.ex_skill_1.GlowEffect};
+			models = { models.models.ex_skill_1.GlowEffect },
 
-			animations = {"main", "gun", "ex_skill_1"};
+			animations = { "main", "gun", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 180, 0);
-					pos = vectors.vec3(0, 15, -29);
-				};
+					rot = vectors.vec3(0, 180, 0),
+					pos = vectors.vec3(0, 15, -29),
+				},
 
 				fin = {
-					rot = vectors.vec3(0, 215, 0);
-					pos = vectors.vec3(-4.5, 2, -74);
-				};
-			};
+					rot = vectors.vec3(0, 215, 0),
+					pos = vectors.vec3(-4.5, 2, -74),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function ()
+				onPreAnimation = function()
 					PlacementObjectManager:removeAll()
 					models.script_placement_object.PeroroDisc:moveTo(models.models.ex_skill_1)
 					models.models.ex_skill_1.PeroroDisc:setPos()
@@ -233,9 +264,9 @@ local BlueArchiveCharacter = {
 					models.models.ex_skill_1.PeroroDisc:setVisible(true)
 					FaceParts:setEmotion("INVERTED", "NORMAL", "ANXIOUS", 8, true)
 					sounds:playSound("minecraft:item.armor.equip_leather", player:getPos(), 1, 1)
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 0 then
 						ModelUtils.moveTo(ModelAlias.alias.avatar.gun, models.models.main, ModelAlias.alias.avatar.body)
 						ModelAlias.alias.avatar.gun = models.models.main.Gun
@@ -247,7 +278,18 @@ local BlueArchiveCharacter = {
 					elseif tick == 18 then
 						for i = 0, 11 do
 							local offset = vectors.rotateAroundAxis(i * 30, 0, 0, 0.25, 0, 1, 0)
-							particles:newParticle("minecraft:campfire_cosy_smoke", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Backpack.ExSkill1ParticleAnchor1):copy():add(offset)):setScale(1):setVelocity(offset:copy():scale(0.05):add(0, 0.025, 0)):setLifetime(12)
+							particles
+								:newParticle(
+									"minecraft:campfire_cosy_smoke",
+									ModelUtils.getModelWorldPos(
+										ModelAlias.alias.avatar.body.Backpack.ExSkill1ParticleAnchor1
+									)
+										:copy()
+										:add(offset)
+								)
+								:setScale(1)
+								:setVelocity(offset:copy():scale(0.05):add(0, 0.025, 0))
+								:setLifetime(12)
 						end
 						sounds:playSound("minecraft:block.chiseled_bookshelf.insert", player:getPos(), 1, 1)
 					elseif tick == 27 then
@@ -269,10 +311,25 @@ local BlueArchiveCharacter = {
 					elseif tick == 58 then
 						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "ANXIOUS", 10, true)
 					elseif tick == 62 then
-						local colors = {vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1)}
+						local colors = { vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1) }
 						local anchorPos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.PeroroDisc)
 						for i = 0, 11 do
-							particles:newParticle("minecraft:electric_spark", anchorPos):setVelocity(vectors.rotateAroundAxis(i * 30, 0, math.random() * 0.05 - 0.025 + 0.05, 0.1, 0, 1, 0)):setColor(colors[math.random(#colors)]):setGravity(0.1):setLifetime(16)
+							particles
+								:newParticle("minecraft:electric_spark", anchorPos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										i * 30,
+										0,
+										math.random() * 0.05 - 0.025 + 0.05,
+										0.1,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(colors[math.random(#colors)])
+								:setGravity(0.1)
+								:setLifetime(16)
 						end
 						sounds:playSound("minecraft:entity.generic.small_fall", anchorPos, 0.5, 1.2)
 						sounds:playSound("minecraft:block.dispenser.dispense", anchorPos, 1, 1.5)
@@ -282,24 +339,73 @@ local BlueArchiveCharacter = {
 
 					if tick >= 26 and tick <= 43 then
 						local bodyYaw = player:getBodyYaw()
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Backpack.ExSkill1ItemAnchor)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.body.Backpack.ExSkill1ItemAnchor)
 						for _ = 1, 4 do
-							particles:newParticle("minecraft:campfire_cosy_smoke", anchorPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.6 - 0.3, math.random() * 0.2 - 0.1, math.random() * 0.2 - 0.1, 0, 1, 0))):setScale(1):setLifetime(8)
+							particles
+								:newParticle(
+									"minecraft:campfire_cosy_smoke",
+									anchorPos:copy():add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.6 - 0.3,
+											math.random() * 0.2 - 0.1,
+											math.random() * 0.2 - 0.1,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(1)
+								:setLifetime(8)
 						end
-						local colors = {vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1)}
+						local colors = { vectors.vec3(1, 1, 0), vectors.vec3(0.52, 1, 1), vectors.vec3(0.96, 0.38, 1) }
 						if (tick - 26) % 2 == 0 then
 							local offsetX = math.random() * 0.6 - 0.3
-							particles:newParticle("minecraft:electric_spark", anchorPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, offsetX, 0, math.random() * 0.2 - 0.1, 0, 1, 0))):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, offsetX * 0.1, 0.1, 0.05, 0, 1, 0)):setColor(colors[math.random(#colors)]):setLifetime(12)
+							particles
+								:newParticle(
+									"minecraft:electric_spark",
+									anchorPos:copy():add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											offsetX,
+											0,
+											math.random() * 0.2 - 0.1,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, offsetX * 0.1, 0.1, 0.05, 0, 1, 0))
+								:setColor(colors[math.random(#colors)])
+								:setLifetime(12)
 						end
 						if (tick - 26) % 3 == 0 then
 							---@diagnostic disable-next-line: invisible
-							Character19a_ItemLauncher:launch(CompatibilityUtils.registries.item[math.random(#CompatibilityUtils.registries.item)], anchorPos, bodyYaw * -1, 0.25, vectors.rotateAroundAxis(bodyYaw * -1, (((tick - 26) % 6 == 0) and 1 or -1) * (math.random() + 2), 4, 0, 0, 1, 0), 30)
+							Character19a_ItemLauncher:launch(
+								CompatibilityUtils.registries.item[math.random(#CompatibilityUtils.registries.item)],
+								anchorPos,
+								bodyYaw * -1,
+								0.25,
+								vectors.rotateAroundAxis(
+									bodyYaw * -1,
+									(((tick - 26) % 6 == 0) and 1 or -1) * (math.random() + 2),
+									4,
+									0,
+									0,
+									1,
+									0
+								),
+								30
+							)
 							sounds:playSound("minecraft:entity.item.pickup", anchorPos, 0.75, math.random() * 0.4 + 0.8)
 						end
 					end
-				end;
+				end,
 
-				onPostAnimation = function (_, forcedStop)
+				onPostAnimation = function(_, forcedStop)
 					models.models.ex_skill_1.PeroroDisc:setVisible(false)
 					models.models.ex_skill_1.PeroroDisc:moveTo(models.script_placement_object)
 					ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.body, models.models.main)
@@ -307,34 +413,38 @@ local BlueArchiveCharacter = {
 					ModelAlias.alias.avatar.gun:setVisible(false)
 					if not forcedStop then
 						local bodyYaw = player:getBodyYaw()
-						PlacementObjectManager:spawn(1, player:getPos():copy():add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 1, 4.3594, 0, 1, 0)), bodyYaw * -1 + 180)
+						PlacementObjectManager:spawn(
+							1,
+							player:getPos():copy():add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 1, 4.3594, 0, 1, 0)),
+							bodyYaw * -1 + 180
+						)
 					else
 						Character19a_ItemLauncher:removeAll()
 					end
-				end;
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = true;
+		isAltCostumeEnabled = true,
 
 		callbacks = {
-			onAltChange = function (_, isAlt)
+			onAltChange = function(_, isAlt)
 				ModelAlias.alias.avatar.head.CMaskedH:setVisible(isAlt)
-			end;
+			end,
 
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "LEGGINGS" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
-			onPlay = function (_, type, duration)
+			onPlay = function(_, type, duration)
 				if type == "GOOD" then
 					FaceParts:setEmotion("NORMAL", "NORMAL", "OPENED", duration, true)
 				elseif type == "HEART" then
@@ -346,54 +456,55 @@ local BlueArchiveCharacter = {
 				elseif type == "SWEAT" then
 					FaceParts:setEmotion("WORRY", "WORRY", "ANXIOUS", duration, true)
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "OPENED";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "OPENED",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
-				for _, modelPart in ipairs({ModelAlias.alias.head_block_avatar.head.HairTails.RightHairTail, ModelAlias.alias.head_block_avatar.head.HairTails.LeftHairTail}) do
+			onAfterModelCopy = function()
+				for _, modelPart in ipairs({
+					ModelAlias.alias.head_block_avatar.head.HairTails.RightHairTail,
+					ModelAlias.alias.head_block_avatar.head.HairTails.LeftHairTail,
+				}) do
 					modelPart:setScale(1, 0.67, 1)
 				end
 				ModelAlias.alias.head_block_avatar.head.HairTails.RightHairTail.RightHairTailZPivot:setRot(0, 0, 5)
 				ModelAlias.alias.head_block_avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot:setRot(0, 0, -5)
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(55, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.head.HairTails.RightHairTail.RightHairTailZPivot:setRot(0, 0, 10)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot:setRot(0, 0, -10)
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(55, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.HairTails.RightHairTail:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail:setRot(30, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.body.Backpack.OpenableBackpackBase.PeroroTip1:setRot(120, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Backpack.OpenableBackpackBase.PeroroTip2:setRot(120, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Backpack.OpenableBackpackBase.PeroroRightWing:setRot(0, 40, 0)
@@ -406,402 +517,408 @@ local BlueArchiveCharacter = {
 				ModelAlias.alias.dummy_avatar.head.HairTails.RightHairTail.RightHairTailZPivot:setRot(0, 0, 10)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail:setRot(-30, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot:setRot(0, 0, -20)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.RightHairTail, ModelAlias.alias.avatar.head.HairTails.LeftHairTail};
+				models = {
+					ModelAlias.alias.avatar.head.HairTails.RightHairTail,
+					ModelAlias.alias.avatar.head.HairTails.LeftHairTail,
+				},
 
 				x = {
 					vertical = {
-						min = -180;
-						neutral = -5;
-						max = 90;
-						headRotMultiplayer = -1;
-						sneakOffset = -30;
+						min = -180,
+						neutral = -5,
+						max = 90,
+						headRotMultiplayer = -1,
+						sneakOffset = -30,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = 0.05,
+							min = -90,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -180;
-							max = 0;
-						};
-					};
+							multiplayer = 80,
+							min = -180,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.RightHairTail.RightHairTailZPivot};
+				models = { ModelAlias.alias.avatar.head.HairTails.RightHairTail.RightHairTailZPivot },
 
 				z = {
 					vertical = {
-						min = -32.5;
-						neutral = 20;
-						max = 90;
+						min = -32.5,
+						neutral = 20,
+						max = 90,
 
 						headX = {
-							multiplayer = -20;
-							min = 0;
-							max = 20;
-						};
+							multiplayer = -20,
+							min = 0,
+							max = 20,
+						},
 
 						headZ = {
-							multiplayer = -80;
-							min = -32.5;
-							max = 90;
-						};
-					};
+							multiplayer = -80,
+							min = -32.5,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -32.5;
-						neutral = 10;
-						max = 90;
-					};
-				};
-			};
+						min = -32.5,
+						neutral = 10,
+						max = 90,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot};
+				models = { ModelAlias.alias.avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot },
 
 				z = {
 					vertical = {
-						min = -90;
-						neutral = -20;
-						max = 32.5;
+						min = -90,
+						neutral = -20,
+						max = 32.5,
 
 						headX = {
-							multiplayer = 20;
-							min = -20;
-							max = 0;
-						};
+							multiplayer = 20,
+							min = -20,
+							max = 0,
+						},
 
 						headZ = {
-							multiplayer = -80;
-							min = -90;
-							max = 32.5;
-						};
-					};
+							multiplayer = -80,
+							min = -90,
+							max = 32.5,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = -20;
-						max = 32.5;
-					};
-				};
-			};
+						min = -90,
+						neutral = -20,
+						max = 32.5,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroTip1, ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroTip2};
+				models = {
+					ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroTip1,
+					ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroTip2,
+				},
 
 				x = {
 					vertical = {
-						min = -85;
-						neutral = 0;
-						max = 157.5;
+						min = -85,
+						neutral = 0,
+						max = 157.5,
 
 						bodyX = {
-							multiplayer = 40;
-							min = -85;
-							max = 85;
-						};
+							multiplayer = 40,
+							min = -85,
+							max = 85,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = 0;
-							max = 157.5;
-						};
+							multiplayer = 80,
+							min = 0,
+							max = 157.5,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 90;
-						};
-
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 0;
-						max = 157.5;
+						min = 0,
+						neutral = 0,
+						max = 157.5,
 
 						bodyX = {
-							multiplayer = 80;
-							min = 0;
-							max = 157.5;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = 0,
+							max = 157.5,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroFace.PeroroTongue};
+				models = { ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroFace.PeroroTongue },
 
 				x = {
 					vertical = {
-						min = 12.5;
-						neutral = 30;
-						max = 30;
+						min = 12.5,
+						neutral = 30,
+						max = 30,
 
 						bodyX = {
-							multiplayer = -40;
-							min = 12.5;
-							max = 30;
-						};
+							multiplayer = -40,
+							min = 12.5,
+							max = 30,
+						},
 
 						bodyY = {
-							multiplayer = 40;
-							min = 12.5;
-							max = 30;
-						};
+							multiplayer = 40,
+							min = 12.5,
+							max = 30,
+						},
 
 						bodyRot = {
-							multiplayer = 0.025;
-							min = 12.5;
-							max = 30;
-						};
-					};
+							multiplayer = 0.025,
+							min = 12.5,
+							max = 30,
+						},
+					},
 
 					horizontal = {
-						min = 12.5;
-						neutral = 30;
-						max = 30;
-					};
-				};
+						min = 12.5,
+						neutral = 30,
+						max = 30,
+					},
+				},
 
 				y = {
 					vertical = {
-						min = -30;
-						neutral = -30;
-						max = -30;
-					};
+						min = -30,
+						neutral = -30,
+						max = -30,
+					},
 
 					horizontal = {
-						min = -30;
-						neutral = -30;
-						max = -30;
-					};
-				};
-			};
+						min = -30,
+						neutral = -30,
+						max = -30,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroRightWing};
+				models = { ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroRightWing },
 
 				y = {
 					vertical = {
-						min = -15;
-						neutral = 0;
-						max = 52.5;
+						min = -15,
+						neutral = 0,
+						max = 52.5,
 
 						bodyX = {
-							multiplayer = 80;
-							min = -15;
-							max = 52.5;
-						};
+							multiplayer = 80,
+							min = -15,
+							max = 52.5,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 52.5;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 52.5,
+						},
+					},
 
 					horizontal = {
-						min = -15;
-						neutral = 0;
-						max = 52.5;
+						min = -15,
+						neutral = 0,
+						max = 52.5,
 
 						bodyY = {
-							multiplayer = -80;
-							min = -15;
-							max = 52.5;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -15,
+							max = 52.5,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroLeftWing};
+				models = { ModelAlias.alias.avatar.body.Backpack.OpenableBackpackBase.PeroroLeftWing },
 
 				y = {
 					vertical = {
-						min = -52.5;
-						neutral = 0;
-						max = 15;
+						min = -52.5,
+						neutral = 0,
+						max = 15,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -52.5;
-							max = 15;
-						};
+							multiplayer = -80,
+							min = -52.5,
+							max = 15,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -52.5;
-							max = 0;
-						};
-					};
+							multiplayer = 0.05,
+							min = -52.5,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -52.5;
-						neutral = 0;
-						max = 15;
+						min = -52.5,
+						neutral = 0,
+						max = 15,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -52.5;
-							max = 15;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -52.5,
+							max = 15,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.PeroroRightFoot, ModelAlias.alias.avatar.body.Backpack.PeroroLeftFoot};
+				models = {
+					ModelAlias.alias.avatar.body.Backpack.PeroroRightFoot,
+					ModelAlias.alias.avatar.body.Backpack.PeroroLeftFoot,
+				},
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 47.5;
+						min = -90,
+						neutral = 0,
+						max = 47.5,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -90;
-							max = 47.5;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 47.5,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = 80,
+							min = -90,
+							max = 0,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 0;
-						};
-
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = 0;
-						max = 47.5;
+						min = -90,
+						neutral = 0,
+						max = 47.5,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -90;
-							max = 47.5;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -90,
+							max = 47.5,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Backpack.BackpackBackPocket.BackpackKeyRing};
+				models = { ModelAlias.alias.avatar.body.Backpack.BackpackBackPocket.BackpackKeyRing },
 
 				x = {
 					vertical = {
-						min = -147.5;
-						neutral = -25;
-						max = -25;
+						min = -147.5,
+						neutral = -25,
+						max = -25,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -90;
-							max = -25;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = -25,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -147.5;
-							max = -25;
-						};
+							multiplayer = 80,
+							min = -147.5,
+							max = -25,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = -25;
-						};
-
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = -25,
+						},
+					},
 
 					horizontal = {
-						min = -147.5;
-						neutral = -25;
-						max = -25;
+						min = -147.5,
+						neutral = -25,
+						max = -25,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -90;
-							max = -25;
-						};
-					};
-				};
+							multiplayer = 80,
+							min = -90,
+							max = -25,
+						},
+					},
+				},
 
 				z = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
 						bodyZ = {
-							multiplayer = -160;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -160,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = 0;
-						max = 90;
-					};
-				}
-			};
-		};
-	};
+						min = -90,
+						neutral = 0,
+						max = 90,
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		---アイテムを発射する演出のクラス
 		---@type Character19a.ItemLauncher
 		Character19a_ItemLauncher = require("scripts.item_launcher")
 
 		Character19a_ItemLauncher.init()
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

@@ -60,135 +60,158 @@
 ---@type Character23b
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "23b_Mika_Swimsuit";
+		avatarName = "23b_Mika_Swimsuit",
 
 		birth = {
-			month = 5;
-			day = 8;
-		};
-	};
+			month = 5,
+			day = 8,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CLOSED2 = vectors.vec2(5, 0);
-			NARROW2 = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-			NARROW_CENTER = vectors.vec2(11, 0);
-			UNEQUAL = vectors.vec2(12, 0);
-			FRUST = vectors.vec2(13, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CLOSED2 = vectors.vec2(5, 0),
+			NARROW2 = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+			NARROW_CENTER = vectors.vec2(11, 0),
+			UNEQUAL = vectors.vec2(12, 0),
+			FRUST = vectors.vec2(13, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CLOSED2 = vectors.vec2(4, 0);
-			NARROW2 = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-			NARROW_CENTER = vectors.vec2(9, 0);
-			UNEQUAL = vectors.vec2(11, 0);
-			FRUST = vectors.vec2(13, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CLOSED2 = vectors.vec2(4, 0),
+			NARROW2 = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+			NARROW_CENTER = vectors.vec2(9, 0),
+			UNEQUAL = vectors.vec2(11, 0),
+			FRUST = vectors.vec2(13, 0),
+		},
 
 		mouth = {
-			OPENED_SMALL = vectors.vec2(0, 0);
-			SMILE = vectors.vec2(1, 0);
-			TEETH = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-			OPENED2 = vectors.vec2(4, 0);
-			OPENED3 = vectors.vec2(5, 0);
-			FRUST = vectors.vec2(6, 0);
-		};
-	};
+			OPENED_SMALL = vectors.vec2(0, 0),
+			SMILE = vectors.vec2(1, 0),
+			TEETH = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+			OPENED2 = vectors.vec2(4, 0),
+			OPENED3 = vectors.vec2(5, 0),
+			FRUST = vectors.vec2(6, 0),
+		},
+	},
 
-	arms = {
-
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {};
-	};
+		skirtModels = {},
+	},
 
 	gun = {
-		scale = 1.5;
+		scale = 1.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0, 2, -6);
-					left = vectors.vec3(0, 2, -6);
-				};
+					right = vectors.vec3(0, 2, -6),
+					left = vectors.vec3(0, 2, -6),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-2, 0.5, -8);
-					left = vectors.vec3(2, 0.5, -8);
-				};
-			};
+					right = vectors.vec3(-2, 0.5, -8),
+					left = vectors.vec3(2, 0.5, -8),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
-	placementObjects = {
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {models.models.ex_skill_1.Gui};
+			models = { models.models.ex_skill_1.Gui },
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(-10, 90, 0);
-					pos = vectors.vec3(16, 20.9, -8);
-				};
+					rot = vectors.vec3(-10, 90, 0),
+					pos = vectors.vec3(16, 20.9, -8),
+				},
 
 				fin = {
-					rot = vectors.vec3(-5, 90, 0);
-					pos = vectors.vec3(-175, 23.4, -20);
-				};
-			};
+					rot = vectors.vec3(-5, 90, 0),
+					pos = vectors.vec3(-175, 23.4, -20),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function ()
+				onPreAnimation = function()
 					events.TICK:remove("shooting_star_tick")
 
 					if host:isHost() then
-						models.models.ex_skill_1.Gui.ScreenFilter:setScale(client:getScaledWindowSize():copy():augmented(1))
-						events.RENDER:register(function ()
-							models.models.ex_skill_1.Gui.ScreenFilter:setOpacity(models.models.ex_skill_1.Gui.FilterOpacity:getAnimScale().x)
+						models.models.ex_skill_1.Gui.ScreenFilter:setScale(
+							client:getScaledWindowSize():copy():augmented(1)
+						)
+						events.RENDER:register(function()
+							models.models.ex_skill_1.Gui.ScreenFilter:setOpacity(
+								models.models.ex_skill_1.Gui.FilterOpacity:getAnimScale().x
+							)
 						end, "ex_skill_1_render")
 					end
 
 					FaceParts:setEmotion("NARROW", "NARROW_CENTER", "TEETH", 31, true)
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 31 then
 						FaceParts:setEmotion("NARROW", "NARROW_CENTER", "OPENED", 14, true)
 					elseif tick == 42 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.ExSkill1ParticleAnchor1)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.ExSkill1ParticleAnchor1)
 						local bodyYaw = player:getBodyYaw()
 						for i = 0, 35 do
-							particles:newParticle("minecraft:end_rod", anchorPos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 + 80, vectors.rotateAroundAxis(i * 10, 0, 0.2, 0, 0, 0, 1), 0, 1, 0)):setColor(0.991, 0.783, 0.999):setLifetime(5)
+							particles
+								:newParticle("minecraft:end_rod", anchorPos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1 + 80,
+										vectors.rotateAroundAxis(i * 10, 0, 0.2, 0, 0, 0, 1),
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(0.991, 0.783, 0.999)
+								:setLifetime(5)
 						end
 						for _ = 1, 20 do
-							particles:newParticle("minecraft:firework", anchorPos):setScale(0.1):setVelocity(math.random() * 0.1 - 0.05, math.random() * 0.1 - 0.05, math.random() * 0.1 - 0.05):setColor(0.991, 0.783, 0.999):setGravity(0)
+							particles
+								:newParticle("minecraft:firework", anchorPos)
+								:setScale(0.1)
+								:setVelocity(
+									math.random() * 0.1 - 0.05,
+									math.random() * 0.1 - 0.05,
+									math.random() * 0.1 - 0.05
+								)
+								:setColor(0.991, 0.783, 0.999)
+								:setGravity(0)
 						end
 						sounds:playSound("minecraft:entity.player.levelup", player:getPos(), 1, 3)
 					elseif tick == 45 then
@@ -210,9 +233,18 @@ local BlueArchiveCharacter = {
 							:add(vectors.rotateAroundAxis(bodyYaw * -1 + 90, 0, 0, -1, 0, 1, 0))
 							:add(0, 1, 0)
 						for i = 0, 35 do
-							particles:newParticle("minecraft:firework", anchorPos)
+							particles
+								:newParticle("minecraft:firework", anchorPos)
 								:setScale(0.5)
-								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 + 90, vectors.rotateAroundAxis(i * 10, 0, 0.1 + math.random() * 0.15, 0, 0, 0, 1), 0, 1, 0))
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1 + 90,
+										vectors.rotateAroundAxis(i * 10, 0, 0.1 + math.random() * 0.15, 0, 0, 0, 1),
+										0,
+										1,
+										0
+									)
+								)
 								:setColor(0.991, 0.783, 0.999)
 								:setGravity(0)
 								:setLifetime(57 + math.random(0, 5))
@@ -227,18 +259,52 @@ local BlueArchiveCharacter = {
 						for i = 0, 1 do
 							for j = 0, 1 do
 								local tickCount = tick - 42
-								particles:newParticle("minecraft:end_rod", vectors.rotateAroundAxis(bodyYaw * -1 + 50 - ((tickCount * 2 + j) * 10) , 0, 1.2 + (i == 0 and (tickCount * 0.04) or (tickCount * 0.15)), 0.8, 0, 1, 0):add(anchorPos)):setScale(0.5):setColor(0.991, 0.783, 0.999):setLifetime(8)
+								particles
+									:newParticle(
+										"minecraft:end_rod",
+										vectors
+											.rotateAroundAxis(
+												bodyYaw * -1 + 50 - ((tickCount * 2 + j) * 10),
+												0,
+												1.2 + (i == 0 and (tickCount * 0.04) or (tickCount * 0.15)),
+												0.8,
+												0,
+												1,
+												0
+											)
+											:add(anchorPos)
+									)
+									:setScale(0.5)
+									:setColor(0.991, 0.783, 0.999)
+									:setLifetime(8)
 							end
 						end
 					end
 
 					if tick % 4 == 0 then
 						local bodyYaw = player:getBodyYaw()
-						Character23b_ExSkillShootingStarManager:spawn(vectors.rotateAroundAxis(bodyYaw * -1 - 90, vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0), 0, 1, 0):add(player:getPos()), vectors.rotateAroundAxis(bodyYaw * -1 - 90, vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0), 0, 1, 0))
+						Character23b_ExSkillShootingStarManager:spawn(
+							vectors
+								.rotateAroundAxis(
+									bodyYaw * -1 - 90,
+									vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0),
+									0,
+									1,
+									0
+								)
+								:add(player:getPos()),
+							vectors.rotateAroundAxis(
+								bodyYaw * -1 - 90,
+								vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0),
+								0,
+								1,
+								0
+							)
+						)
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self, forcedStop)
+				onPostAnimation = function(self, forcedStop)
 					if host:isHost() then
 						events.RENDER:remove("ex_skill_1_render")
 					end
@@ -246,44 +312,48 @@ local BlueArchiveCharacter = {
 					if not forcedStop then
 						self.costume.showerShootingStars(self, -90)
 					end
-				end;
-			};
-		};
+				end,
+			},
+		},
 
 		secondary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {models.models.ex_skill_1.Gui};
+			models = { models.models.ex_skill_1.Gui },
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 150, 0);
-					pos = vectors.vec3(10.4, 22.5, -36);
-				};
+					rot = vectors.vec3(0, 150, 0),
+					pos = vectors.vec3(10.4, 22.5, -36),
+				},
 
 				fin = {
-					rot = vectors.vec3(-40, -20, 0);
-					pos = vectors.vec3(11.4, 26.5, -17);
-				};
-			};
+					rot = vectors.vec3(-40, -20, 0),
+					pos = vectors.vec3(11.4, 26.5, -17),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function ()
+				onPreAnimation = function()
 					events.TICK:remove("shooting_star_tick")
 
 					if host:isHost() then
-						models.models.ex_skill_1.Gui.ScreenFilter:setScale(client:getScaledWindowSize():copy():augmented(1))
-						events.RENDER:register(function ()
-							models.models.ex_skill_1.Gui.ScreenFilter:setOpacity(models.models.ex_skill_1.Gui.FilterOpacity:getAnimScale().x)
+						models.models.ex_skill_1.Gui.ScreenFilter:setScale(
+							client:getScaledWindowSize():copy():augmented(1)
+						)
+						events.RENDER:register(function()
+							models.models.ex_skill_1.Gui.ScreenFilter:setOpacity(
+								models.models.ex_skill_1.Gui.FilterOpacity:getAnimScale().x
+							)
 						end, "ex_skill_2_render")
 					end
 
 					FaceParts:setEmotion("CLOSED2", "CLOSED2", "SMILE", 50, true)
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 50 then
 						FaceParts:setEmotion("NARROW", "NARROW", "SMILE", 33, true)
 
@@ -293,9 +363,18 @@ local BlueArchiveCharacter = {
 							:add(vectors.rotateAroundAxis(bodyYaw * -1 + 30, 0, 0, -1, 0, 1, 0))
 							:add(0, 1, 0)
 						for i = 0, 35 do
-							particles:newParticle("minecraft:firework", anchorPos)
+							particles
+								:newParticle("minecraft:firework", anchorPos)
 								:setScale(0.5)
-								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 + 30, vectors.rotateAroundAxis(i * 10, 0, 0.1 + math.random() * 0.15, 0, 0, 0, 1), 0, 1, 0))
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1 + 30,
+										vectors.rotateAroundAxis(i * 10, 0, 0.1 + math.random() * 0.15, 0, 0, 0, 1),
+										0,
+										1,
+										0
+									)
+								)
 								:setColor(0.991, 0.783, 0.999)
 								:setGravity(0)
 								:setLifetime(40 + math.random(-3, 3))
@@ -314,11 +393,28 @@ local BlueArchiveCharacter = {
 
 					if tick % 4 == 0 then
 						local bodyYaw = player:getBodyYaw()
-						Character23b_ExSkillShootingStarManager:spawn(vectors.rotateAroundAxis(bodyYaw * -1, vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0), 0, 1, 0):add(player:getPos()), vectors.rotateAroundAxis(bodyYaw * -1, vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0), 0, 1, 0))
+						Character23b_ExSkillShootingStarManager:spawn(
+							vectors
+								.rotateAroundAxis(
+									bodyYaw * -1,
+									vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0),
+									0,
+									1,
+									0
+								)
+								:add(player:getPos()),
+							vectors.rotateAroundAxis(
+								bodyYaw * -1,
+								vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0),
+								0,
+								1,
+								0
+							)
+						)
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self, forcedStop)
+				onPostAnimation = function(self, forcedStop)
 					if host:isHost() then
 						events.RENDER:remove("ex_skill_2_render")
 					end
@@ -326,51 +422,68 @@ local BlueArchiveCharacter = {
 					if not forcedStop then
 						self.costume.showerShootingStars(self, 0)
 					end
-				end;
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "CHEST_PLATE" then
 					ModelAlias.alias.avatar.body.Chest:setVisible(not isVisible)
 					ModelAlias.alias.avatar.body.Hairs.FrontHair:setPos(0, 0, isVisible and -1 or 0)
 				end
-			end;
-		};
+			end,
+		},
 
 		---ヘイローのキラキラエフェクトのクラスを格納する配列
 		---@type Character23b.HaloShine[]
-		haloShines = {};
+		haloShines = {},
 
 		---流れ星の基準ワールド座標
 		---@type Vector3
-		shootingStarBasePos = vectors.vec3();
+		shootingStarBasePos = vectors.vec3(),
 
 		---流れ星の発生させる基準の向き
 		---@type number
-		shootingStarBaseDir = 0;
+		shootingStarBaseDir = 0,
 
 		---流れ星の残り時間
 		---@type integer
-		shootingStarLifetimeCount = 0;
+		shootingStarLifetimeCount = 0,
 
 		---流れ星を30秒間降らせる。
 		---@param self Character23b
 		---@param yaw number 流れ星を降らせる方向（ヨー）
-		showerShootingStars = function (self, yaw)
+		showerShootingStars = function(self, yaw)
 			self.costume.shootingStarBasePos = player:getPos()
 			self.costume.shootingStarBaseDir = player:getBodyYaw() % 360
 			self.costume.shootingStarLifetimeCount = 600
 
-			events.TICK:register(function ()
+			events.TICK:register(function()
 				if not client:isPaused() then
 					if self.costume.shootingStarLifetimeCount % 4 == 0 then
-						Character23b_ExSkillShootingStarManager:spawn(vectors.rotateAroundAxis(self.costume.shootingStarBaseDir * -1 + yaw, vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0), 0, 1, 0):add(player:getPos()), vectors.rotateAroundAxis(self.costume.shootingStarBaseDir * -1 + yaw, vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0), 0, 1, 0))
+						Character23b_ExSkillShootingStarManager:spawn(
+							vectors
+								.rotateAroundAxis(
+									self.costume.shootingStarBaseDir * -1 + yaw,
+									vectors.rotateAroundAxis(-45, math.random() * 1024 - 512, 256, 256, 1, 0, 0),
+									0,
+									1,
+									0
+								)
+								:add(player:getPos()),
+							vectors.rotateAroundAxis(
+								self.costume.shootingStarBaseDir * -1 + yaw,
+								vectors.rotateAroundAxis(-45, -0.5, -1, 0, 1, 0, 0),
+								0,
+								1,
+								0
+							)
+						)
 					end
 
 					if self.costume.shootingStarLifetimeCount == 0 then
@@ -379,12 +492,12 @@ local BlueArchiveCharacter = {
 					self.costume.shootingStarLifetimeCount = self.costume.shootingStarLifetimeCount - 1
 				end
 			end, "shooting_star_tick")
-		end;
-	};
+		end,
+	},
 
 	bubble = {
 		callbacks = {
-			onPlay = function (_, type, duration)
+			onPlay = function(_, type, duration)
 				if type == "GOOD" then
 					FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", duration, true)
 				elseif type == "HEART" then
@@ -396,200 +509,202 @@ local BlueArchiveCharacter = {
 				elseif type == "SWEAT" then
 					FaceParts:setEmotion("FRUST", "FRUST", "FRUST", duration, true)
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	headModel = {
 		callbacks = {
-			onBeforeModelCopy = function ()
+			onBeforeModelCopy = function()
 				ModelAlias.alias.avatar.body.Hairs.BackHair:setRot()
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NARROW";
-			leftEye = "NARROW";
-			mouth = "SMILE";
-		};
+			rightEye = "NARROW",
+			leftEye = "NARROW",
+			mouth = "SMILE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
-				ModelAlias.alias.head_block_avatar.halo.HaloCenter.HaloRotatable.HaloEmissive:setPrimaryRenderType("CUTOUT")
+			onAfterModelCopy = function()
+				ModelAlias.alias.head_block_avatar.halo.HaloCenter.HaloRotatable.HaloEmissive:setPrimaryRenderType(
+					"CUTOUT"
+				)
 				ModelAlias.alias.head_block_avatar.body.Hairs.FrontHair:setRot(10, 0, 0)
 				ModelAlias.alias.head_block_avatar.body.Hairs.BackHair:setRot()
 				ModelAlias.alias.head_block_avatar.body.Hairs.BackHair:setScale(1, 0.75, 1)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(5, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, 0, -10)
 				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 0, 10)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-15, 0, -15)
 				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, 0, -50)
 				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 0, 35)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.body.Hairs.BackHair},
+				models = { ModelAlias.alias.avatar.body.Hairs.BackHair },
 
 				x = {
 					vertical = {
-						min = -150;
-						neutral = 0;
-						max = 0;
+						min = -150,
+						neutral = 0,
+						max = 0,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -150;
-							max = 0;
-						};
+							multiplayer = 80,
+							min = -150,
+							max = 0,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 0;
-						};
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = -10;
-						max = -10;
-					};
-				};
-			};
+						min = -90,
+						neutral = -10,
+						max = -10,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Hairs.FrontHair};
+				models = { ModelAlias.alias.avatar.body.Hairs.FrontHair },
 
 				x = {
 					vertical = {
-						min = 5;
-						neutral = 5;
-						max = 150;
-						sneakOffset = 30;
+						min = 5,
+						neutral = 5,
+						max = 150,
+						sneakOffset = 30,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 5;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = 5,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = 5;
-							max = 150;
-						};
+							multiplayer = -80,
+							min = 5,
+							max = 150,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 5;
-							max = 90;
-						};
-					};
+							multiplayer = -0.05,
+							min = 5,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = 5;
-						neutral = 90;
-						max = 150;
+						min = 5,
+						neutral = 90,
+						max = 150,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 5;
-							max = 150;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = 5,
+							max = 150,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Wings.RightWing.RightWing2},
+				models = { ModelAlias.alias.avatar.body.Wings.RightWing.RightWing2 },
 
 				z = {
 					vertical = {
-						min = -70;
-						neutral = -65;
-						max = -55;
+						min = -70,
+						neutral = -65,
+						max = -55,
 
 						bodyY = {
-							multiplayer = -20;
-							min = -70;
-							max = -55;
-						};
-					};
+							multiplayer = -20,
+							min = -70,
+							max = -55,
+						},
+					},
 
 					horizontal = {
-						min = -65;
-						neutral = -65;
-						max = -65;
-					};
-				};
-			};
+						min = -65,
+						neutral = -65,
+						max = -65,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Wings.LeftWing.LeftWing2},
+				models = { ModelAlias.alias.avatar.body.Wings.LeftWing.LeftWing2 },
 
 				z = {
 					vertical = {
-						min = 55;
-						neutral = 65;
-						max = 70;
+						min = 55,
+						neutral = 65,
+						max = 70,
 
 						bodyY = {
-							multiplayer = 20;
-							min = 55;
-							max = 70;
-						};
-					};
+							multiplayer = 20,
+							min = 55,
+							max = 70,
+						},
+					},
 
 					horizontal = {
-						min = 65;
-						neutral = 65;
-						max = 65;
-					};
-				};
-			};
-		};
-	};
+						min = 65,
+						neutral = 65,
+						max = 65,
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
 	---@param self Character23b
-	init = function (self)
+	init = function(self)
 		---ヘイローのキラキラエフェクトオブジェクトのクラス
 		---@type Character23b.HaloShine
 		Character23b_HaloShine = require("scripts.halo_shine")
@@ -608,16 +723,40 @@ local BlueArchiveCharacter = {
 		Character23b_ExSkillShootingStarManager = require("scripts.ex_skill_shooting_star_manager")
 		Character23b_ExSkillShootingStarManager = Character23b_ExSkillShootingStarManager.new()
 
-		table.insert(self.costume.haloShines, Character23b_HaloShine.new(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine1, vectors.vec2(2, 0)))
-		table.insert(self.costume.haloShines, Character23b_HaloShine.new(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine2, vectors.vec2(1, 0)))
-		table.insert(self.costume.haloShines, Character23b_HaloShine.new(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine3, vectors.vec2(2, 0)))
-		table.insert(self.costume.haloShines, Character23b_HaloShine.new(ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine4, vectors.vec2(3, 0)))
+		table.insert(
+			self.costume.haloShines,
+			Character23b_HaloShine.new(
+				ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine1,
+				vectors.vec2(2, 0)
+			)
+		)
+		table.insert(
+			self.costume.haloShines,
+			Character23b_HaloShine.new(
+				ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine2,
+				vectors.vec2(1, 0)
+			)
+		)
+		table.insert(
+			self.costume.haloShines,
+			Character23b_HaloShine.new(
+				ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine3,
+				vectors.vec2(2, 0)
+			)
+		)
+		table.insert(
+			self.costume.haloShines,
+			Character23b_HaloShine.new(
+				ModelAlias.alias.avatar.halo.HaloCenter.HaloRotatable.HaloShine4,
+				vectors.vec2(3, 0)
+			)
+		)
 
 		for _, shine in ipairs(self.costume.haloShines) do
 			shine.callbacks.onInit(shine)
 		end
 
-		events.TICK:register(function ()
+		events.TICK:register(function()
 			if not client:isPaused() then
 				for _, shine in ipairs(self.costume.haloShines) do
 					shine.callbacks.onTick(shine)
@@ -625,7 +764,7 @@ local BlueArchiveCharacter = {
 			end
 		end)
 
-		events.RENDER:register(function (delta, context)
+		events.RENDER:register(function(delta, context)
 			if not client:isPaused() then
 				for _, shine in ipairs(self.costume.haloShines) do
 					shine.callbacks.onRender(shine, delta, context)
@@ -636,7 +775,7 @@ local BlueArchiveCharacter = {
 				ModelAlias.alias.avatar.body.Wings.LeftWing:setRot(0, wingRotOffset, 0)
 			end
 		end)
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

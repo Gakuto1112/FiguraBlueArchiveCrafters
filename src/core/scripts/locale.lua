@@ -38,48 +38,50 @@
 ---@field package localeDataPrev {[string]: table|string|nil}|nil ロケールデータの際フェッチ前のロケールデータのコピー
 ---@field package isForcedRemoteFetch boolean ローカルキャッシュを無視して、リモートからのフェッチを強制するかどうか。
 local Locale = {
-	CACHE_DIR_ROOT = "Gakuto1112/FiguraBlueArchiveCrafters/locales/";
-	REMOTE_LOCALE_ENDPOINT = "https://raw.githubusercontent.com/Gakuto1112/FBAC_Locales/refs/heads/main/src/";
-	CACHE_LIFETIME = 24 * 60 * 60 * 1000;
+	CACHE_DIR_ROOT = "Gakuto1112/FiguraBlueArchiveCrafters/locales/",
+	REMOTE_LOCALE_ENDPOINT = "https://raw.githubusercontent.com/Gakuto1112/FBAC_Locales/refs/heads/main/src/",
+	CACHE_LIFETIME = 24 * 60 * 60 * 1000,
 
 	HARDCODED_LOCALES = {
-		["action_wheel.gui.update_check.checking"] = "Checking for updates...";
-		["action_wheel.gui.update_check.latest"] = "No FBAC update available";
-		["action_wheel.gui.update_check.update_available"] = "New FBAC update is available: %s";
-		["action_wheel.gui.update_check.error_not_allowed"] = "Failed to check for updates - Networking API not allowed";
-		["action_wheel.gui.update_check.error_network_err"] = "Failed to check for updates - Network error";
-		["action_wheel.gui.update_check.error_request_failed"] = "Failed to check for updates - Request failure (%s)";
-		["action_wheel.gui.update_check.error_invalid_json_syntax"] = "Failed to check for updates - Json parsing failure";
-		["action_wheel.gui.update_check.error_invalid_json"] = "Failed to check for updates - Unexpected Response";
-		["action_wheel.gui.update_check.locale_version"] = "Locale version: %s";
+		["action_wheel.gui.update_check.checking"] = "Checking for updates...",
+		["action_wheel.gui.update_check.latest"] = "No FBAC update available",
+		["action_wheel.gui.update_check.update_available"] = "New FBAC update is available: %s",
+		["action_wheel.gui.update_check.error_not_allowed"] = "Failed to check for updates - Networking API not allowed",
+		["action_wheel.gui.update_check.error_network_err"] = "Failed to check for updates - Network error",
+		["action_wheel.gui.update_check.error_request_failed"] = "Failed to check for updates - Request failure (%s)",
+		["action_wheel.gui.update_check.error_invalid_json_syntax"] = "Failed to check for updates - Json parsing failure",
+		["action_wheel.gui.update_check.error_invalid_json"] = "Failed to check for updates - Unexpected Response",
+		["action_wheel.gui.update_check.locale_version"] = "Locale version: %s",
 
-		["message.net_utils.not_allowed"] = "§9§l[TIP]§r There is no permission to use Figura Networking API or access to the remote endpoint. Please allow using Figura Networking API and add the remote domain \"§b%s§r\" to the Network Filter in Figura settings.";
-		["message.locale.fail"] = "Failed to fetch locale data. Error code: §b%s";
-	};
+		["message.net_utils.not_allowed"] = "§9§l[TIP]§r There is no permission to use Figura Networking API or access to the remote endpoint. Please allow using Figura Networking API and add the remote domain \"§b%s§r\" to the Network Filter in Figura settings.",
+		["message.locale.fail"] = "Failed to fetch locale data. Error code: §b%s",
+	},
 
-	localeVersion = nil;
-	availableLocales = {};
-	locales = {};
-	isFetching = false;
-	localeDataChecks = 0;
-	localePrev = "en_us";
-	errorCode = "SUCCESS";
-	localeDataPrev = nil;
-	isForcedRemoteFetch = false;
+	localeVersion = nil,
+	availableLocales = {},
+	locales = {},
+	isFetching = false,
+	localeDataChecks = 0,
+	localePrev = "en_us",
+	errorCode = "SUCCESS",
+	localeDataPrev = nil,
+	isForcedRemoteFetch = false,
 
 	---初期化関数
 	---@param self Locale
-	init = function (self)
+	init = function(self)
 		if host:isHost() then
-			events.TICK:register(function ()
-				models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l3"):setText(Locale:getLocalizedText("action_wheel.gui.update_check.locale_version"):format("v?.?.?"))
+			events.TICK:register(function()
+				models.models.action_wheel_gui.Gui.VersionDisplay
+					:getTask("action_wheel.gui.version_display.l3")
+					:setText(Locale:getLocalizedText("action_wheel.gui.update_check.locale_version"):format("v?.?.?"))
 				events.TICK:remove("locale_init_delay_tick")
 			end, "locale_init_delay_tick")
 			self:initializeLocale()
 		end
 
 		self.localePrev = client:getActiveLang()
-		events.TICK:register(function ()
+		events.TICK:register(function()
 			local locale = client:getActiveLang()
 			if locale ~= self.localePrev then
 				if self.locales[locale] == nil and self.availableLocales[locale] ~= nil then
@@ -90,27 +92,27 @@ local Locale = {
 				self.localePrev = locale
 			end
 		end)
-	end;
+	end,
 
 	---ロケールデータを初期化する。
 	---@param self Locale
-	initializeLocaleData = function (self)
+	initializeLocaleData = function(self)
 		self.locales = {}
 		self.locales["en_us"] = {}
 		for key, value in pairs(self.HARDCODED_LOCALES) do
 			self.locales["en_us"][key] = value
 		end
-	end;
+	end,
 
 	---ロケールデータのキャッシュアクセスが許可されているかどうかを返す。
 	---@return boolean isAllowed キャッシュアクセスが許可されているかどうか
-	checkAvailability = function ()
+	checkAvailability = function()
 		return file:allowed() and file:isPathAllowed("")
-	end;
+	end,
 
 	---ロケールのキャッシュディレクトリを初期化する。
 	---@param self Locale
-	initializeLocaleDirectory = function (self)
+	initializeLocaleDirectory = function(self)
 		if not self.checkAvailability() then
 			return
 		end
@@ -121,14 +123,14 @@ local Locale = {
 		file:mkdirs(self.CACHE_DIR_ROOT)
 		file:mkdirs(self.CACHE_DIR_ROOT .. "core")
 		file:mkdirs(self.CACHE_DIR_ROOT .. "avatars/" .. BlueArchiveCharacter.basic.avatarName)
-	end;
+	end,
 
 	---キャッシュディレクトリからファイルを取得する。
 	---@param self Locale
 	---@param path string ロケールディレクトリからのファイルパス
 	---@return Locale.CacheFetchResult result キャッシュの取得結果
 	---@return boolean|string|number|table? data キャッシュから取得したデータ
-	fetchFileFromCache = function (self, path)
+	fetchFileFromCache = function(self, path)
 		if self.checkAvailability() then
 			if file:exists(self.CACHE_DIR_ROOT .. path) then
 				if file:isFile(self.CACHE_DIR_ROOT .. path) then
@@ -147,14 +149,14 @@ local Locale = {
 		else
 			return "ERR_NOT_ALLOWED", nil
 		end
-	end;
+	end,
 
 	---リモートからファイルを取得する。
 	---@param self Locale
 	---@param path string 取得するファイルのパス。キャッシュディレクトリからのパスと同じにする。
 	---@param callback fun(status: Locale.RemoteFetchResult, data: (boolean|string|number|table)?) ファイルの取得が完了した際に呼び出されるコールバック関数
-	fetchFileFromRemote = function (self, path, callback)
-		NetUtils:fetch(self.REMOTE_LOCALE_ENDPOINT .. path, function (status, data)
+	fetchFileFromRemote = function(self, path, callback)
+		NetUtils:fetch(self.REMOTE_LOCALE_ENDPOINT .. path, function(status, data)
 			if status == "SUCCESS" then
 				---@cast data Buffer
 				local stringData = data:readByteArray()
@@ -172,12 +174,12 @@ local Locale = {
 				callback("ERR_RESPONSE_CODE", data)
 			end
 		end)
-	end;
+	end,
 
 	---ロケールインデックスを取得する。
 	---@param self Locale
 	---@param callback fun(status: Locale.FetchResult, data: (boolean|string|number|table)?) ロケールインデックスの取得が完了した際に呼び出されるコールバック関数
-	fetchLocaleIndex = function (self, callback)
+	fetchLocaleIndex = function(self, callback)
 		if not self.isForcedRemoteFetch then
 			-- ローカルキャッシュから取得
 			local result, data = self:fetchFileFromCache("index.json")
@@ -196,7 +198,7 @@ local Locale = {
 		end
 
 		-- リモートから取得
-		self:fetchFileFromRemote("index.json", function (status2, data2)
+		self:fetchFileFromRemote("index.json", function(status2, data2)
 			if status2 == "SUCCESS" then
 				if type(data2) == "table" then
 					Config:saveConfig("PUBLIC", "locale.last_fetch_time", client:getSystemTime())
@@ -214,13 +216,13 @@ local Locale = {
 				callback("ERR_RESPONSE_CODE", data2)
 			end
 		end)
-	end;
+	end,
 
 	---ロケールデータを取得する。
 	---@param self Locale
 	---@param path string 取得するロケールデータのパス
 	---@param callback fun(status: Locale.FetchResult, data: (boolean|string|number|table)?) ロケールデータの取得が完了した際に呼び出されるコールバック関数
-	fetchLocaleData = function (self, path, callback)
+	fetchLocaleData = function(self, path, callback)
 		if not self.isForcedRemoteFetch then
 			-- ローカルキャッシュから取得
 			local result, data = self:fetchFileFromCache(path)
@@ -236,7 +238,7 @@ local Locale = {
 		end
 
 		-- リモートから取得
-		self:fetchFileFromRemote(path, function (status2, data2)
+		self:fetchFileFromRemote(path, function(status2, data2)
 			if status2 == "SUCCESS" then
 				if type(data2) == "table" then
 					file:writeString(self.CACHE_DIR_ROOT .. path, toJson(data2), "utf8")
@@ -252,13 +254,13 @@ local Locale = {
 				callback("ERR_RESPONSE_CODE", data2)
 			end
 		end)
-	end;
+	end,
 
 	---ロケールデータのコアとキャラクターのセットを取得する。
 	---@param self Locale
 	---@param locale string 取得するロケールのMinecraft内部の識別子（例: "en_us", "ja_jp"）
-	fetchLocaleDataSet = function (self, locale)
-		self:fetchLocaleData("core/" .. locale .. ".json", function (status, data)
+	fetchLocaleDataSet = function(self, locale)
+		self:fetchLocaleData("core/" .. locale .. ".json", function(status, data)
 			if status == "SUCCESS" then
 				---@cast data table
 				for key, value in pairs(data) do
@@ -272,27 +274,30 @@ local Locale = {
 				self:onLocaleRefresh()
 			end
 		end)
-		self:fetchLocaleData("avatars/" .. BlueArchiveCharacter.basic.avatarName .. "/" .. locale .. ".json", function (status, data)
-			if status == "SUCCESS" then
-				---@cast data table
-				for key, value in pairs(data) do
-					self.locales[locale][key] = value
+		self:fetchLocaleData(
+			"avatars/" .. BlueArchiveCharacter.basic.avatarName .. "/" .. locale .. ".json",
+			function(status, data)
+				if status == "SUCCESS" then
+					---@cast data table
+					for key, value in pairs(data) do
+						self.locales[locale][key] = value
+					end
+				else
+					self.errorCode = status
 				end
-			else
-				self.errorCode = status
-			end
 
-			self.localeDataChecks = self.localeDataChecks + 1
-			if self.localeDataChecks == 4 then
-				self:onLocaleRefresh()
+				self.localeDataChecks = self.localeDataChecks + 1
+				if self.localeDataChecks == 4 then
+					self:onLocaleRefresh()
+				end
 			end
-		end)
-	end;
+		)
+	end,
 
 	---ロケールの初期化を行う。
 	---ロケールインデックスから必要なロケールの取得まで行う。
 	---@param self Locale
-	initializeLocale = function (self)
+	initializeLocale = function(self)
 		self.isFetching = true
 		self.errorCode = "SUCCESS"
 
@@ -307,7 +312,7 @@ local Locale = {
 
 			-- インデックスの取得
 			local locale = client:getActiveLang()
-			self:fetchLocaleIndex(function (status, data)
+			self:fetchLocaleIndex(function(status, data)
 				local cacheVersion = Config:loadConfig("PUBLIC", "locale.version", "v0.0.0")
 				self.localeVersion = cacheVersion
 				if status ~= "SUCCESS" then
@@ -317,7 +322,10 @@ local Locale = {
 				if type(data) == "table" then
 					local indexVersion = data["localeVersion"]
 					---@cast cacheVersion string
-					if cacheVersion == nil and indexVersion ~= nil or StringUtils.isNewerVersion(indexVersion, cacheVersion) then
+					if
+						cacheVersion == nil and indexVersion ~= nil
+						or StringUtils.isNewerVersion(indexVersion, cacheVersion)
+					then
 						self:flushCache()
 						self:initializeLocaleDirectory()
 						file:writeString(self.CACHE_DIR_ROOT .. "index.json", toJson(data), "utf8")
@@ -357,14 +365,14 @@ local Locale = {
 			self.errorCode = "ERR_NOT_ALLOWED"
 			self:onLocaleRefresh()
 		end
-	end;
+	end,
 
 	---指定したパスのディレクトリを削除する。
 	---ファイルが指定され場合でも削除する。
 	---Figura File APIの`delete()`はディレクトリを空にしないと削除できないらしい。
 	---@param self Locale
 	---@param path string 削除するディレクトリのパス
-	deleteDirectory = function (self, path)
+	deleteDirectory = function(self, path)
 		if file:isDirectory(path) then
 			for _, childPath in ipairs(file:list(path)) do
 				if file:isDirectory(path .. "/" .. childPath) then
@@ -376,11 +384,11 @@ local Locale = {
 		end
 
 		file:delete(path)
-	end;
+	end,
 
 	---ロケールデータのキャッシュを削除する。
 	---@param self Locale
-	flushCache = function (self)
+	flushCache = function(self)
 		if not self.checkAvailability() then
 			self.errorCode = "ERR_NOT_ALLOWED"
 			ActionWheelConfig.isLocaleDataFetchErrorOccurred = true
@@ -392,16 +400,16 @@ local Locale = {
 		self:makeLocaleBackup()
 
 		self.isForcedRemoteFetch = true
-	end;
+	end,
 
 	---メモリ上にあるロケールデータを、同じくメモリ上にバックアップする。
 	---@param self Locale
-	makeLocaleBackup = function (self)
+	makeLocaleBackup = function(self)
 		self.localeDataPrev = {}
 		self.localeDataPrev["localeVersion"] = self.localeVersion
 		self.localeDataPrev["locales"] = self.locales
 		self.localeDataPrev["availableLocales"] = self.availableLocales
-	end;
+	end,
 
 	---翻訳キーに対応するローカライズされたテキストを返す。
 	---現在有効なロケールでのテキストが見つからない場合は、英語（en_us）でのテキストを返す。
@@ -410,7 +418,7 @@ local Locale = {
 	---@param key string ローカライズされたテキストを取得するための翻訳キー
 	---@param forceGlobal? boolean `true`にすると、現在のロケールに関係なく、グローバルロケール（en_us）からテキストを取得する。
 	---@return string localizedText ローカライズされたテキスト、または翻訳キー自体。
-	getLocalizedText = function (self, key, forceGlobal)
+	getLocalizedText = function(self, key, forceGlobal)
 		local locale = client:getActiveLang()
 		if not forceGlobal and self.locales[locale] ~= nil and self.locales[locale][key] ~= nil then
 			return self.locales[locale][key]
@@ -419,14 +427,17 @@ local Locale = {
 		else
 			return key
 		end
-	end;
+	end,
 
 	---ロケールの（再）読み込みが完了した際に呼び出すイベント関数。
 	---ロケールの読み込みの成否問わず、処理完了時に呼び出す。
 	---@param self Locale
-	onLocaleRefresh = function (self)
-		events.TICK:register(function ()
-			models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l3"):setText(Locale:getLocalizedText("action_wheel.gui.update_check.locale_version"):format(self.localeVersion or "v?.?.?"))
+	onLocaleRefresh = function(self)
+		events.TICK:register(function()
+			models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l3"):setText(
+				Locale:getLocalizedText("action_wheel.gui.update_check.locale_version")
+					:format(self.localeVersion or "v?.?.?")
+			)
 			events.TICK:remove("locale_set_locale_version_delay_tick")
 		end, "locale_set_locale_version_delay_tick")
 		self.isFetching = false
@@ -447,12 +458,15 @@ local Locale = {
 
 			print(Locale:getLocalizedText("message.locale.fail"):format(self.errorCode))
 			if self.errorCode == "ERR_NOT_ALLOWED" then
-				print(Locale:getLocalizedText("message.net_utils.not_allowed"):format(self.REMOTE_LOCALE_ENDPOINT:match("://([^:/]+)")))
+				print(
+					Locale:getLocalizedText("message.net_utils.not_allowed")
+						:format(self.REMOTE_LOCALE_ENDPOINT:match("://([^:/]+)"))
+				)
 			end
 		end
 
 		EventManager.events["ON_LOCALE_READY"]:fire()
-	end
+	end,
 }
 
 return Locale

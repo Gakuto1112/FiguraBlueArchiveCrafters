@@ -12,37 +12,37 @@
 ---@field public isLocaleReloadedByAction boolean アクション実行によってロケールデータが再読み込みされたかどうか
 ---@field package actionWheelOpenTime integer アクションホイールを開けた瞬間の時間（UNIX時間）
 local ActionWheelConfig = {
-	page = action_wheel:newPage("config");
-	openAvatarConfigAction = nil;
-	localeCacheResetAction = nil;
+	page = action_wheel:newPage("config"),
+	openAvatarConfigAction = nil,
+	localeCacheResetAction = nil,
 
-	shouldReplaceVehicleModel = true;
-	isHaloForceRenderMode = false;
-	isFpmCompatibilityMode = false;
+	shouldReplaceVehicleModel = true,
+	isHaloForceRenderMode = false,
+	isFpmCompatibilityMode = false,
 
-	isConfigPageOpenedPrev = false;
-	localeDataCheckLeftPrev = 0;
-	fpmMassageShowed = false;
-	isLocaleDataFetchErrorOccurred = false;
-	isLocaleReloadedByAction = false;
-	actionWheelOpenTime = 0;
+	isConfigPageOpenedPrev = false,
+	localeDataCheckLeftPrev = 0,
+	fpmMassageShowed = false,
+	isLocaleDataFetchErrorOccurred = false,
+	isLocaleReloadedByAction = false,
+	actionWheelOpenTime = 0,
 
 	---初期化関数
 	---@param self ActionWheelConfig
-	init = function (self)
+	init = function(self)
 		if host:isHost() then
 			self.openAvatarConfigAction = ActionWheel:getAction()
 				:setItem("minecraft:comparator")
-				:setOnLeftClick(function (action)
+				:setOnLeftClick(function(action)
 					action_wheel:setPage(self.page)
 				end)
 			ActionWheel:setAction(self.openAvatarConfigAction, 4)
 
 			--　アクション1. 乗り物モデルの置き換え
-			local vehicleVisibilityAction = ActionWheel.getToggleAction()
-				:setItem("minecraft:oak_boat")
+			local vehicleVisibilityAction = ActionWheel.getToggleAction():setItem("minecraft:oak_boat")
 
-			self.shouldReplaceVehicleModel = Config:loadConfig("PRIVATE", "action_wheel_config.is_vehicle_replacement_enabled", true)
+			self.shouldReplaceVehicleModel =
+				Config:loadConfig("PRIVATE", "action_wheel_config.is_vehicle_replacement_enabled", true)
 			if self.shouldReplaceVehicleModel then
 				if BlueArchiveCharacter.actionWheelConfig.isVehicleReplacementEnabled then
 					pings.actionWheelConfig_setVehicleReplacement(true)
@@ -58,40 +58,37 @@ local ActionWheelConfig = {
 
 			if BlueArchiveCharacter.actionWheelConfig.isVehicleReplacementEnabled then
 				vehicleVisibilityAction
-					:setOnToggle(function (_, action)
+					:setOnToggle(function(_, action)
 						pings.actionWheelConfig_setVehicleReplacement(true)
 						ActionWheel.setActionToggleHoverColor(action, true)
 						Config.syncConfigs["isVehicleReplacementEnabled"] = true
 						Config:saveConfig("PRIVATE", "action_wheel_config.is_vehicle_replacement_enabled", true)
 					end)
-					:setOnUntoggle(function (_, action)
+					:setOnUntoggle(function(_, action)
 						pings.actionWheelConfig_setVehicleReplacement(false)
 						ActionWheel.setActionToggleHoverColor(action, false)
 						Config.syncConfigs["isVehicleReplacementEnabled"] = false
 						Config:saveConfig("PRIVATE", "action_wheel_config.is_vehicle_replacement_enabled", false)
 					end)
 			else
-				vehicleVisibilityAction
-					:setColor(0.16, 0.16, 0.16)
-					:setOnToggle(function (_, action)
-						action:setToggled(false)
-						print(Locale:getLocalizedText("message.action_wheel_config.custom_vehicle_replacement.unavailable"))
-						MiscUtils.playErrorSound()
-					end)
+				vehicleVisibilityAction:setColor(0.16, 0.16, 0.16):setOnToggle(function(_, action)
+					action:setToggled(false)
+					print(Locale:getLocalizedText("message.action_wheel_config.custom_vehicle_replacement.unavailable"))
+					MiscUtils.playErrorSound()
+				end)
 			end
 			self.page:setAction(1, vehicleVisibilityAction)
 
 			--　アクション2. ヘイロー強制描画モード
-			local haloForceRenderModeAction = ActionWheel.getToggleAction()
-				:setItem("minecraft:glowstone")
+			local haloForceRenderModeAction = ActionWheel.getToggleAction():setItem("minecraft:glowstone")
 
 			haloForceRenderModeAction
-				:setOnToggle(function (_, action)
+				:setOnToggle(function(_, action)
 					pings.actionWheelConfig_setHaloForceRenderMode(true)
 					ActionWheel.setActionToggleHoverColor(action, true)
 					Config.syncConfigs["isHaloForceRenderMode"] = true
 				end)
-				:setOnUntoggle(function (_, action)
+				:setOnUntoggle(function(_, action)
 					pings.actionWheelConfig_setHaloForceRenderMode(false)
 					ActionWheel.setActionToggleHoverColor(action, false)
 					Config.syncConfigs["isHaloForceRenderMode"] = false
@@ -100,11 +97,11 @@ local ActionWheelConfig = {
 
 			--　アクション3. First-person Model互換モード
 			local fpmModeAction = ActionWheel.getToggleAction()
-          	if StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.20.5") then
-                fpmModeAction:setItem("minecraft:player_head[profile={name:\""..player:getName().."\"}]")
-            else
-                fpmModeAction:setItem("minecraft:player_head{SkullOwner: \""..player:getName().."\"}")
-            end
+			if StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.20.5") then
+				fpmModeAction:setItem("minecraft:player_head[profile={name:\"" .. player:getName() .. "\"}]")
+			else
+				fpmModeAction:setItem("minecraft:player_head{SkullOwner: \"" .. player:getName() .. "\"}")
+			end
 
 			if Config:loadConfig("PRIVATE", "action_wheel_config.is_fpm_mode", false) then
 				fpmModeAction:setToggled(true)
@@ -114,7 +111,7 @@ local ActionWheelConfig = {
 			end
 
 			fpmModeAction
-				:setOnToggle(function (_, action)
+				:setOnToggle(function(_, action)
 					Config:saveConfig("PRIVATE", "action_wheel_config.is_fpm_mode", true)
 					ActionWheel.setActionToggleHoverColor(action, true)
 					events.RENDER:register(self.fpmCompatibilityModeRender, "fpm_mode_render")
@@ -124,7 +121,7 @@ local ActionWheelConfig = {
 						self.fpmMassageShowed = true
 					end
 				end)
-				:setOnUntoggle(function (_, action)
+				:setOnUntoggle(function(_, action)
 					Config:saveConfig("PRIVATE", "action_wheel_config.is_fpm_mode", false)
 					ActionWheel.setActionToggleHoverColor(action, false)
 					events.RENDER:remove("fpm_mode_render")
@@ -135,32 +132,40 @@ local ActionWheelConfig = {
 			self.page:setAction(3, fpmModeAction)
 
 			-- アクション4. ロケールキャッシュのリセット
-			self.localeCacheResetAction = ActionWheel.getAction()
-				:setItem("minecraft:bucket")
-				:setOnLeftClick(function ()
-					if not Locale.isFetching then
-						self.isLocaleDataFetchErrorOccurred = false
-						Locale:flushCache()
-						Locale:initializeLocale()
-						self.isLocaleReloadedByAction = true
-					end
-				end)
+			self.localeCacheResetAction = ActionWheel.getAction():setItem("minecraft:bucket"):setOnLeftClick(function()
+				if not Locale.isFetching then
+					self.isLocaleDataFetchErrorOccurred = false
+					Locale:flushCache()
+					Locale:initializeLocale()
+					self.isLocaleReloadedByAction = true
+				end
+			end)
 			self.page:setAction(4, self.localeCacheResetAction)
 
 			-- アクション5. アップデートの確認
-            local updateCheckAction = ActionWheel.getAction()
+			local updateCheckAction = ActionWheel.getAction()
 				:setItem("minecraft:compass")
-				:setOnLeftClick(function ()
-					if not net:isNetworkingAllowed() or not net:isLinkAllowed(UpdateChecker.UPDATE_CHECK_ENDPOINT_URI:match("(https?://[^:/]+)")) then
-						print(Locale:getLocalizedText("message.net_utils.not_allowed"):format(UpdateChecker.UPDATE_CHECK_ENDPOINT_URI:match("://([^:/]+)")))
+				:setOnLeftClick(function()
+					if
+						not net:isNetworkingAllowed()
+						or not net:isLinkAllowed(UpdateChecker.UPDATE_CHECK_ENDPOINT_URI:match("(https?://[^:/]+)"))
+					then
+						print(
+							Locale:getLocalizedText("message.net_utils.not_allowed")
+								:format(UpdateChecker.UPDATE_CHECK_ENDPOINT_URI:match("://([^:/]+)"))
+						)
 					elseif UpdateChecker.checkerStatus ~= "CHECKING" then
 						UpdateChecker:checkUpdate()
 					else
 						print(Locale:getLocalizedText("message.action_wheel_config.update_check.ongoing"))
 						MiscUtils.playErrorSound()
 					end
-				end):onRightClick(function ()
-					if UpdateChecker.latestVersion ~= nil and self.actionWheelOpenTime < UpdateChecker.lastCheckTime + 86400000 then
+				end)
+				:onRightClick(function()
+					if
+						UpdateChecker.latestVersion ~= nil
+						and self.actionWheelOpenTime < UpdateChecker.lastCheckTime + 86400000
+					then
 						host:setClipboard(UpdateChecker.RELEASE_PAGE_URL .. UpdateChecker.latestVersion)
 						print(Locale:getLocalizedText("message.action_wheel_config.update_check.copy_to_clipboard"))
 					else
@@ -170,7 +175,7 @@ local ActionWheelConfig = {
 				end)
 			self.page:setAction(5, updateCheckAction)
 
-			events.TICK:register(function ()
+			events.TICK:register(function()
 				local isConfigPageOpened = action_wheel:getCurrentPage():getTitle() == "config"
 				if isConfigPageOpened and not self.isConfigPageOpenedPrev then
 					if isConfigPageOpened then
@@ -183,32 +188,70 @@ local ActionWheelConfig = {
 				end
 			end)
 
-			EventManager.events["ON_LOCALE_READY"]:register(function ()
-				self.openAvatarConfigAction:setTitle(Locale:getLocalizedText("action_wheel.main_page.open_avatar_config.title"))
+			EventManager.events["ON_LOCALE_READY"]:register(function()
+				self.openAvatarConfigAction:setTitle(
+					Locale:getLocalizedText("action_wheel.main_page.open_avatar_config.title")
+				)
 
 				if BlueArchiveCharacter.actionWheelConfig.isVehicleReplacementEnabled then
 					vehicleVisibilityAction
-						:setTitle(Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title") .. "§c" .. Locale:getLocalizedText("action_wheel.action.toggle_off"))
-						:setToggleTitle(Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title") .. "§a" .. Locale:getLocalizedText("action_wheel.action.toggle_on"))
+						:setTitle(
+							Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title")
+								.. "§c"
+								.. Locale:getLocalizedText("action_wheel.action.toggle_off")
+						)
+						:setToggleTitle(
+							Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title")
+								.. "§a"
+								.. Locale:getLocalizedText("action_wheel.action.toggle_on")
+						)
 				else
-					vehicleVisibilityAction:setTitle("§8" .. Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title") .. Locale:getLocalizedText("action_wheel.action.toggle_off"))
+					vehicleVisibilityAction:setTitle(
+						"§8"
+							.. Locale:getLocalizedText("action_wheel.config_page.custom_vehicle_replacement.title")
+							.. Locale:getLocalizedText("action_wheel.action.toggle_off")
+					)
 				end
 
 				haloForceRenderModeAction
-					:setTitle(Locale:getLocalizedText("action_wheel.config_page.halo_force_render_mode.title") .. "§c" .. Locale:getLocalizedText("action_wheel.action.toggle_off"))
-					:setToggleTitle(Locale:getLocalizedText("action_wheel.config_page.halo_force_render_mode.title") .. "§a" .. Locale:getLocalizedText("action_wheel.action.toggle_on"))
+					:setTitle(
+						Locale:getLocalizedText("action_wheel.config_page.halo_force_render_mode.title")
+							.. "§c"
+							.. Locale:getLocalizedText("action_wheel.action.toggle_off")
+					)
+					:setToggleTitle(
+						Locale:getLocalizedText("action_wheel.config_page.halo_force_render_mode.title")
+							.. "§a"
+							.. Locale:getLocalizedText("action_wheel.action.toggle_on")
+					)
 
 				fpmModeAction
-					:setTitle(Locale:getLocalizedText("action_wheel.config_page.fpm_mode.title") .. "§c" .. Locale:getLocalizedText("action_wheel.action.toggle_off"))
-					:setToggleTitle(Locale:getLocalizedText("action_wheel.config_page.fpm_mode.title") .. "§a" .. Locale:getLocalizedText("action_wheel.action.toggle_on"))
+					:setTitle(
+						Locale:getLocalizedText("action_wheel.config_page.fpm_mode.title")
+							.. "§c"
+							.. Locale:getLocalizedText("action_wheel.action.toggle_off")
+					)
+					:setToggleTitle(
+						Locale:getLocalizedText("action_wheel.config_page.fpm_mode.title")
+							.. "§a"
+							.. Locale:getLocalizedText("action_wheel.action.toggle_on")
+					)
 
 				self:setLocaleCacheResetActionState()
 
-				updateCheckAction:setTitle(Locale:getLocalizedText("action_wheel.config_page.update_check.title_1") .. "\n" .. Locale:getLocalizedText("action_wheel.config_page.update_check.title_2"))
+				updateCheckAction:setTitle(
+					Locale:getLocalizedText("action_wheel.config_page.update_check.title_1")
+						.. "\n"
+						.. Locale:getLocalizedText("action_wheel.config_page.update_check.title_2")
+				)
 
-				if not Locale.isFetching and not self.isLocaleDataFetchErrorOccurred and self.isLocaleReloadedByAction then
+				if
+					not Locale.isFetching
+					and not self.isLocaleDataFetchErrorOccurred
+					and self.isLocaleReloadedByAction
+				then
 					sounds:playSound("minecraft:item.bucket.empty", player:getPos())
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						events.TICK:remove("locale_cache_reset_message_delay")
 						print(Locale:getLocalizedText("message.action_wheel_config.locale_cache_reset.done"))
 					end, "locale_cache_reset_message_delay")
@@ -216,7 +259,7 @@ local ActionWheelConfig = {
 				end
 			end)
 
-			EventManager.events["ON_CONFIG_SYNC"]:register(function (configData)
+			EventManager.events["ON_CONFIG_SYNC"]:register(function(configData)
 				if configData["isVehicleReplacementEnabled"] == false then
 					self.shouldReplaceVehicleModel = false
 				end
@@ -225,33 +268,33 @@ local ActionWheelConfig = {
 				end
 			end)
 
-			EventManager.events["ON_ACTION_WHEEL_OPEN"]:register(function ()
+			EventManager.events["ON_ACTION_WHEEL_OPEN"]:register(function()
 				ActionWheelConfig.actionWheelOpenTime = client:getSystemTime()
 			end)
 
-			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function ()
+			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function()
 				ActionWheel:setMainPage()
 			end)
 		end
-	end;
+	end,
 
 	---First-person Model互換性モードにおけるレンダー関数
-    ---@param context Event.Render.context
-    fpmCompatibilityModeRender = function (_, context)
-        local hasShaderPack = client:hasShaderPack()
-        ModelAlias.alias.avatar.head:setVisible(context ~= "OTHER" or hasShaderPack)
-        if context == "OTHER" and hasShaderPack then
-             ModelAlias.alias.avatar.head:setPrimaryRenderType("TRANSLUCENT")
-            ModelAlias.alias.avatar.head:setOpacity(0)
-        else
-            ModelAlias.alias.avatar.head:setPrimaryRenderType()
-            ModelAlias.alias.avatar.head:setOpacity(1)
-        end
-    end;
+	---@param context Event.Render.context
+	fpmCompatibilityModeRender = function(_, context)
+		local hasShaderPack = client:hasShaderPack()
+		ModelAlias.alias.avatar.head:setVisible(context ~= "OTHER" or hasShaderPack)
+		if context == "OTHER" and hasShaderPack then
+			ModelAlias.alias.avatar.head:setPrimaryRenderType("TRANSLUCENT")
+			ModelAlias.alias.avatar.head:setOpacity(0)
+		else
+			ModelAlias.alias.avatar.head:setPrimaryRenderType()
+			ModelAlias.alias.avatar.head:setOpacity(1)
+		end
+	end,
 
 	---ロケールデータのリセットアクションの状態を設定する。
 	---@param self ActionWheelConfig
-	setLocaleCacheResetActionState = function (self)
+	setLocaleCacheResetActionState = function(self)
 		if Locale.isFetching then
 			self.localeCacheResetAction
 				:setTitle("§8" .. Locale:getLocalizedText("action_wheel.config_page.locale_cache_reset.title"))
@@ -263,7 +306,7 @@ local ActionWheelConfig = {
 				:setColor(0.78, 0.78, 0.78)
 				:setHoverColor(1, 1, 1)
 		end
-	end;
+	end,
 }
 
 ---乗り物モデルの置き換え機能のオンオフを設定する。

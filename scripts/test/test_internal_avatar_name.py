@@ -16,7 +16,7 @@ class TestInternalAvatarName(unittest.TestCase):
         if not characters_dir.exists():
             self.fail(f"Character source directory ({characters_dir}) does not exist.")
 
-        regex = re.compile(r"basic\s*=\s*{.+avatarName\s*=\s*\"(\d{2}[a-e]_[A-Z][a-z]+(_[A-Z][a-z]+)?)\";.+};", re.DOTALL)
+        regex = re.compile(r"basic\s*=\s*{.+avatarName\s*=\s*\"(\d{2}[a-e]_[A-Z][a-z]+(_[A-Z][a-z]+)?)\"\s*[,;].+}\s*[,;]", re.DOTALL)
 
         for character_dir in characters_dir.iterdir():
             character_name = character_dir.name

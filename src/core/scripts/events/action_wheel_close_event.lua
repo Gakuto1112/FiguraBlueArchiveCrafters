@@ -2,17 +2,17 @@
 local ActionWheelCloseEvent = {
 	---コンストラクタ
 	---@return ActionWheelCloseEvent instance
-	new = function ()
+	new = function()
 		---@type ActionWheelCloseEvent
 		local instance = MiscUtils.instantiate(ActionWheelCloseEvent, AbstractEvent)
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function (self)
+	init = function(self)
 		EventManager.events["ON_ACTION_WHEEL_CLOSE"] = self:new()
-	end;
+	end,
 }
 
 return ActionWheelCloseEvent

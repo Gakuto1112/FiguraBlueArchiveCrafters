@@ -5,30 +5,30 @@
 local ExSkillShootingStarManager = {
 	---コンストラクタ
 	---@return Character23b.ExSkillShootingStarManager
-	new = function ()
+	new = function()
 		---@type Character23b.ExSkillShootingStarManager
 		local instance = MiscUtils.instantiate(Character23b_ExSkillShootingStarManager, SpawnObjectManager)
 
 		instance.managerName = "ex_skill_shooting_star"
 
 		return instance
-	end;
+	end,
 
 	---流れ星パーティクルのインスタンスを生成して返す。
 	---@param pos Vector3 流れ星をスポーンするワールド座標
 	---@param dir Vector3 流れ星を流す方向
 	---@return Character23b.ExSkillShootingStar instance 生成したインスタンス
-	getObject = function (_, pos, dir)
+	getObject = function(_, pos, dir)
 		return Character23b_ExSkillShootingStar.new(pos, dir)
-	end;
+	end,
 
-    ---流れ星パーティクルをスポーンさせる。
+	---流れ星パーティクルをスポーンさせる。
 	---@param self Character23b.ExSkillShootingStarManager
 	---@param pos Vector3 流れ星をスポーンするワールド座標
 	---@param dir Vector3 流れ星を流す方向
-    spawn = function (self, pos, dir)
-        SpawnObjectManager.spawn(self, pos, dir)
-    end;
+	spawn = function(self, pos, dir)
+		SpawnObjectManager.spawn(self, pos, dir)
+	end,
 }
 
 return ExSkillShootingStarManager

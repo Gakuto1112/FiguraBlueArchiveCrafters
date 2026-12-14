@@ -54,50 +54,50 @@
 ---@type Character16a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "16a_Nozomi";
+		avatarName = "16a_Nozomi",
 
 		birth = {
-			month = 6;
-			day = 14;
-		};
-	};
+			month = 6,
+			day = 14,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CLOSED2 = vectors.vec2(5, 0);
-			CENTER = vectors.vec2(6, 0);
-			UNEQUAL = vectors.vec2(8, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CLOSED2 = vectors.vec2(5, 0),
+			CENTER = vectors.vec2(6, 0),
+			UNEQUAL = vectors.vec2(8, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CLOSED2 = vectors.vec2(4, 0);
-			CENTER = vectors.vec2(6, 0);
-			UNEQUAL = vectors.vec2(7, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CLOSED2 = vectors.vec2(4, 0),
+			CENTER = vectors.vec2(6, 0),
+			UNEQUAL = vectors.vec2(7, 0),
+		},
 
 		mouth = {
-			SMALL = vectors.vec2(0, 0);
-			SMILE = vectors.vec2(1, 0);
-			YUMMY = vectors.vec2(2, 0);
-			BIG = vectors.vec2(3, 0);
-			OPENED = vectors.vec2(4, 0);
-			CIRCLE = vectors.vec2(5, 0);
-			ANXIOUS = vectors.vec2(6, 0);
-		};
-	};
+			SMALL = vectors.vec2(0, 0),
+			SMILE = vectors.vec2(1, 0),
+			YUMMY = vectors.vec2(2, 0),
+			BIG = vectors.vec2(3, 0),
+			OPENED = vectors.vec2(4, 0),
+			CIRCLE = vectors.vec2(5, 0),
+			ANXIOUS = vectors.vec2(6, 0),
+		},
+	},
 
 	arms = {
 		callbacks = {
-			onArmStateChanged = function (_, right, left)
-				local armState = {right = right, left = left}
+			onArmStateChanged = function(_, right, left)
+				local armState = { right = right, left = left }
 				if Character16a_SyupogakiDance ~= nil and Character16a_SyupogakiDance.danceState ~= "NOT_STANDBY" then
 					armState.right = "DEFAULT"
 					armState.left = "DEFAULT"
@@ -106,82 +106,91 @@ local BlueArchiveCharacter = {
 					armState.left = armState.left == "GUN_OFF_HAND" and "DEFAULT" or armState.left
 				end
 				return armState
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	skirt = {
-		skirtModels = {};
-	};
+		skirtModels = {},
+	},
 
 	gun = {
-		scale = 0.5;
+		scale = 0.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(-1, -3.5, -2);
-					left = vectors.vec3(1, -3.5, -2);
-				};
+					right = vectors.vec3(-1, -3.5, -2),
+					left = vectors.vec3(1, -3.5, -2),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(0, -3.5, -3);
-					left = vectors.vec3(0, -3.5, -3);
-				};
-			};
+					right = vectors.vec3(0, -3.5, -3),
+					left = vectors.vec3(0, -3.5, -3),
+				},
+			},
 
 			put = {
-				type = "BODY";
+				type = "BODY",
 
 				pos = {
-					right = vectors.vec3(4.5, -9, 0);
-					left = vectors.vec3(4.5, -9, 0);
-				};
+					right = vectors.vec3(4.5, -9, 0),
+					left = vectors.vec3(4.5, -9, 0),
+				},
 
 				rot = {
-					right = vectors.vec3(-90, 0, 0);
-					left = vectors.vec3(-90, 0, 0);
-				};
-			};
-		};
+					right = vectors.vec3(-90, 0, 0),
+					left = vectors.vec3(-90, 0, 0),
+				},
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.iron_golem.hurt";
-			pitch = 2;
-		};
-	};
+			name = "minecraft:entity.iron_golem.hurt",
+			pitch = 2,
+		},
+	},
 
-	placementObjects = {
-
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {ModelAlias.alias.avatar.lowerBody.Train, ModelAlias.alias.avatar.rightArmBottom.Key, ModelAlias.alias.avatar.head.HeadShineEffects};
+			models = {
+				ModelAlias.alias.avatar.lowerBody.Train,
+				ModelAlias.alias.avatar.rightArmBottom.Key,
+				ModelAlias.alias.avatar.head.HeadShineEffects,
+			},
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 195, 0);
-					pos = vectors.vec3(-15, 63, -101);
-				};
+					rot = vectors.vec3(0, 195, 0),
+					pos = vectors.vec3(-15, 63, -101),
+				},
 
 				fin = {
-					rot = vectors.vec3(0, 210, 15);
-					pos = vectors.vec3(-12.1, 42.75, -4079.85);
-				};
-			};
+					rot = vectors.vec3(0, 210, 15),
+					pos = vectors.vec3(-12.1, 42.75, -4079.85),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (self)
+				onPreAnimation = function(self)
 					if not self.exSkill.primary.isInitialized then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkItem, ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkItem}) do
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkItem,
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkItem,
+						}) do
 							modelPart:setPrimaryTexture("RESOURCE", "minecraft:textures/item/firework_rocket.png")
 						end
-						ModelAlias.alias.avatar.rightArmBottom.Key:newItem("ex_skill_1_key_item"):setPos(0, -1, 0):setScale(0.25, 0.25, 0.25):setVisible(false)
+						ModelAlias.alias.avatar.rightArmBottom.Key
+							:newItem("ex_skill_1_key_item")
+							:setPos(0, -1, 0)
+							:setScale(0.25, 0.25, 0.25)
+							:setVisible(false)
 						self.exSkill.primary.isInitialized = true
 					end
 					if math.random() >= 0.95 and StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.21") then
@@ -198,44 +207,96 @@ local BlueArchiveCharacter = {
 					Character16a_TrainManager:spawnExSkillRail()
 					ModelAlias.alias.avatar.lowerBody.Train:setVisible(true)
 					FaceParts:setEmotion("CLOSED", "CLOSED", "SMALL", 20, true)
-				end;
+				end,
 
-				onAnimationTick = function (self, tick)
+				onAnimationTick = function(self, tick)
 					if tick == 15 then
-						sounds:playSound("minecraft:entity.zombie.attack_wooden_door", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 0.25, 1.5)
+						sounds:playSound(
+							"minecraft:entity.zombie.attack_wooden_door",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+							0.25,
+							1.5
+						)
 					elseif tick == 20 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SMILE", 2, true)
 					elseif tick == 22 then
 						FaceParts:setEmotion("CENTER", "NORMAL", "SMILE", 25, true)
 					elseif tick == 23 then
-						sounds:playSound("minecraft:entity.player.levelup", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 1, 1.5)
+						sounds:playSound(
+							"minecraft:entity.player.levelup",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+							1,
+							1.5
+						)
 					elseif tick == 47 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SMILE", 2, true)
 					elseif tick == 49 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "YUMMY", 21, true)
 					elseif tick == 53 then
-						sounds:playSound("minecraft:entity.player.levelup", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 1, 3)
+						sounds:playSound(
+							"minecraft:entity.player.levelup",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+							1,
+							3
+						)
 					elseif tick == 60 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "YUMMY", 32, true)
 					elseif tick == 65 then
-						sounds:playSound("minecraft:block.vault.insert_item", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1ChimneyParticleAnchor), 1, 1)
+						sounds:playSound(
+							"minecraft:block.vault.insert_item",
+							ModelUtils.getModelWorldPos(
+								ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1ChimneyParticleAnchor
+							),
+							1,
+							1
+						)
 					elseif tick == 76 then
-						sounds:playSound("minecraft:block.iron_trapdoor.open", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightHatch), 1, 1)
+						sounds:playSound(
+							"minecraft:block.iron_trapdoor.open",
+							ModelUtils.getModelWorldPos(
+								ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightHatch
+							),
+							1,
+							1
+						)
 					elseif tick == 82 then
-						sounds:playSound("minecraft:block.piston.extend", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework), 1, 1.5)
+						sounds:playSound(
+							"minecraft:block.piston.extend",
+							ModelUtils.getModelWorldPos(
+								ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework
+							),
+							1,
+							1.5
+						)
 					elseif tick == 92 then
 						FaceParts:setEmotion("UNEQUAL", "UNEQUAL", "SMALL", 54, true)
 					elseif tick == 104 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework)
+						local anchorPos = ModelUtils.getModelWorldPos(
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework
+						)
 						sounds:playSound("minecraft:item.flintandsteel.use", anchorPos, 1, 1)
 						sounds:playSound("minecraft:block.fire.extinguish", anchorPos, 1, 0.5)
 					elseif tick == 114 and host:isHost() then
 						models.models.main.Avatar:setColor(0, 0, 0)
 						local windowSize = client:getWindowSize()
-						models.models.ex_skill_1.CameraBackground.Background:setScale(vectors.vec3(windowSize.x / windowSize.y, 1, 1):scale(60))
-						events.RENDER:register(function (delta, context)
+						models.models.ex_skill_1.CameraBackground.Background:setScale(
+							vectors.vec3(windowSize.x / windowSize.y, 1, 1):scale(60)
+						)
+						events.RENDER:register(function(delta, context)
 							models.models.ex_skill_1.CameraBackground:setVisible(context == "RENDER")
-							local backgroundPos = vectors.rotateAroundAxis(player:getBodyYaw(delta) + 180, renderer:getCameraOffsetPivot():copy():add(0, 1.62, 0):add(client:getCameraDir():copy():scale(2.6)), 0, 1, 0):scale(16 / 0.9375)
+							local backgroundPos = vectors
+								.rotateAroundAxis(
+									player:getBodyYaw(delta) + 180,
+									renderer
+										:getCameraOffsetPivot()
+										:copy()
+										:add(0, 1.62, 0)
+										:add(client:getCameraDir():copy():scale(2.6)),
+									0,
+									1,
+									0
+								)
+								:scale(16 / 0.9375)
 							models.models.ex_skill_1.CameraBackground:setOffsetPivot(backgroundPos)
 							models.models.ex_skill_1.CameraBackground.Background:setPos(backgroundPos)
 						end, "ex_skill_1_background_render")
@@ -244,48 +305,207 @@ local BlueArchiveCharacter = {
 						models.models.main.Avatar:setColor(1, 1, 1)
 						models.models.ex_skill_1.CameraBackground:setVisible(false)
 					elseif tick == 118 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework)
+						local anchorPos = ModelUtils.getModelWorldPos(
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework
+						)
 						sounds:playSound("minecraft:entity.firework_rocket.large_blast", anchorPos, 1, 1)
-						self.exSkill.primary.engineFireworkSound = sounds:playSound("minecraft:entity.firework_rocket.launch", anchorPos, 0.5, 0.5)
+						self.exSkill.primary.engineFireworkSound =
+							sounds:playSound("minecraft:entity.firework_rocket.launch", anchorPos, 0.5, 0.5)
 					elseif tick == 146 then
 						FaceParts:setEmotion("NORMAL", "CLOSED", "BIG", 77, true)
-						self.exSkill.primary.whistleSound = sounds:playSound("minecraft:item.goat_horn.sound.1", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 1, 0.5)
+						self.exSkill.primary.whistleSound = sounds:playSound(
+							"minecraft:item.goat_horn.sound.1",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+							1,
+							0.5
+						)
 					end
 
 					local bodyYaw = player:getBodyYaw()
-					particles:newParticle("minecraft:campfire_cosy_smoke", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1ChimneyParticleAnchor):add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, tick < 146 and 1 or 0, 0, 1, 0))):setScale(5):setVelocity(0, 0.2, 0)
+					particles
+						:newParticle(
+							"minecraft:campfire_cosy_smoke",
+							ModelUtils.getModelWorldPos(
+								ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1ChimneyParticleAnchor
+							)
+								:add(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, tick < 146 and 1 or 0, 0, 1, 0))
+						)
+						:setScale(5)
+						:setVelocity(0, 0.2, 0)
 					if tick % (tick < 114 and 4 or (tick < 140 and 3 or 2)) == 0 then
-						sounds:playSound(self.exSkill.primary.trainSoundCounter % 2 == 0 and "minecraft:block.piston.extend" or "minecraft:block.piston.contract", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 0.5, (tick < 114 and 0.25 or (tick < 140 and 0.3 or 0.35)) * (math.random() * 0.1 + 0.9))
+						sounds:playSound(
+							self.exSkill.primary.trainSoundCounter % 2 == 0 and "minecraft:block.piston.extend"
+								or "minecraft:block.piston.contract",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+							0.5,
+							(tick < 114 and 0.25 or (tick < 140 and 0.3 or 0.35)) * (math.random() * 0.1 + 0.9)
+						)
 						self.exSkill.primary.trainSoundCounter = self.exSkill.primary.trainSoundCounter + 1
 					end
 					if tick >= 15 then
 						for i = 1, 3 do
-							particles:newParticle("minecraft:electric_spark", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train["TrainCar"..i]["TrainCar"..i.."Platform"]["TrainCar"..i.."PlatformRightParticleAnchor"])):setScale(2):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * -0.5, math.random() * 1, 1, 0, 1, 0)):setColor(1, 0.953, 0.408)
-							particles:newParticle("minecraft:electric_spark", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train["TrainCar"..i]["TrainCar"..i.."Platform"]["TrainCar"..i.."PlatformLeftParticleAnchor"])):setScale(2):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.5, math.random() * 1, 1, 0, 1, 0)):setColor(1, 0.953, 0.408)
+							particles
+								:newParticle(
+									"minecraft:electric_spark",
+									ModelUtils.getModelWorldPos(
+										ModelAlias.alias.avatar.lowerBody.Train["TrainCar" .. i]["TrainCar" .. i .. "Platform"]["TrainCar" .. i .. "PlatformRightParticleAnchor"]
+									)
+								)
+								:setScale(2)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * -0.5,
+										math.random() * 1,
+										1,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(1, 0.953, 0.408)
+							particles
+								:newParticle(
+									"minecraft:electric_spark",
+									ModelUtils.getModelWorldPos(
+										ModelAlias.alias.avatar.lowerBody.Train["TrainCar" .. i]["TrainCar" .. i .. "Platform"]["TrainCar" .. i .. "PlatformLeftParticleAnchor"]
+									)
+								)
+								:setScale(2)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.random() * 0.5,
+										math.random() * 1,
+										1,
+										0,
+										1,
+										0
+									)
+								)
+								:setColor(1, 0.953, 0.408)
 						end
-						local dustColors = {vectors.vec3(1, 0.878, 0.592), vectors.vec3(0.824, 0.718, 0.49)}
+						local dustColors = { vectors.vec3(1, 0.878, 0.592), vectors.vec3(0.824, 0.718, 0.49) }
 						local randomNum = math.random() * 0.5 - 0.25
 						randomNum = randomNum >= 0 and randomNum + 0.25 or randomNum - 0.25
 						randomNum = (tick >= 126 and tick < 146) and randomNum / 2 or randomNum
-						particles:newParticle("minecraft:poof", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1DustParticleAnchor)):setScale((tick >= 126 and tick < 146) and 20 or ((tick < 73 or tick >= 126) and 10 or 2)):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, randomNum, math.random() * 0.5, tick < 118 and 1 or (tick < 108 and 1.5 or 2), 0, 1, 0)):setColor(dustColors[1]:copy():add(dustColors[2]:copy():sub(dustColors[1]):scale(math.random())))
+						particles
+							:newParticle(
+								"minecraft:poof",
+								ModelUtils.getModelWorldPos(
+									ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1DustParticleAnchor
+								)
+							)
+							:setScale((tick >= 126 and tick < 146) and 20 or ((tick < 73 or tick >= 126) and 10 or 2))
+							:setVelocity(
+								vectors.rotateAroundAxis(
+									bodyYaw * -1,
+									randomNum,
+									math.random() * 0.5,
+									tick < 118 and 1 or (tick < 108 and 1.5 or 2),
+									0,
+									1,
+									0
+								)
+							)
+							:setColor(
+								dustColors[1]:copy():add(dustColors[2]:copy():sub(dustColors[1]):scale(math.random()))
+							)
 						if tick < 58 then
-							sounds:playSound("minecraft:block.grindstone.use", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train), 0.5 * math.min(tick * -0.05 + 2.9, 1), 3)
+							sounds:playSound(
+								"minecraft:block.grindstone.use",
+								ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train),
+								0.5 * math.min(tick * -0.05 + 2.9, 1),
+								3
+							)
 						end
 					end
 					if tick >= 104 and tick < 118 then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkParticleAnchor, ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkParticleAnchor}) do
-							particles:newParticle("minecraft:large_smoke", ModelUtils.getModelWorldPos(modelPart):add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.5 - 0.25, math.random() * 0.5 - 0.25, 1, 0, 1, 0))):setScale(1.5):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkParticleAnchor,
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkParticleAnchor,
+						}) do
+							particles
+								:newParticle(
+									"minecraft:large_smoke",
+									ModelUtils.getModelWorldPos(modelPart):add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.5 - 0.25,
+											math.random() * 0.5 - 0.25,
+											1,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(1.5)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
 						end
 					elseif tick >= 104 then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkParticleAnchor, ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkParticleAnchor}) do
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework.TrainCar1RightFireworkParticleAnchor,
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1LeftFirework.TrainCar1LeftFireworkParticleAnchor,
+						}) do
 							local anchorPos = ModelUtils.getModelWorldPos(modelPart)
-							particles:newParticle("minecraft:large_smoke", ModelUtils.getModelWorldPos(modelPart):add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.5 - 0.25, math.random() * 0.5 - 0.25, 2, 0, 1, 0))):setScale(2):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
-							particles:newParticle("minecraft:soul_fire_flame", anchorPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.5 - 0.25, math.random() * 0.5 - 0.25, 2, 0, 1, 0))):setScale(2):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
-							particles:newParticle("minecraft:firework", anchorPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 0.5 - 0.25, math.random() * 0.5 - 0.25, 2, 0, 1, 0))):setScale(1.5):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
+							particles
+								:newParticle(
+									"minecraft:large_smoke",
+									ModelUtils.getModelWorldPos(modelPart):add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.5 - 0.25,
+											math.random() * 0.5 - 0.25,
+											2,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(2)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
+							particles
+								:newParticle(
+									"minecraft:soul_fire_flame",
+									anchorPos:copy():add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.5 - 0.25,
+											math.random() * 0.5 - 0.25,
+											2,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(2)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
+							particles
+								:newParticle(
+									"minecraft:firework",
+									anchorPos:copy():add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 0.5 - 0.25,
+											math.random() * 0.5 - 0.25,
+											2,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(1.5)
+								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, 0, 0, 0.8, 0, 1, 0))
 						end
 					end
 					if tick >= 118 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework)
+						local anchorPos = ModelUtils.getModelWorldPos(
+							ModelAlias.alias.avatar.lowerBody.Train.TrainCar1.TrainCar1RightFirework
+						)
 						self.exSkill.primary.engineFireworkSound:setPos(anchorPos)
 						if (tick - 118) % 4 == 0 then
 							sounds:playSound("minecraft:item.firecharge.use", anchorPos, 0.25, 0.5)
@@ -294,9 +514,9 @@ local BlueArchiveCharacter = {
 							self.exSkill.primary.whistleSound:setPos(anchorPos)
 						end
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self, forcedStop)
+				onPostAnimation = function(self, forcedStop)
 					Character16a_TrainManager:stopExSkillRail()
 					self.exSkill.primary.trainSoundCounter = 0
 					if forcedStop then
@@ -309,55 +529,57 @@ local BlueArchiveCharacter = {
 					else
 						Character16a_TrainManager:playTrainAnimation()
 					end
-				end;
-			};
+				end,
+			},
 
 			---このExスキルの初期化処理が行われたかどうか
 			---@type boolean
-			isInitialized = false;
+			isInitialized = false,
 
 			---汽車のシュポシュポ音の回数をカウントする変数
 			---@type integer
-			trainSoundCounter = 0;
+			trainSoundCounter = 0,
 
 			---エンジンのロケット花火の音のインスタンス
 			---@type Sound|nil
-			engineFireworkSound = nil;
+			engineFireworkSound = nil,
 
 			---汽笛の音のインスタンス
 			---@type Sound|nil
-			whistleSound = nil;
-		};
+			whistleSound = nil,
+		},
 
 		callbacks = {
-			additionalCheckFunc = function (self)
+			additionalCheckFunc = function(self)
 				return Character16a_SyupogakiDance.danceState == "NOT_STANDBY"
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (self, parts, isVisible)
+			onArmorChange = function(self, parts, isVisible)
 				if parts == "HELMET" then
 					ModelAlias.alias.avatar.head.Hat:setVisible(not isVisible)
 				elseif parts == "CHEST_PLATE" then
 					ModelAlias.alias.avatar.body.ShoulderBag:setVisible(not isVisible)
 				end
-				ModelAlias.alias.avatar.body.BeltAccessories:setVisible(not Armor.isArmorVisible.chestplate and not Armor.isArmorVisible.leggings)
-			end;
-		};
-	};
+				ModelAlias.alias.avatar.body.BeltAccessories:setVisible(
+					not Armor.isArmorVisible.chestplate and not Armor.isArmorVisible.leggings
+				)
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
-			additionalCheckFunc = function ()
+			additionalCheckFunc = function()
 				return Character16a_SyupogakiDance.danceState == "NOT_STANDBY"
-			end;
+			end,
 
-			onPlay = function (_, type, duration)
+			onPlay = function(_, type, duration)
 				if type == "GOOD" then
 					FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", duration, true)
 				elseif type == "HEART" then
@@ -369,276 +591,277 @@ local BlueArchiveCharacter = {
 				elseif type == "SWEAT" then
 					FaceParts:setEmotion("CLOSED2", "CLOSED2", "ANXIOUS", duration, true)
 				end
-			end;
+			end,
 
-			onStop = function (_, _, forcedStop)
+			onStop = function(_, _, forcedStop)
 				if not forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "SMALL";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "SMALL",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
-				for _, modelPart in ipairs({ModelAlias.alias.head_block_avatar.head.HairTails.RightHairTail, ModelAlias.alias.head_block_avatar.head.HairTails.LeftHairTail}) do
+			onAfterModelCopy = function()
+				for _, modelPart in ipairs({
+					ModelAlias.alias.head_block_avatar.head.HairTails.RightHairTail,
+					ModelAlias.alias.head_block_avatar.head.HairTails.LeftHairTail,
+				}) do
 					modelPart:setScale(1, 0.5, 1)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.head.HairTails.RightHairTail:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.TailXPivot:setRot(10, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.head.HairTails.RightHairTail:setRot(-20, 0, -2.5)
 				ModelAlias.alias.dummy_avatar.head.HairTails.LeftHairTail:setRot(-20, 0, -2.5)
 				ModelAlias.alias.dummy_avatar.body.TailXPivot:setRot(60, 0, -15)
 				ModelAlias.alias.dummy_avatar.body.TailXPivot.TailYPivot.Tail.Tail2:setRot(0, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.LeftHairTail};
+				models = { ModelAlias.alias.avatar.head.HairTails.LeftHairTail },
 
 				x = {
 					vertical = {
-						min = -180;
-						neutral = 0;
-						max = 90;
-						headRotMultiplayer = -1;
+						min = -180,
+						neutral = 0,
+						max = 90,
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 90;
-						};
+							multiplayer = 0.05,
+							min = -90,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -180;
-							max = 0;
-						};
-					};
+							multiplayer = 80,
+							min = -180,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -180;
-						neutral = -45;
-						max = 95;
-					};
-				};
-			};
+						min = -180,
+						neutral = -45,
+						max = 95,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot};
+				models = { ModelAlias.alias.avatar.head.HairTails.LeftHairTail.LeftHairTailZPivot },
 
 				z = {
 					vertical = {
-						min = -70;
-						neutral = 0;
-						max = 90;
+						min = -70,
+						neutral = 0,
+						max = 90,
 
 						headZ = {
-							multiplayer = -80;
-							min = -70;
-							max = 90;
-						};
-					};
+							multiplayer = -80,
+							min = -70,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -70;
-						neutral = 0;
-						max = 90;
-					};
-				};
-			};
+						min = -70,
+						neutral = 0,
+						max = 90,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.RightHairTail};
+				models = { ModelAlias.alias.avatar.head.HairTails.RightHairTail },
 
 				x = {
 					vertical = {
-						min = -180;
-						neutral = 0;
-						max = 90;
-						headRotMultiplayer = -1;
+						min = -180,
+						neutral = 0,
+						max = 90,
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 90;
-						};
+							multiplayer = 0.05,
+							min = -90,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -180;
-							max = 0;
-						};
-					};
+							multiplayer = 80,
+							min = -180,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -180;
-						neutral = -45;
-						max = 95;
-					};
-				};
-			};
+						min = -180,
+						neutral = -45,
+						max = 95,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairTails.RightHairTail.RightHairTailZPivot};
+				models = { ModelAlias.alias.avatar.head.HairTails.RightHairTail.RightHairTailZPivot },
 
 				z = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 70;
+						min = -90,
+						neutral = 0,
+						max = 70,
 
 						headZ = {
-							multiplayer = -80;
-							min = -90;
-							max = 70;
-						};
-					};
+							multiplayer = -80,
+							min = -90,
+							max = 70,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = 0;
-						max = 70;
-					};
-				};
-			};
+						min = -90,
+						neutral = 0,
+						max = 70,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.BeltAccessories};
+				models = { ModelAlias.alias.avatar.body.BeltAccessories },
 
 				x = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 155;
-						sneakOffset = 30;
+						min = 0,
+						neutral = 0,
+						max = 155,
+						sneakOffset = 30,
 
 						bodyX = {
-							multiplayer = -160;
-							min = 0;
-							max = 90;
-						};
+							multiplayer = -160,
+							min = 0,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = -160;
-							min = 0;
-							max = 155;
-						};
-					};
+							multiplayer = -160,
+							min = 0,
+							max = 155,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 90;
-						max = 155;
+						min = 0,
+						neutral = 90,
+						max = 155,
 
 						bodyX = {
-							multiplayer = 0;
-							min = -40;
-							max = 155;
-						};
-					};
-				};
-			};
+							multiplayer = 0,
+							min = -40,
+							max = 155,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.TailXPivot};
+				models = { ModelAlias.alias.avatar.body.TailXPivot },
 
 				x = {
 					vertical = {
-						min = -40;
-						neutral = 0;
-						max = 40;
-						sneakOffset = 15;
+						min = -40,
+						neutral = 0,
+						max = 40,
+						sneakOffset = 15,
 
 						bodyY = {
-							multiplayer = 40;
-							min = -40;
-							max = 40;
-						};
-					};
+							multiplayer = 40,
+							min = -40,
+							max = 40,
+						},
+					},
 
 					horizontal = {
-						min = -40;
-						neutral = 0;
-						max = 40;
+						min = -40,
+						neutral = 0,
+						max = 40,
 
 						bodyX = {
-							multiplayer = 40;
-							min = -40;
-							max = 40;
-						};
-					};
-				};
-			};
+							multiplayer = 40,
+							min = -40,
+							max = 40,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.TailXPivot.TailYPivot};
+				models = { ModelAlias.alias.avatar.body.TailXPivot.TailYPivot },
 
 				y = {
 					vertical = {
-						min = -40;
-						neutral = 0;
-						max = 40;
+						min = -40,
+						neutral = 0,
+						max = 40,
 
 						bodyZ = {
-							multiplayer = -80;
-							min = -40;
-							max = 40;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = -80,
+							min = -40,
+							max = 40,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		---ノゾミが乗る列車のレールオブジェクトのインスタンスクラス
 		Character16a_RailObject = require("scripts.rail_object")
 
@@ -653,7 +876,7 @@ local BlueArchiveCharacter = {
 
 		Character16a_SyupogakiDance:init()
 		Character16a_TrainManager.init()
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

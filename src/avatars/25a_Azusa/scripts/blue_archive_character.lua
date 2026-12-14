@@ -35,108 +35,105 @@
 ---@type Character25a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "25a_Azusa";
+		avatarName = "25a_Azusa",
 
 		birth = {
-			month = 12;
-			day = 26;
-		};
-	};
+			month = 12,
+			day = 26,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			NARROW = vectors.vec2(6, 0);
-			CLOSED2 = vectors.vec2(8, 0);
-			MILD = vectors.vec2(9, 0);
-			VANITAS = vectors.vec2(11, 0);
-			MILD_CENTER = vectors.vec2(12, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			NARROW = vectors.vec2(6, 0),
+			CLOSED2 = vectors.vec2(8, 0),
+			MILD = vectors.vec2(9, 0),
+			VANITAS = vectors.vec2(11, 0),
+			MILD_CENTER = vectors.vec2(12, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CENTER = vectors.vec2(4, 0);
-			NARROW = vectors.vec2(6, 0);
-			CLOSED2 = vectors.vec2(7, 0);
-			MILD = vectors.vec2(9, 0);
-			VANITAS = vectors.vec2(10, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CENTER = vectors.vec2(4, 0),
+			NARROW = vectors.vec2(6, 0),
+			CLOSED2 = vectors.vec2(7, 0),
+			MILD = vectors.vec2(9, 0),
+			VANITAS = vectors.vec2(10, 0),
+		},
 
 		mouth = {
-			CLOSED = vectors.vec2(0, 0);
-			CLOSED2 = vectors.vec2(1, 0);
-			SMILE = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-			ANXIOUS = vectors.vec2(4, 0);
-		};
-	};
+			CLOSED = vectors.vec2(0, 0),
+			CLOSED2 = vectors.vec2(1, 0),
+			SMILE = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+			ANXIOUS = vectors.vec2(4, 0),
+		},
+	},
 
-	arms = {
-
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.4;
+		scale = 1.4,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0, 1.5, -7);
-					left = vectors.vec3(0, 1.5, -7);
-				};
+					right = vectors.vec3(0, 1.5, -7),
+					left = vectors.vec3(0, 1.5, -7),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-1.75 , -0.5, -7);
-					left = vectors.vec3(1.75, -0.5, -7);
-				};
-			};
+					right = vectors.vec3(-1.75, -0.5, -7),
+					left = vectors.vec3(1.75, -0.5, -7),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
-	placementObjects = {
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {models.models.ex_skill_1.Bullet, models.models.ex_skill_1.Halo};
+			models = { models.models.ex_skill_1.Bullet, models.models.ex_skill_1.Halo },
 
-			animations = {"main", "gun", "ex_skill_1"};
+			animations = { "main", "gun", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 180, 0);
-					pos = vectors.vec3(-1.5, 57, -14);
-				};
+					rot = vectors.vec3(0, 180, 0),
+					pos = vectors.vec3(-1.5, 57, -14),
+				},
 
 				fin = {
-					rot = vectors.vec3(-20, -177.5, -10);
-					pos = vectors.vec3(1.5, 16.3, -26);
-				};
-			};
+					rot = vectors.vec3(-20, -177.5, -10),
+					pos = vectors.vec3(1.5, 16.3, -26),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (self)
+				onPreAnimation = function(self)
 					if not self.exSkill.primary.isInitialized then
 						local haloModel = ModelAlias.alias.avatar.halo:copy("Halo")
 						haloModel:setPos()
@@ -150,15 +147,40 @@ local BlueArchiveCharacter = {
 					local playerPos = player:getPos()
 					local bodyYaw = player:getBodyYaw()
 					for _ = 1, 100 do
-						table.insert(self.exSkill.primary.smokeParticles, particles:newParticle("minecraft:campfire_cosy_smoke", playerPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, math.random() * 8 - 4, math.random() * 5, math.random() * -2.5 - 0.5, 0, 1, 0))):setScale(10):setColor(0.3, 0.3, 0.3):setGravity(0):setLifetime(200))
+						table.insert(
+							self.exSkill.primary.smokeParticles,
+							particles
+								:newParticle(
+									"minecraft:campfire_cosy_smoke",
+									playerPos:copy():add(
+										vectors.rotateAroundAxis(
+											bodyYaw * -1,
+											math.random() * 8 - 4,
+											math.random() * 5,
+											math.random() * -2.5 - 0.5,
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setScale(10)
+								:setColor(0.3, 0.3, 0.3)
+								:setGravity(0)
+								:setLifetime(200)
+						)
 					end
 
 					FaceParts:setEmotion("NORMAL", "CENTER", "CLOSED2", 31, true)
-				end;
+				end,
 
-				onAnimationTick =function (self, tick)
+				onAnimationTick = function(self, tick)
 					if tick == 0 then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.rightArmBottom, ModelAlias.alias.avatar.body)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.gun,
+							ModelAlias.alias.avatar.rightArmBottom,
+							ModelAlias.alias.avatar.body
+						)
 						ModelAlias.alias.avatar.gun = ModelAlias.alias.avatar.rightArmBottom.Gun
 						ModelAlias.alias.avatar.gun:setPos()
 						ModelAlias.alias.avatar.gun:setRot()
@@ -199,10 +221,22 @@ local BlueArchiveCharacter = {
 							particle:setVelocity(particle:getPos():copy():sub(playerPos):mul(1, 0, 1):scale(0.2))
 						end
 						for i = 0, 59 do
-							particles:newParticle("minecraft:snowflake", playerPos):setScale(2):setVelocity(vectors.rotateAroundAxis(i * 6, 0, 0.1 + math.random() * 0.2, 0.3, 0, 1, 0)):setGravity(0):setLifetime(50 + math.random() * 20)
+							particles
+								:newParticle("minecraft:snowflake", playerPos)
+								:setScale(2)
+								:setVelocity(
+									vectors.rotateAroundAxis(i * 6, 0, 0.1 + math.random() * 0.2, 0.3, 0, 1, 0)
+								)
+								:setGravity(0)
+								:setLifetime(50 + math.random() * 20)
 						end
 						for _ = 1, 30 do
-							particles:newParticle("minecraft:end_rod", playerPos):setScale(1):setVelocity(math.random() * 0.4 - 0.2, math.random() * 0.5, math.random() * 0.4 - 0.2):setColor(0.999, 0.996, 0.877):setLifetime(50 + math.random() * 20)
+							particles
+								:newParticle("minecraft:end_rod", playerPos)
+								:setScale(1)
+								:setVelocity(math.random() * 0.4 - 0.2, math.random() * 0.5, math.random() * 0.4 - 0.2)
+								:setColor(0.999, 0.996, 0.877)
+								:setLifetime(50 + math.random() * 20)
 						end
 
 						sounds:playSound("minecraft:entity.wind_charge.wind_burst", playerPos, 0.75, 0.5)
@@ -213,16 +247,34 @@ local BlueArchiveCharacter = {
 					if tick <= 35 then
 						local anchorPos = vectors.vec3()
 						if tick < 32 then
-							anchorPos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.Bullet.BulletInner.BulletParticleAnchor)
+							anchorPos = ModelUtils.getModelWorldPos(
+								models.models.ex_skill_1.Bullet.BulletInner.BulletParticleAnchor
+							)
 						else
 							anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftItemPivot)
 						end
-						particles:newParticle("minecraft:end_rod", anchorPos:copy():add(math.random() * 0.05 - 0.025, math.random() * 0.05 - 0.025 - 0.1, math.random() * 0.05 - 0.025)):setScale(0.1):setGravity(0):setColor(0.939, 0.819, 0.973):setLifetime(16)
+						particles
+							:newParticle(
+								"minecraft:end_rod",
+								anchorPos:copy():add(
+									math.random() * 0.05 - 0.025,
+									math.random() * 0.05 - 0.025 - 0.1,
+									math.random() * 0.05 - 0.025
+								)
+							)
+							:setScale(0.1)
+							:setGravity(0)
+							:setColor(0.939, 0.819, 0.973)
+							:setLifetime(16)
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self)
-					ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.body, ModelAlias.alias.avatar.rightArmBottom)
+				onPostAnimation = function(self)
+					ModelUtils.moveTo(
+						ModelAlias.alias.avatar.gun,
+						ModelAlias.alias.avatar.body,
+						ModelAlias.alias.avatar.rightArmBottom
+					)
 					ModelAlias.alias.avatar.gun = ModelAlias.alias.avatar.body.Gun
 					if Gun.currentGunPosition == "NONE" then
 						ModelAlias.alias.avatar.gun:setVisible(false)
@@ -231,24 +283,24 @@ local BlueArchiveCharacter = {
 						self.exSkill.primary.smokeParticles[1]:remove()
 						table.remove(self.exSkill.primary.smokeParticles, 1)
 					end
-				end;
-			};
+				end,
+			},
 
 			---このExスキルが初期化されたかどうか。
 			---@type boolean
-			isInitialized = false;
+			isInitialized = false,
 
 			---煙パーティクルのインスタンス格納配列
 			---@type Particle[]
-			smokeParticles = {};
-		};
-	};
+			smokeParticles = {},
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (self, parts, isVisible)
+			onArmorChange = function(self, parts, isVisible)
 				if parts == "CHEST_PLATE" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 					ModelAlias.alias.avatar.body.Hairs.FrontHair:setPos(0, 0, isVisible and -1 or 0)
@@ -261,9 +313,9 @@ local BlueArchiveCharacter = {
 					self.physics.physicData[3].x.horizontal.neutral = isVisible and 0 or -15
 					self.physics.physicData[3].x.horizontal.max = isVisible and 0 or -15
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
@@ -279,451 +331,485 @@ local BlueArchiveCharacter = {
 				elseif type == "SWEAT" then
 					FaceParts:setEmotion("MILD_CENTER", "MILD", "ANXIOUS", duration, true)
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "CLOSED";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "CLOSED",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.body.Hairs.BackHair:setRot(-10, 0, 0)
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(40, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-10, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, 0, -20)
 				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 0, 20)
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(40, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.body.Hairs.BackHair:setRot(-10, 0, -15)
 				ModelAlias.alias.dummy_avatar.body.Wings.RightWing:setRot(0, -90, 0)
 				ModelAlias.alias.dummy_avatar.body.Wings.LeftWing:setRot(0, 50, 0)
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(10, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.HairAccessory.HairRibbonRight, ModelAlias.alias.avatar.head.HairAccessory.HairRibbonLeft};
+				models = {
+					ModelAlias.alias.avatar.head.HairAccessory.HairRibbonRight,
+					ModelAlias.alias.avatar.head.HairAccessory.HairRibbonLeft,
+				},
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						headX = {
-							multiplayer = -80;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.HairAccessory.HairRibbonRight.HairRibbonRightZPivot, ModelAlias.alias.avatar.head.HairAccessory.HairRibbonLeft.HairRibbonLeftZPivot};
+				models = {
+					ModelAlias.alias.avatar.head.HairAccessory.HairRibbonRight.HairRibbonRightZPivot,
+					ModelAlias.alias.avatar.head.HairAccessory.HairRibbonLeft.HairRibbonLeftZPivot,
+				},
 
 				z = {
 					vertical = {
-						min = -165;
-						neutral = 0;
-						max = 0;
+						min = -165,
+						neutral = 0,
+						max = 0,
 
 						headZ = {
-							multiplayer = -80;
-							min = -165;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = -165,
+							max = 90,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -165;
-							max = 90;
-						};
+							multiplayer = 0.05,
+							min = -165,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -165;
-							max = 0;
-						};
-					};
+							multiplayer = 80,
+							min = -165,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -165;
-						neutral = 0;
-						max = 0;
+						min = -165,
+						neutral = 0,
+						max = 0,
 
 						headZ = {
-							multiplayer = -80;
-							min = -45;
-							max = 45;
-						};
+							multiplayer = -80,
+							min = -45,
+							max = 45,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -165;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -165,
+							max = 0,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Hairs.BackHair},
+				models = { ModelAlias.alias.avatar.body.Hairs.BackHair },
 
 				x = {
 					vertical = {
-						min = -150;
-						neutral = -15;
-						max = -15;
+						min = -150,
+						neutral = -15,
+						max = -15,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -90;
-							max = -15;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = -15,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -150;
-							max = -15;
-						};
+							multiplayer = 80,
+							min = -150,
+							max = -15,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = -15;
-						};
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = -15,
+						},
+					},
 
 					horizontal = {
-						min = -90;
-						neutral = -15;
-						max = -15;
-					};
-				};
-			};
+						min = -90,
+						neutral = -15,
+						max = -15,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Hairs.FrontHair};
+				models = { ModelAlias.alias.avatar.body.Hairs.FrontHair },
 
 				x = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 150;
-						sneakOffset = 30;
+						min = 0,
+						neutral = 0,
+						max = 150,
+						sneakOffset = 30,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 90,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = 0;
-							max = 150;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 150,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 90;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 90;
-						max = 150;
+						min = 0,
+						neutral = 90,
+						max = 150,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 150;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = 0,
+							max = 150,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftRibbon};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftRibbon,
+				},
 
 				z = {
 					vertical = {
-						min = -65;
-						neutral = 0;
-						max = 10;
+						min = -65,
+						neutral = 0,
+						max = 10,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -65;
-							max = 10;
-						};
-					};
+							multiplayer = 80,
+							min = -65,
+							max = 10,
+						},
+					},
 
 					horizontal = {
-						min = -65;
-						neutral = 0;
-						max = 10;
+						min = -65,
+						neutral = 0,
+						max = 10,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -65;
-							max = 10;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -65,
+							max = 10,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightRibbon};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightRibbon,
+				},
 
 				z = {
 					vertical = {
-						min = -10;
-						neutral = 0;
-						max = 65;
+						min = -10,
+						neutral = 0,
+						max = 65,
 
 						bodyY = {
-							multiplayer = -80;
-							min = -10;
-							max = 65;
-						};
-					};
+							multiplayer = -80,
+							min = -10,
+							max = 65,
+						},
+					},
 
 					horizontal = {
-						min = -10;
-						neutral = 0;
-						max = 65;
+						min = -10,
+						neutral = 0,
+						max = 65,
 
 						bodyY = {
-							multiplayer = -80;
-							min = -10;
-							max = 65;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -10,
+							max = 65,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftBottomRibbon};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftBottomRibbon,
+				},
 
 				x = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 152.5;
+						min = 0,
+						neutral = 0,
+						max = 152.5,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 65;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 65,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = 0;
-							max = 152.5;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 152.5,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 65;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 65,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 90;
-						max = 152.5;
+						min = 0,
+						neutral = 90,
+						max = 152.5,
 
 						bodyX = {
-							multiplayer = -160;
-							min = 0;
-							max = 65;
-						};
+							multiplayer = -160,
+							min = 0,
+							max = 65,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = 0;
-							max = 152.5;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = 0,
+							max = 152.5,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightBottomRibbon.SkirtFlower1RightBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftBottomRibbon.SkirtFlower1LeftBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightBottomRibbon.SkirtFlower2RightBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftBottomRibbon.SkirtFlower2LeftBottomRibbonZPivot};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1RightBottomRibbon.SkirtFlower1RightBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower1.SkirtFlower1LeftBottomRibbon.SkirtFlower1LeftBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2RightBottomRibbon.SkirtFlower2RightBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower2.SkirtFlower2LeftBottomRibbon.SkirtFlower2LeftBottomRibbonZPivot,
+				},
 
 				z = {
 					vertical = {
-						min = -50;
-						neutral = 0;
-						max = 50;
+						min = -50,
+						neutral = 0,
+						max = 50,
 
 						bodyZ = {
-							multiplayer = -80;
-							min = -50;
-							max = 50;
-						};
-					};
+							multiplayer = -80,
+							min = -50,
+							max = 50,
+						},
+					},
 
 					horizontal = {
-						min = -50;
-						neutral = 0;
-						max = 50;
+						min = -50,
+						neutral = 0,
+						max = 50,
 
 						bodyZ = {
-							multiplayer = -80;
-							min = -50;
-							max = 50;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -50,
+							max = 50,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightBottomRibbon, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftBottomRibbon};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightBottomRibbon,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftBottomRibbon,
+				},
 
 				x = {
 					vertical = {
-						min = -152.5;
-						neutral = 0;
-						max = 0;
+						min = -152.5,
+						neutral = 0,
+						max = 0,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -65;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -65,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -152.5;
-							max = 0;
-						};
+							multiplayer = 80,
+							min = -152.5,
+							max = 0,
+						},
 
 						bodyRot = {
-							multiplayer = 0.05;
-							min = -65;
-							max = 0;
-						};
-					};
+							multiplayer = 0.05,
+							min = -65,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -152.5;
-						neutral = 0;
-						max = 0;
+						min = -152.5,
+						neutral = 0,
+						max = 0,
 
 						bodyX = {
-							multiplayer = 160;
-							min = -65;
-							max = 0;
-						};
+							multiplayer = 160,
+							min = -65,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = -152.5;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -152.5,
+							max = 0,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightBottomRibbon.SkirtFlower3RightBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftBottomRibbon.SkirtFlower3LeftBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightBottomRibbon.SkirtFlower4RightBottomRibbonZPivot, ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftBottomRibbon.SkirtFlower4LeftBottomRibbonZPivot};
+				models = {
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3RightBottomRibbon.SkirtFlower3RightBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower3.SkirtFlower3LeftBottomRibbon.SkirtFlower3LeftBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4RightBottomRibbon.SkirtFlower4RightBottomRibbonZPivot,
+					ModelAlias.alias.avatar.body.Skirt.SkirtFlower4.SkirtFlower4LeftBottomRibbon.SkirtFlower4LeftBottomRibbonZPivot,
+				},
 
 				z = {
 					vertical = {
-						min = -50;
-						neutral = 0;
-						max = 50;
+						min = -50,
+						neutral = 0,
+						max = 50,
 
 						bodyZ = {
-							multiplayer = 80;
-							min = -50;
-							max = 50;
-						};
-					};
+							multiplayer = 80,
+							min = -50,
+							max = 50,
+						},
+					},
 
 					horizontal = {
-						min = -50;
-						neutral = 0;
-						max = 50;
+						min = -50,
+						neutral = 0,
+						max = 50,
 
 						bodyZ = {
-							multiplayer = 80;
-							min = -50;
-							max = 50;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = 80,
+							min = -50,
+							max = 50,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
-		events.RENDER:register(function ()
+	init = function()
+		events.RENDER:register(function()
 			if not client:isPaused() then
 				local wingRotOffset = math.map(vanilla_model.RIGHT_LEG:getOriginRot().x, -90, 90, 20, 0)
 				ModelAlias.alias.avatar.body.Wings.RightWing:setRot(0, wingRotOffset * -1, 0)
 				ModelAlias.alias.avatar.body.Wings.LeftWing:setRot(0, wingRotOffset, 0)
 			end
 		end)
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

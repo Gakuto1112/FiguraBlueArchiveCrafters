@@ -60,143 +60,188 @@
 ---@type Character04a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "04a_Momoi";
+		avatarName = "04a_Momoi",
 
 		birth = {
-			month = 12;
-			day = 8;
-		};
-	};
+			month = 12,
+			day = 8,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(4, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			SURPRISED2 = vectors.vec2(5, 0);
-			ANGRY = vectors.vec2(6, 0);
-			ANXIOUS = vectors.vec2(11, 0);
-			UNEQUAL = vectors.vec2(13, 0);
-			ANGRY_CENTER = vectors.vec2(7, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(4, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			SURPRISED2 = vectors.vec2(5, 0),
+			ANGRY = vectors.vec2(6, 0),
+			ANXIOUS = vectors.vec2(11, 0),
+			UNEQUAL = vectors.vec2(13, 0),
+			ANGRY_CENTER = vectors.vec2(7, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(2, 0); --必須
-			SURPRISED2 = vectors.vec2(4, 0);
-			ANGRY2 = vectors.vec2(9, 0);
-			ANXIOUS = vectors.vec2(11, 0);
-			UNEQUAL = vectors.vec2(12, 0);
-			ANGRY = vectors.vec2(7, 0);
-			ANGRY_INVERTED = vectors.vec2(8, 0);
-			CENTER = vectors.vec2(13, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(2, 0), --必須
+			SURPRISED2 = vectors.vec2(4, 0),
+			ANGRY2 = vectors.vec2(9, 0),
+			ANXIOUS = vectors.vec2(11, 0),
+			UNEQUAL = vectors.vec2(12, 0),
+			ANGRY = vectors.vec2(7, 0),
+			ANGRY_INVERTED = vectors.vec2(8, 0),
+			CENTER = vectors.vec2(13, 0),
+		},
 
 		mouth = {
-			OPENED = vectors.vec2(0, 0);
-			FUN = vectors.vec2(3, 0);
-			ANXIOUS = vectors.vec2(2, 0);
-			SHOCK = vectors.vec2(1, 0);
-			ANGRY = vectors.vec2(4, 0);
-			SMILE = vectors.vec2(6, 0);
-			TRIANGLE = vectors.vec2(7, 0);
-		};
+			OPENED = vectors.vec2(0, 0),
+			FUN = vectors.vec2(3, 0),
+			ANXIOUS = vectors.vec2(2, 0),
+			SHOCK = vectors.vec2(1, 0),
+			ANGRY = vectors.vec2(4, 0),
+			SMILE = vectors.vec2(6, 0),
+			TRIANGLE = vectors.vec2(7, 0),
+		},
 
 		emotionSet = {
 			onDamage = {
-				rightEye = "SURPRISED";
-				leftEye = "SURPRISED";
-				mouth = "SHOCK";
-			};
-		};
-	};
+				rightEye = "SURPRISED",
+				leftEye = "SURPRISED",
+				mouth = "SHOCK",
+			},
+		},
+	},
 
-	arms = {
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.5;
+		scale = 1.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(-0.5, 3, -8);
-					left = vectors.vec3(0.5, 3, -8);
-				};
+					right = vectors.vec3(-0.5, 3, -8),
+					left = vectors.vec3(0.5, 3, -8),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-2, 3, -6);
-					left = vectors.vec3(2, 3, -6);
-				};
-			};
+					right = vectors.vec3(-2, 3, -6),
+					left = vectors.vec3(2, 3, -6),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
-	placementObjects = {
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {ModelAlias.alias.avatar.head.EffectPanel, ModelAlias.alias.avatar.leftArmBottom.GameConsole1, models.models.ex_skill_1.Midori, models.models.ex_skill_1.Gui};
+			models = {
+				ModelAlias.alias.avatar.head.EffectPanel,
+				ModelAlias.alias.avatar.leftArmBottom.GameConsole1,
+				models.models.ex_skill_1.Midori,
+				models.models.ex_skill_1.Gui,
+			},
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(-10, 200, -25);
-					pos = vectors.vec3(-12, 7, -28);
-				};
+					rot = vectors.vec3(-10, 200, -25),
+					pos = vectors.vec3(-12, 7, -28),
+				},
 
 				fin = {
-					rot = vectors.vec3(10, 40, 0);
-					pos = vectors.vec3(4, 18, 15);
-				};
-			};
+					rot = vectors.vec3(10, 40, 0),
+					pos = vectors.vec3(4, 18, 15),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (self)
+				onPreAnimation = function(self)
 					if not self.exSkill.primary.isInitialized then
 						models.models.ex_skill_1.Midori.MidoriHead.MidoriHeadRing:setLight(15, 15)
-						models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom.GameConsole2:addChild(ModelAlias.alias.avatar.leftArmBottom.GameConsole1:copy("GameConsole2"))
+						models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom.GameConsole2:addChild(
+							ModelAlias.alias.avatar.leftArmBottom.GameConsole1:copy("GameConsole2")
+						)
 						if host:isHost() then
-							models.models.ex_skill_1.Gui.UI:newText("ex_skill_1_ko"):setText("§cK.O."):setScale(1.5, 1.5, 1.5):setAlignment("CENTER"):setOutline(true):setOutlineColor(0.33, 0, 0):setVisible(false)
-							models.models.ex_skill_1.Gui.TextAnchor:newText("ex_skill_1:text"):setText("§d§lMOMOI"):setScale(4, 4, 4):setAlignment("RIGHT"):setOutline(true):setOutlineColor(1, 1, 1)
+							models.models.ex_skill_1.Gui.UI
+								:newText("ex_skill_1_ko")
+								:setText("§cK.O.")
+								:setScale(1.5, 1.5, 1.5)
+								:setAlignment("CENTER")
+								:setOutline(true)
+								:setOutlineColor(0.33, 0, 0)
+								:setVisible(false)
+							models.models.ex_skill_1.Gui.TextAnchor
+								:newText("ex_skill_1:text")
+								:setText("§d§lMOMOI")
+								:setScale(4, 4, 4)
+								:setAlignment("RIGHT")
+								:setOutline(true)
+								:setOutlineColor(1, 1, 1)
 							models.models.ex_skill_1.Gui.UI.MomoiUI.Background:setColor(0.71, 0.082, 0.067)
-							for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI.MomoiUI.YellowBar, models.models.ex_skill_1.Gui.UI.MomoiUI.RedBar}) do
+							for _, modelPart in ipairs({
+								models.models.ex_skill_1.Gui.UI.MomoiUI.YellowBar,
+								models.models.ex_skill_1.Gui.UI.MomoiUI.RedBar,
+							}) do
 								modelPart:setPrimaryRenderType("EMISSIVE_SOLID")
 							end
-							models.models.ex_skill_1.Gui.UI.MomoiUI:newText("ex_skill_1_momoi_name"):setText("§d§lMOMOI"):setPos(130, 13, 0):setScale(1.5, 1.5, 1.5):setOutline(true):setOutlineColor(1, 1, 1)
+							models.models.ex_skill_1.Gui.UI.MomoiUI
+								:newText("ex_skill_1_momoi_name")
+								:setText("§d§lMOMOI")
+								:setPos(130, 13, 0)
+								:setScale(1.5, 1.5, 1.5)
+								:setOutline(true)
+								:setOutlineColor(1, 1, 1)
 							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setScale(2.3, 2.3, 2.3)
-							ModelUtils:copyHeadModel(models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll, "MomoiPaperDollHead")
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead:setPos(models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:getTruePivot():add(0, -24, 0))
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.Halo:setPrimaryRenderType("CUTOUT_EMISSIVE_SOLID")
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts:addChild(ModelAlias.alias.avatar.mouth:copy("Mouth"))
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(144, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setVisible(true)
+							ModelUtils:copyHeadModel(
+								models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll,
+								"MomoiPaperDollHead"
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead:setPos(
+								models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:getTruePivot():add(0, -24, 0)
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.Halo:setPrimaryRenderType(
+								"CUTOUT_EMISSIVE_SOLID"
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts:addChild(
+								ModelAlias.alias.avatar.mouth:copy("Mouth")
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+								144,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setVisible(
+								true
+							)
 							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.EffectPanel:remove()
-							models.models.ex_skill_1.Gui.UI.DeadEye:moveTo(models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts)
+							models.models.ex_skill_1.Gui.UI.DeadEye:moveTo(
+								models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts
+							)
 							for _, modelPart in ipairs(models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:getChildren()) do
 								modelPart:setVisible(false)
 							end
-							models.models.ex_skill_1.Gui.UI:addChild(ModelUtils:copyModel(models.models.ex_skill_1.Gui.UI.MomoiUI, "MidoriUI"))
+							models.models.ex_skill_1.Gui.UI:addChild(
+								ModelUtils:copyModel(models.models.ex_skill_1.Gui.UI.MomoiUI, "MidoriUI")
+							)
 							for _, modelPart in ipairs(models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:getChildren()) do
 								modelPart:setVisible(true)
 							end
@@ -208,24 +253,39 @@ local BlueArchiveCharacter = {
 							models.models.ex_skill_1.Gui.UI.MidoriUI.YellowBar:setScale(0.7, 1, 1)
 							models.models.ex_skill_1.Gui.UI.MidoriUI.YellowBar:setPrimaryRenderType("EMISSIVE_SOLID")
 							models.models.ex_skill_1.Gui.UI.MidoriUI.RedBar:remove()
-							models.models.ex_skill_1.Gui.UI.MidoriPaperDollBody:moveTo(models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll)
+							models.models.ex_skill_1.Gui.UI.MidoriPaperDollBody:moveTo(
+								models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll
+							)
 							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll.MidoriPaperDollBody:setPos(-139, 0, 0)
 							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:setPos(0, 0, 0)
 							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:setRot(0, -15, 0)
 							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:setOffsetPivot(-139, 0, 0)
-							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:addChild(ModelUtils:copyModel(models.models.ex_skill_1.Midori.MidoriHead, "MidoriPaperDollHead"))
-							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll.MidoriPaperDollHead:setPos(models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:getTruePivot():add(0, -24, 0))
-							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll.MidoriPaperDollHead.MidoriHeadRing:setPrimaryRenderType("CUTOUT_EMISSIVE_SOLID")
-							models.models.ex_skill_1.Gui.UI.MidoriUI:newText("ex_skill_1_midori_name"):setText("§a§lMIDORI"):setPos(48, 13, 0):setScale(1.5, 1.5, 1.5):setOutline(true):setOutlineColor(1, 1, 1):setAlignment("RIGHT")
+							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:addChild(
+								ModelUtils:copyModel(models.models.ex_skill_1.Midori.MidoriHead, "MidoriPaperDollHead")
+							)
+							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll.MidoriPaperDollHead:setPos(
+								models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll:getTruePivot():add(0, -24, 0)
+							)
+							models.models.ex_skill_1.Gui.UI.MidoriUI.PaperDoll.MidoriPaperDollHead.MidoriHeadRing:setPrimaryRenderType(
+								"CUTOUT_EMISSIVE_SOLID"
+							)
+							models.models.ex_skill_1.Gui.UI.MidoriUI
+								:newText("ex_skill_1_midori_name")
+								:setText("§a§lMIDORI")
+								:setPos(48, 13, 0)
+								:setScale(1.5, 1.5, 1.5)
+								:setOutline(true)
+								:setOutlineColor(1, 1, 1)
+								:setAlignment("RIGHT")
 						end
 						self.exSkill.primary.isInitialized = true
 					end
 					if host:isHost() then
 						models.models.ex_skill_1.Gui.UI.MidoriUI:setPos(client:getScaledWindowSize().x * -1 + 220, 0, 0)
 					end
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 0 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "FUN", 16, true)
 						sounds:playSound("minecraft:block.note_block.bit", player:getPos(), 1, 1.5)
@@ -234,7 +294,10 @@ local BlueArchiveCharacter = {
 					elseif tick == 2 then
 						sounds:playSound("minecraft:block.note_block.bit", player:getPos(), 1, 2)
 					elseif tick == 14 then
-						for _, modelPart in ipairs({models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye, models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye,
+							models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye,
+						}) do
 							modelPart:setUVPixels(12, 0)
 						end
 					elseif tick == 16 then
@@ -244,31 +307,61 @@ local BlueArchiveCharacter = {
 						sounds:playSound("minecraft:entity.generic.hurt", player:getPos(), 0.25, 1)
 						if host:isHost() then
 							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor(1, 0.75, 0.75)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye:setUVPixels(6, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye:setUVPixels(12, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(16, 0)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye:setUVPixels(
+								6,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye:setUVPixels(
+								12,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+								16,
+								0
+							)
 						end
 					elseif tick == 27 and host:isHost() then
 						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor()
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye, models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye,
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye,
+						}) do
 							modelPart:setUVPixels()
 						end
-						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(144, 0)
+						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+							144,
+							0
+						)
 					elseif tick == 31 then
 						Character04a_ExSkill1TextObjectManager:spawn("3")
 						sounds:playSound("minecraft:entity.generic.hurt", player:getPos(), 0.25, 1)
 						if host:isHost() then
 							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor(1, 0.75, 0.75)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye:setUVPixels(6, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye:setUVPixels(12, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(16, 0)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye:setUVPixels(
+								6,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye:setUVPixels(
+								12,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+								16,
+								0
+							)
 						end
 					elseif tick == 34 and host:isHost() then
 						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor()
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye, models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye,
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye,
+						}) do
 							modelPart:setUVPixels()
 						end
-						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(144, 0)
+						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+							144,
+							0
+						)
 					elseif tick == 36 then
 						Character04a_ExSkill1TextObjectManager:spawn("5")
 						local playerPos = player:getPos()
@@ -276,15 +369,24 @@ local BlueArchiveCharacter = {
 						sounds:playSound("minecraft:entity.player.levelup", playerPos, 1, 1.5)
 						if host:isHost() then
 							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor(1, 0.75, 0.75)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes:setVisible(false)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(80, 0)
-							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.DeadEye:setVisible(true)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes:setVisible(
+								false
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+								80,
+								0
+							)
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.DeadEye:setVisible(
+								true
+							)
 							local task = models.models.ex_skill_1.Gui.UI:getTask("ex_skill_1_ko")
 							task:setPos(client:getScaledWindowSize().x / 2 * -1, -12, -30)
 							task:setVisible(true)
-							events.RENDER:register(function (delta)
+							events.RENDER:register(function(delta)
 								local count = ExSkill.animationCount - 37 + delta
-								task:setScale(vectors.vec3(1, 1, 1):scale(count <= 1.5 and (-1.667 * count + 5) or (count + 1)))
+								task:setScale(
+									vectors.vec3(1, 1, 1):scale(count <= 1.5 and (-1.667 * count + 5) or (count + 1))
+								)
 							end, "ex_skill_1_ko_render")
 						end
 					elseif tick == 38 then
@@ -296,8 +398,13 @@ local BlueArchiveCharacter = {
 						end
 					elseif tick == 40 then
 						FaceParts:setEmotion("CLOSED", "CLOSED", "ANXIOUS", 3, true)
-						models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom.GameConsole2:moveTo(models.models.ex_skill_1.Midori.MidoriLowerBody.MidoriLegs)
-						for _, modelPart in ipairs({models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye, models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye}) do
+						models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom.GameConsole2:moveTo(
+							models.models.ex_skill_1.Midori.MidoriLowerBody.MidoriLegs
+						)
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye,
+							models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye,
+						}) do
 							modelPart:setUVPixels()
 						end
 					elseif tick == 43 then
@@ -311,9 +418,14 @@ local BlueArchiveCharacter = {
 						ModelAlias.alias.avatar.head.EffectPanel:setUVPixels(9, 0)
 						if host:isHost() then
 							models.models.ex_skill_1.Gui.TextAnchor:setVisible(true)
-							events.RENDER:register(function ()
+							events.RENDER:register(function()
 								local windowSize = client:getScaledWindowSize()
-								models.models.ex_skill_1.Gui.TextAnchor:setPos(models.models.ex_skill_1.Gui.TextAnchor:getAnimPos():scale(windowSize.y / 2 / 100):add(0, windowSize.y * -1 + 30, 0))
+								models.models.ex_skill_1.Gui.TextAnchor:setPos(
+									models.models.ex_skill_1.Gui.TextAnchor
+										:getAnimPos()
+										:scale(windowSize.y / 2 / 100)
+										:add(0, windowSize.y * -1 + 30, 0)
+								)
 							end, "ex_skill_1_text_render")
 						end
 					elseif tick == 83 then
@@ -325,60 +437,78 @@ local BlueArchiveCharacter = {
 					if tick <= 38 and tick % 3 == 0 and host:isHost() then
 						sounds:playSound("minecraft:entity.player.attack.nodamage", player:getPos(), 0.25, 1)
 					end
-				end;
+				end,
 
-				onPostAnimation = function (_, forcedStop)
-					for _, modelPart in ipairs({ModelAlias.alias.avatar.head.EffectPanel, models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye, models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye}) do
+				onPostAnimation = function(_, forcedStop)
+					for _, modelPart in ipairs({
+						ModelAlias.alias.avatar.head.EffectPanel,
+						models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.RightEye,
+						models.models.ex_skill_1.Midori.MidoriHead.MidoriFaceParts.Eyes.LeftEye,
+					}) do
 						modelPart:setUVPixels()
 					end
 					if models.models.ex_skill_1.Midori.MidoriLowerBody.MidoriLegs.GameConsole2 ~= nil then
-						models.models.ex_skill_1.Midori.MidoriLowerBody.MidoriLegs.GameConsole2:moveTo(models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom)
+						models.models.ex_skill_1.Midori.MidoriLowerBody.MidoriLegs.GameConsole2:moveTo(
+							models.models.ex_skill_1.Midori.MidoriUpperBody.MidoriArms.MidoriLeftArm.MidoriLeftArmBottom
+						)
 					end
 					if host:isHost() then
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI, models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Gui.UI,
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes,
+						}) do
 							modelPart:setVisible(true)
 						end
-						for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.DeadEye, models.models.ex_skill_1.Gui.TextAnchor}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.DeadEye,
+							models.models.ex_skill_1.Gui.TextAnchor,
+						}) do
 							modelPart:setVisible(false)
 						end
-						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(144, 0)
+						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Mouth:setUVPixels(
+							144,
+							0
+						)
 						models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll:setColor()
 						models.models.ex_skill_1.Gui.UI:getTask("ex_skill_1_ko"):setVisible(false)
-						for _, eventName in ipairs ({"ex_skill_1_text_render", "ex_skill_1_ko_render"}) do
+						for _, eventName in ipairs({ "ex_skill_1_text_render", "ex_skill_1_ko_render" }) do
 							events.RENDER:remove(eventName)
 						end
 						if forcedStop then
-							for _, modelPart in ipairs({models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye, models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye}) do
+							for _, modelPart in ipairs({
+								models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.LeftEye,
+								models.models.ex_skill_1.Gui.UI.MomoiUI.PaperDoll.MomoiPaperDollHead.FaceParts.Eyes.RightEye,
+							}) do
 								modelPart:setUVPixels()
 							end
 						end
 					end
-				end;
-			};
+				end,
+			},
 
 			---このExスキルの初期化処理が行われたかどうか
 			---@type boolean
-			isInitialized = false;
-		};
-	};
+			isInitialized = false,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = true;
+		isAltCostumeEnabled = true,
 
 		callbacks = {
-			onAltChange = function (_, isAlt)
+			onAltChange = function(_, isAlt)
 				ModelAlias.alias.avatar.head.Phone:setVisible(not isAlt)
-			end;
+			end,
 
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "HELMET" then
 					ModelAlias.alias.avatar.head.EffectPanel:setPos(0, 0, isVisible and -1 or 0)
 				elseif parts == "LEGGINGS" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
@@ -396,109 +526,107 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("ANGRY", "ANGRY2", "ANGRY", duration, true)
 					end
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "ANGRY";
-			leftEye = "ANGRY";
-			mouth = "TRIANGLE";
-		};
+			rightEye = "ANGRY",
+			leftEye = "ANGRY",
+			mouth = "TRIANGLE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(70, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(70, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(22.5, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.body.TailXPivot};
+				models = { ModelAlias.alias.avatar.body.TailXPivot },
 				x = {
 					vertical = {
-						min = -40;
-						neutral = 0;
-						max = 40;
-						sneakOffset = 15;
+						min = -40,
+						neutral = 0,
+						max = 40,
+						sneakOffset = 15,
 
 						bodyY = {
-							multiplayer = 40;
-							min = -40;
-							max = 40;
-						};
-					};
+							multiplayer = 40,
+							min = -40,
+							max = 40,
+						},
+					},
 
 					horizontal = {
-						min = -40;
-						neutral = 0;
-						max = 40;
+						min = -40,
+						neutral = 0,
+						max = 40,
 
 						bodyX = {
-							multiplayer = 40;
-							min = -40;
-							max = 40;
-						};
-					};
-				};
-			};
+							multiplayer = 40,
+							min = -40,
+							max = 40,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.TailXPivot.TailYPivot};
+				models = { ModelAlias.alias.avatar.body.TailXPivot.TailYPivot },
 
 				y = {
 					vertical = {
-						min = -40;
-						neutral = 0;
-						max = 40;
+						min = -40,
+						neutral = 0,
+						max = 40,
 
 						bodyZ = {
-							multiplayer = -80;
-							min = -40;
-							max = 40;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = -80,
+							min = -40,
+							max = 40,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		---Exスキルで使用するテキストオブジェクトのマネージャークラス
 		---@type Character04a.ExSkill1TextObject
 		Character04a_ExSkill1TextObject = require("scripts.ex_skill_1_text_object")
@@ -509,7 +637,7 @@ local BlueArchiveCharacter = {
 		Character04a_ExSkill1TextObjectManager = Character04a_ExSkill1TextObjectManager.new()
 
 		Character04a_ExSkill1TextObjectManager.init()
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

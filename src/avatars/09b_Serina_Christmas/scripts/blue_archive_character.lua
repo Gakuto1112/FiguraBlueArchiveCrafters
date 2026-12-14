@@ -66,118 +66,135 @@
 ---@type Character09b
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "09b_Serina_Christmas";
+		avatarName = "09b_Serina_Christmas",
 
 		birth = {
-			month = 1;
-			day = 6;
-		};
-	};
+			month = 1,
+			day = 6,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CLOSED2 = vectors.vec2(5, 0);
-			INVERTED = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CLOSED2 = vectors.vec2(5, 0),
+			INVERTED = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CLOSED2 = vectors.vec2(4, 0);
-			INVERTED = vectors.vec2(6, 0);
-			NARROW = vectors.vec2(8, 0);
-			CENTER = vectors.vec2(9, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CLOSED2 = vectors.vec2(4, 0),
+			INVERTED = vectors.vec2(6, 0),
+			NARROW = vectors.vec2(8, 0),
+			CENTER = vectors.vec2(9, 0),
+		},
 
 		mouth = {
-			SMILE = vectors.vec2(0, 0);
-			TIRED = vectors.vec2(1, 0);
-			OPENED_SMALL = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-			SAD = vectors.vec2(4, 0);
-		};
-	};
+			SMILE = vectors.vec2(0, 0),
+			TIRED = vectors.vec2(1, 0),
+			OPENED_SMALL = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+			SAD = vectors.vec2(4, 0),
+		},
+	},
 
-	arms = {
-
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Skirt};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Skirt },
+	},
 
 	gun = {
-		scale = 1.5;
+		scale = 1.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0, 1, -4);
-					left = vectors.vec3(0, 1, -4);
-				};
+					right = vectors.vec3(0, 1, -4),
+					left = vectors.vec3(0, 1, -4),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-2, 1, -5);
-					left = vectors.vec3(2, 1, -5);
-				};
-			};
+					right = vectors.vec3(-2, 1, -5),
+					left = vectors.vec3(2, 1, -5),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
-	placementObjects = {
-
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera, models.models.ex_skill_1.MusicStand, models.models.ex_skill_1.Bag, models.models.ex_skill_1.Presents, models.models.ex_skill_1.StuffedWolf, models.models.ex_skill_1.GroundEffect, models.models.ex_skill_1.Gui};
+			models = {
+				ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera,
+				models.models.ex_skill_1.MusicStand,
+				models.models.ex_skill_1.Bag,
+				models.models.ex_skill_1.Presents,
+				models.models.ex_skill_1.StuffedWolf,
+				models.models.ex_skill_1.GroundEffect,
+				models.models.ex_skill_1.Gui,
+			},
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(70, 60, 0);
-					pos = vectors.vec3(12, 64.5, 5);
-				};
+					rot = vectors.vec3(70, 60, 0),
+					pos = vectors.vec3(12, 64.5, 5),
+				},
 
 				fin = {
-					rot = vectors.vec3(-5, 270, 0);
-					pos = vectors.vec3(-53.2, 17, -5);
-				};
-			};
+					rot = vectors.vec3(-5, 270, 0),
+					pos = vectors.vec3(-53.2, 17, -5),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (self)
+				onPreAnimation = function(self)
 					if not self.exSkill.primary.isInitialized then
-						models.models.ex_skill_1.MusicStand.MusicStandBookHolder:newText("music_stand_book_holder"):setText("§8Cherry Berry Merry"):setPos(3, 2.5, -1):setScale(0.03, 0.03, 0.03):setWrap(true):setWidth(120):setAlignment("CENTER")
+						models.models.ex_skill_1.MusicStand.MusicStandBookHolder
+							:newText("music_stand_book_holder")
+							:setText("§8Cherry Berry Merry")
+							:setPos(3, 2.5, -1)
+							:setScale(0.03, 0.03, 0.03)
+							:setWrap(true)
+							:setWidth(120)
+							:setAlignment("CENTER")
 						self.exSkill.primary.isInitialized = true
 					end
-					events.RENDER:register(function ()
-						for _, modelPart in ipairs({models.models.ex_skill_1.GroundEffect, ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect1, ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect2}) do
-							local opacity = modelPart[modelPart:getName().."Opacity"]:getAnimScale().x
+					events.RENDER:register(function()
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.GroundEffect,
+							ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect1,
+							ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect2,
+						}) do
+							local opacity = modelPart[modelPart:getName() .. "Opacity"]:getAnimScale().x
 							modelPart:setOpacity(opacity)
 							modelPart:setColor(vectors.vec3(1, 1, 1):scale(opacity))
 						end
 						if host:isHost() then
-							models.models.ex_skill_1.Gui.Frame:setOpacity(models.models.ex_skill_1.Gui.FrameOpacity:getAnimScale().x)
+							models.models.ex_skill_1.Gui.Frame:setOpacity(
+								models.models.ex_skill_1.Gui.FrameOpacity:getAnimScale().x
+							)
 						end
 					end, "ex_skill_1_render")
 					ModelAlias.alias.avatar.leftArmBottom.Handbell:setPos()
@@ -187,9 +204,9 @@ local BlueArchiveCharacter = {
 					FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", 17, true)
 					pings.selectChristmasSong(math.random(1, #self.costume.songs))
 					self.costume.bellStage = 1
-				end;
+				end,
 
-				onAnimationTick = function (self, tick)
+				onAnimationTick = function(self, tick)
 					if tick == 3 then
 						self.exSkill.primary.spawnHandbellParticles(self)
 						sounds:playSound("minecraft:block.note_block.chime", player:getPos(), 1, 1.887749)
@@ -208,7 +225,22 @@ local BlueArchiveCharacter = {
 						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.head):add(0, 0.25, 0)
 						local bodyYaw = player:getBodyYaw()
 						for i = 0, 7 do
-							particles:newParticle("minecraft:end_rod", anchorPos):setVelocity(vectors.rotateAroundAxis(bodyYaw * -1, math.cos(i / 4 * math.pi) * 0.075, math.sin(i / 4 * math.pi) * 0.075, 0, 0, 1, 0)):setScale(2):setColor(1, 0.443, 0.631):setLifetime(20)
+							particles
+								:newParticle("minecraft:end_rod", anchorPos)
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1,
+										math.cos(i / 4 * math.pi) * 0.075,
+										math.sin(i / 4 * math.pi) * 0.075,
+										0,
+										0,
+										1,
+										0
+									)
+								)
+								:setScale(2)
+								:setColor(1, 0.443, 0.631)
+								:setLifetime(20)
 						end
 						if host:isHost() then
 							local windowSize = client:getScaledWindowSize()
@@ -237,22 +269,60 @@ local BlueArchiveCharacter = {
 						sounds:playSound("minecraft:block.note_block.chime", player:getPos(), 0.25, 1.887749)
 					end
 
-					local melodyParticlePos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.ExSkill2ParticleAnchor1)
-					local melodyParticleDir = ModelUtils.getModelWorldPos(models.models.ex_skill_1.ExSkill2ParticleAnchor1.ExSkill2ParticleAnchor2):sub(melodyParticlePos):normalize():scale(0.1)
+					local melodyParticlePos =
+						ModelUtils.getModelWorldPos(models.models.ex_skill_1.ExSkill2ParticleAnchor1)
+					local melodyParticleDir = ModelUtils.getModelWorldPos(
+						models.models.ex_skill_1.ExSkill2ParticleAnchor1.ExSkill2ParticleAnchor2
+					)
+						:sub(melodyParticlePos)
+						:normalize()
+						:scale(0.1)
 					if tick >= 1 then
 						for i = 1, 8 do
-							local offsetPos = melodyParticlePos:copy():sub(self.exSkill.primary.melodyParticlePosPrev):scale(0.125 * i)
-							local offsetDir = melodyParticleDir:copy():sub(self.exSkill.primary.melodyParticleDirPrev):scale(0.125 * i)
+							local offsetPos = melodyParticlePos
+								:copy()
+								:sub(self.exSkill.primary.melodyParticlePosPrev)
+								:scale(0.125 * i)
+							local offsetDir = melodyParticleDir
+								:copy()
+								:sub(self.exSkill.primary.melodyParticleDirPrev)
+								:scale(0.125 * i)
 							for j = 1, 5 do
-								particles:newParticle("minecraft:firework", self.exSkill.primary.melodyParticlePosPrev:copy():add(offsetPos):add(self.exSkill.primary.melodyParticleDirPrev:copy():add(offsetDir):normalize():scale(0.1 * j))):setScale(0.1):setColor(1, 0.902, 0.576):setGravity(0)
+								particles
+									:newParticle(
+										"minecraft:firework",
+										self.exSkill.primary.melodyParticlePosPrev:copy():add(offsetPos):add(
+											self.exSkill.primary.melodyParticleDirPrev
+												:copy()
+												:add(offsetDir)
+												:normalize()
+												:scale(0.1 * j)
+										)
+									)
+									:setScale(0.1)
+									:setColor(1, 0.902, 0.576)
+									:setGravity(0)
 							end
 						end
 					end
 					if self.exSkill.primary.noteParticleSpawnCount == 0 then
 						local offsetPos = math.random(0, 10) * 0.5
-						Character09b_ExSkill1MelodyParticleManager:spawn(melodyParticlePos:copy():add(melodyParticleDir:copy():scale(offsetPos + (offsetPos >= 2.5 and 0 or 2))), models.models.ex_skill_1.ExSkill2ParticleAnchor1:getAnimRot():mul(-1, 1, -1), vectors.vec2(0.8, 0.8), vectors.vec3(), 60, false)
+						Character09b_ExSkill1MelodyParticleManager:spawn(
+							melodyParticlePos
+								:copy()
+								:add(melodyParticleDir:copy():scale(offsetPos + (offsetPos >= 2.5 and 0 or 2))),
+							models.models.ex_skill_1.ExSkill2ParticleAnchor1:getAnimRot():mul(-1, 1, -1),
+							vectors.vec2(0.8, 0.8),
+							vectors.vec3(),
+							60,
+							false
+						)
 						if offsetPos >= 2.5 then
-							Character09b_ExSkill1MelodyParticleManager.objects[#Character09b_ExSkill1MelodyParticleManager.objects].subObject:setScale(1, -1, 1)
+							Character09b_ExSkill1MelodyParticleManager.objects[#Character09b_ExSkill1MelodyParticleManager.objects].subObject:setScale(
+								1,
+								-1,
+								1
+							)
 						end
 						self.exSkill.primary.noteParticleSpawnCount = math.random(2, 3)
 					else
@@ -260,54 +330,65 @@ local BlueArchiveCharacter = {
 					end
 					self.exSkill.primary.melodyParticlePosPrev = melodyParticlePos:copy()
 					self.exSkill.primary.melodyParticleDirPrev = melodyParticleDir:copy()
-				end;
+				end,
 
-				onPostAnimation = function ()
+				onPostAnimation = function()
 					events.RENDER:remove("ex_skill_1_render")
 					ModelAlias.alias.avatar.leftArmBottom.Handbell:setParentType("Item")
-				end;
-			};
+				end,
+			},
 
 			---このExスキルの初期化処理が行われたかどうか
 			---@type boolean
-			isInitialized = false;
+			isInitialized = false,
 
 			---前ティックの楽譜のパーティクルのアンカー位置
 			---@type Vector3
-			melodyParticlePosPrev = vectors.vec3();
+			melodyParticlePosPrev = vectors.vec3(),
 
 			---前ティックの楽譜のパーティクルのアンカー方向
 			---@type Vector3
-			melodyParticleDirPrev = vectors.vec3();
+			melodyParticleDirPrev = vectors.vec3(),
 
 			---楽譜の音符パーティクルをスポーンさせるまでのカウンター
 			---@type integer
-			noteParticleSpawnCount = 0;
+			noteParticleSpawnCount = 0,
 
 			---ハンドベルの音符パーティクルを表示する。
-			spawnHandbellParticles = function ()
-				local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect1)
+			spawnHandbellParticles = function()
+				local anchorPos =
+					ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Handbell.Camera.HandbellEffect1)
 				for _ = 1, 5 do
-					Character09b_ExSkill1MelodyParticleManager:spawn(anchorPos, vectors.vec3(), vectors.vec2(0.25, 0.25), vectors.vec3(math.random() * 2 - 1, math.random() * 2 - 1, math.random() * 2 - 1):normalize():scale(0.02), 20, true)
+					Character09b_ExSkill1MelodyParticleManager:spawn(
+						anchorPos,
+						vectors.vec3(),
+						vectors.vec2(0.25, 0.25),
+						vectors
+							.vec3(math.random() * 2 - 1, math.random() * 2 - 1, math.random() * 2 - 1)
+							:normalize()
+							:scale(0.02),
+						20,
+						true
+					)
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "HELMET" then
-					for _, modelPart in ipairs({ModelAlias.alias.avatar.head.Hat, ModelAlias.alias.avatar.head.Bun}) do
+					for _, modelPart in ipairs({ ModelAlias.alias.avatar.head.Hat, ModelAlias.alias.avatar.head.Bun }) do
 						modelPart:setVisible(not isVisible)
 					end
 				elseif parts == "LEGGINGS" then
 					ModelAlias.alias.avatar.body.Skirt:setVisible(not isVisible)
 				end
-			end;
-		};
+			end,
+		},
 
 		---ハンドベルで演奏する曲データ
 		---音階をintegerで表す。
@@ -315,60 +396,602 @@ local BlueArchiveCharacter = {
 		songs = {
 			-- 1. ジングルベル（Jingle Bells） - https://youtu.be/iyj1SJ5QhjE?si=WEVd-lbmTmJrSlFV
 			{
-				name = "Jingle Bells";
-				song = {6, 6, 15, 13, 11, 6, 6, 6, 15, 13, 11, 8, 8, 8, 16, 15, 13, 10, 18, 20, 18, 16, 13, 15, 6, 6, 15, 13, 11, 6, 6, 6, 15, 13, 11, 8, 8, 8, 16, 15, 13, 18, 18, 18, 18, 20, 18, 16, 13, 11, 15, 15, 15, 15, 15, 15, 15, 15, 18, 11, 13, 15, 16, 16, 16, 16, 16, 15, 15, 15, 15, 13, 13, 11, 13, 18, 15, 15, 15, 15, 15, 15, 15, 18, 11, 13, 15, 16, 16, 16, 16, 16, 15, 15, 15, 18, 18, 16, 13, 11};
-			};
+				name = "Jingle Bells",
+				song = {
+					6,
+					6,
+					15,
+					13,
+					11,
+					6,
+					6,
+					6,
+					15,
+					13,
+					11,
+					8,
+					8,
+					8,
+					16,
+					15,
+					13,
+					10,
+					18,
+					20,
+					18,
+					16,
+					13,
+					15,
+					6,
+					6,
+					15,
+					13,
+					11,
+					6,
+					6,
+					6,
+					15,
+					13,
+					11,
+					8,
+					8,
+					8,
+					16,
+					15,
+					13,
+					18,
+					18,
+					18,
+					18,
+					20,
+					18,
+					16,
+					13,
+					11,
+					15,
+					15,
+					15,
+					15,
+					15,
+					15,
+					15,
+					15,
+					18,
+					11,
+					13,
+					15,
+					16,
+					16,
+					16,
+					16,
+					16,
+					15,
+					15,
+					15,
+					15,
+					13,
+					13,
+					11,
+					13,
+					18,
+					15,
+					15,
+					15,
+					15,
+					15,
+					15,
+					15,
+					18,
+					11,
+					13,
+					15,
+					16,
+					16,
+					16,
+					16,
+					16,
+					15,
+					15,
+					15,
+					18,
+					18,
+					16,
+					13,
+					11,
+				},
+			},
 
 			-- 2. We Wish You A Merry Christmas - https://youtu.be/qzLf6vkgCYA?si=FnAuabFiLweN5mgf
 			{
-				name = "We Wish You A Merry Christmas";
-				song = {8, 13, 13, 15, 13, 12, 10, 10, 10, 15, 15, 17, 15, 13, 12, 8, 8, 17, 17, 18, 17, 15, 13, 10, 8, 8, 10, 15, 12, 13, 8, 13, 13, 13, 12, 12, 13, 12, 10, 8, 15, 17, 15, 13, 20, 8, 8, 8, 10, 15, 12, 13};
-			};
+				name = "We Wish You A Merry Christmas",
+				song = {
+					8,
+					13,
+					13,
+					15,
+					13,
+					12,
+					10,
+					10,
+					10,
+					15,
+					15,
+					17,
+					15,
+					13,
+					12,
+					8,
+					8,
+					17,
+					17,
+					18,
+					17,
+					15,
+					13,
+					10,
+					8,
+					8,
+					10,
+					15,
+					12,
+					13,
+					8,
+					13,
+					13,
+					13,
+					12,
+					12,
+					13,
+					12,
+					10,
+					8,
+					15,
+					17,
+					15,
+					13,
+					20,
+					8,
+					8,
+					8,
+					10,
+					15,
+					12,
+					13,
+				},
+			},
 
 			-- 3. サンタが街にやってくる（Santa Claus is coming to town）- https://youtu.be/fm-YVXMjZw4?si=GIh685jacZ1e8A5V
 			{
-				name = "Santa Claus is coming to town";
-				song = {13, 10, 11, 13, 13, 13, 15, 17, 18, 18, 10, 11, 13, 13, 13, 15, 13, 11, 11, 10, 13, 6, 10, 8, 11, 5, 6, 13, 10, 11, 13, 13, 13, 15, 17, 18, 18, 10, 11, 13, 13, 13, 15, 13, 11, 11, 10, 13, 6, 10, 8, 11, 5, 6, 18, 20, 18, 17, 18, 15, 15, 18, 20, 18, 17, 18, 15, 20, 22, 20, 19, 20, 17, 17, 17, 17, 18, 20, 18, 17, 15, 13, 13, 13, 10, 11, 13, 13, 13, 15, 17, 18, 18, 10, 11, 13, 13, 13, 15, 13, 11, 11, 10, 13, 6, 10, 8, 11, 20, 18, 30};
-			};
+				name = "Santa Claus is coming to town",
+				song = {
+					13,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					17,
+					18,
+					18,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					13,
+					11,
+					11,
+					10,
+					13,
+					6,
+					10,
+					8,
+					11,
+					5,
+					6,
+					13,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					17,
+					18,
+					18,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					13,
+					11,
+					11,
+					10,
+					13,
+					6,
+					10,
+					8,
+					11,
+					5,
+					6,
+					18,
+					20,
+					18,
+					17,
+					18,
+					15,
+					15,
+					18,
+					20,
+					18,
+					17,
+					18,
+					15,
+					20,
+					22,
+					20,
+					19,
+					20,
+					17,
+					17,
+					17,
+					17,
+					18,
+					20,
+					18,
+					17,
+					15,
+					13,
+					13,
+					13,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					17,
+					18,
+					18,
+					10,
+					11,
+					13,
+					13,
+					13,
+					15,
+					13,
+					11,
+					11,
+					10,
+					13,
+					6,
+					10,
+					8,
+					11,
+					20,
+					18,
+					30,
+				},
+			},
 
 			-- 4. きよしこの夜（Silent Night） - https://youtu.be/IgTv3Osi_oU?si=XdnJgwDeH2jeXDl0
 			{
-				name = "Silent Night";
-				song = {13, 15, 13, 10, 13, 15, 13, 10, 20, 20, 17, 18, 18, 13, 15, 15, 18, 17, 15, 13, 15, 13, 10, 15, 15, 18, 17, 15, 13, 15, 13, 10, 20, 20, 23, 20, 17, 18, 22, 18, 13, 10, 13, 11, 8, 6};
-			};
+				name = "Silent Night",
+				song = {
+					13,
+					15,
+					13,
+					10,
+					13,
+					15,
+					13,
+					10,
+					20,
+					20,
+					17,
+					18,
+					18,
+					13,
+					15,
+					15,
+					18,
+					17,
+					15,
+					13,
+					15,
+					13,
+					10,
+					15,
+					15,
+					18,
+					17,
+					15,
+					13,
+					15,
+					13,
+					10,
+					20,
+					20,
+					23,
+					20,
+					17,
+					18,
+					22,
+					18,
+					13,
+					10,
+					13,
+					11,
+					8,
+					6,
+				},
+			},
 
 			-- 5. もろびとこぞりて（Joy to the World!） - https://youtu.be/Zk9AB0RfubI?si=Q_O7tJA_-fpgZ73b
 			{
-				name = "Joy to the World!";
-				song = {20, 19, 17, 15, 13, 12, 10, 8, 15, 17, 17, 19, 19, 20, 20, 20, 19, 17, 15, 15, 13, 12, 20, 20, 19, 17, 15, 15, 13, 12, 12, 12, 12, 12, 12, 13, 15, 13, 12, 10, 10, 10, 10, 12, 13, 12, 10, 8, 20, 17, 15, 13, 12, 13, 12, 10, 8};
-			};
+				name = "Joy to the World!",
+				song = {
+					20,
+					19,
+					17,
+					15,
+					13,
+					12,
+					10,
+					8,
+					15,
+					17,
+					17,
+					19,
+					19,
+					20,
+					20,
+					20,
+					19,
+					17,
+					15,
+					15,
+					13,
+					12,
+					20,
+					20,
+					19,
+					17,
+					15,
+					15,
+					13,
+					12,
+					12,
+					12,
+					12,
+					12,
+					12,
+					13,
+					15,
+					13,
+					12,
+					10,
+					10,
+					10,
+					10,
+					12,
+					13,
+					12,
+					10,
+					8,
+					20,
+					17,
+					15,
+					13,
+					12,
+					13,
+					12,
+					10,
+					8,
+				},
+			},
 
 			-- 6. あわてんぼうのサンタクロース（Hasty Santa Claus） - https://youtu.be/QZ-HOovEBCE?si=HFyMtQa_NfQkOukg
 			{
-				name = "Hasty Santa Claus";
-				song = {6, 11, 15, 13, 11, 11, 13, 11, 11, 11, 8, 6, 6, 6, 11, 11, 11, 15, 18, 15, 13, 13, 15, 11, 13, 6, 11, 15, 15, 15, 13, 11, 11, 11, 16, 16, 16, 18, 20, 20, 20, 18, 18, 15, 18, 16, 16, 15, 13, 11, 20, 20, 18, 15, 18, 16, 15, 13, 11};
-			};
+				name = "Hasty Santa Claus",
+				song = {
+					6,
+					11,
+					15,
+					13,
+					11,
+					11,
+					13,
+					11,
+					11,
+					11,
+					8,
+					6,
+					6,
+					6,
+					11,
+					11,
+					11,
+					15,
+					18,
+					15,
+					13,
+					13,
+					15,
+					11,
+					13,
+					6,
+					11,
+					15,
+					15,
+					15,
+					13,
+					11,
+					11,
+					11,
+					16,
+					16,
+					16,
+					18,
+					20,
+					20,
+					20,
+					18,
+					18,
+					15,
+					18,
+					16,
+					16,
+					15,
+					13,
+					11,
+					20,
+					20,
+					18,
+					15,
+					18,
+					16,
+					15,
+					13,
+					11,
+				},
+			},
 
 			-- 7. 赤鼻のトナカイ（Rudolph the red-nosed reindeer）- https://youtu.be/eSzpx4hdq_Q?si=j5CXe-Hs2zaP4WVY
 			{
-				name = "Rudolph the red-nosed reindeer";
-				song = {13, 15, 13, 10, 18, 15, 13, 13, 15, 13, 15, 13, 18, 17, 11, 13, 11, 8, 17, 15, 13, 13, 15, 13, 15, 13, 15, 10, 13, 15, 13, 10, 18, 15, 13, 13, 15, 13, 15, 13, 18, 17, 11, 13, 11, 8, 17, 15, 13, 13, 15, 13, 15, 13, 20, 18, 15, 15, 18, 15, 13, 10, 13, 11, 15, 13, 11, 10, 8, 10, 13, 15, 17, 17, 17, 18, 18, 17, 15, 13, 11, 8, 13, 15, 13, 10, 18, 15, 13, 13, 15, 13, 15, 13, 18, 17, 11, 13, 11, 8, 17, 15, 13, 13, 15, 13, 15, 13, 20, 18};
-			};
-		};
+				name = "Rudolph the red-nosed reindeer",
+				song = {
+					13,
+					15,
+					13,
+					10,
+					18,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					18,
+					17,
+					11,
+					13,
+					11,
+					8,
+					17,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					15,
+					10,
+					13,
+					15,
+					13,
+					10,
+					18,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					18,
+					17,
+					11,
+					13,
+					11,
+					8,
+					17,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					20,
+					18,
+					15,
+					15,
+					18,
+					15,
+					13,
+					10,
+					13,
+					11,
+					15,
+					13,
+					11,
+					10,
+					8,
+					10,
+					13,
+					15,
+					17,
+					17,
+					17,
+					18,
+					18,
+					17,
+					15,
+					13,
+					11,
+					8,
+					13,
+					15,
+					13,
+					10,
+					18,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					18,
+					17,
+					11,
+					13,
+					11,
+					8,
+					17,
+					15,
+					13,
+					13,
+					15,
+					13,
+					15,
+					13,
+					20,
+					18,
+				},
+			},
+		},
 
 		---ハンドベルで演奏する曲のインデックス番号
 		---0では固定音を出す。
 		---@type integer
-		songIndex = 0;
+		songIndex = 0,
 
 		---曲の進行度合い
 		---@type integer
-		bellStage = 1;
-	};
+		bellStage = 1,
+	},
 
 	bubble = {
 		callbacks = {
-			onPlay = function (_, type, duration)
+			onPlay = function(_, type, duration)
 				if duration > 0 then
 					if type == "GOOD" then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", duration, true)
@@ -382,135 +1005,133 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SAD", duration, true)
 					end
 				end
-			end;
+			end,
 
-			onStop = function (_, _, forcedStop)
+			onStop = function(_, _, forcedStop)
 				if not forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "SMILE";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "SMILE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.head.Feather:setScale(1, 0.67, 1)
 				ModelAlias.alias.head_block_avatar.body.Skirt:setRot(40, 0, 0)
 				ModelAlias.alias.head_block_avatar.leftArmBottom.Handbell:setPos(0, 1, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.body.Skirt:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.Feather:setRot(55, 0, 0)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.rightArmBottom:setPivot(2, 6, -2)
 				ModelAlias.alias.dummy_avatar.head.Feather:setRot(-20, 0, 0)
-			end;
+			end,
 
-			onBeforeModelCopy = function ()
+			onBeforeModelCopy = function()
 				ModelAlias.alias.avatar.leftArmBottom.Handbell:setVisible(false)
-			end;
+			end,
 
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.avatar.leftArmBottom.Handbell:setVisible(true)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.Feather};
+				models = { ModelAlias.alias.avatar.head.Feather },
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -120;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -120,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						headX = {
-							multiplayer = -120;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -120,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.Feather.FeatherZPivot};
+				models = { ModelAlias.alias.avatar.head.Feather.FeatherZPivot },
 
 				z = {
 					vertical = {
-						min = -160;
-						neutral = 0;
-						max = 75;
+						min = -160,
+						neutral = 0,
+						max = 75,
 
 						headZ = {
-							multiplayer = -120;
-							min = -80;
-							max = 75;
-						};
+							multiplayer = -120,
+							min = -80,
+							max = 75,
+						},
 
 						headRot = {
-							multiplayer = 0.075;
-							min = -80;
-							max = 75;
-						};
+							multiplayer = 0.075,
+							min = -80,
+							max = 75,
+						},
 
 						bodyY = {
-							multiplayer = 120;
-							min = -160;
-							max = 0;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = 120,
+							min = -160,
+							max = 0,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function (self)
+	init = function(self)
 		---Exスキル1で使用する音符パーティクルのインスタンスクラス
 		---@type Character09b.ExSkill1MelodyParticle
 		Character09b_ExSkill1MelodyParticle = require("scripts.ex_skill_1_melody_particle")
@@ -522,19 +1143,39 @@ local BlueArchiveCharacter = {
 
 		Character09b_ExSkill1MelodyParticleManager.init()
 
-		for _, modelPart in ipairs({ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell1_Top, ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Top}) do
+		for _, modelPart in ipairs({
+			ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell1_Top,
+			ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Top,
+		}) do
 			modelPart:setPrimaryTexture("RESOURCE", "minecraft:textures/block/bell_top.png")
 		end
-		for _, modelPart in ipairs({ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell1_Side, ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Side}) do
+		for _, modelPart in ipairs({
+			ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell1_Side,
+			ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Side,
+		}) do
 			modelPart:setPrimaryTexture("RESOURCE", "minecraft:textures/block/bell_side.png")
 		end
-		ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Bottom:setPrimaryTexture("RESOURCE", "minecraft:textures/block/bell_bottom.png")
+		ModelAlias.alias.avatar.leftArmBottom.Handbell.Handbell2_Bottom:setPrimaryTexture(
+			"RESOURCE",
+			"minecraft:textures/block/bell_bottom.png"
+		)
 
-		events.TICK:register(function ()
+		events.TICK:register(function()
 			local isHoldingBell = player:getHeldItem().id == "minecraft:bell"
 			local targetBlock = player:getTargetedBlock(true, 4.5)
-			if player:isSwingingArm() and isHoldingBell and player:getSwingTime() == 0 and (targetBlock.id == "minecraft:air" or targetBlock.id == "minecraft:cave_air" or targetBlock.id == "minecraft:void_air") then
-				local scale = self.costume.songIndex >= 1 and self.costume.songs[self.costume.songIndex].song[self.costume.bellStage] or 23
+			if
+				player:isSwingingArm()
+				and isHoldingBell
+				and player:getSwingTime() == 0
+				and (
+					targetBlock.id == "minecraft:air"
+					or targetBlock.id == "minecraft:cave_air"
+					or targetBlock.id == "minecraft:void_air"
+				)
+			then
+				local scale = self.costume.songIndex >= 1
+						and self.costume.songs[self.costume.songIndex].song[self.costume.bellStage]
+					or 23
 				sounds:playSound("minecraft:block.note_block.chime", player:getPos(), 1, 2 ^ ((scale - 12) / 12))
 				if self.costume.songIndex >= 1 then
 					if self.costume.bellStage == #self.costume.songs[self.costume.songIndex].song then
@@ -545,14 +1186,13 @@ local BlueArchiveCharacter = {
 				else
 					self.costume.bellStage = 1
 				end
-
 			elseif not isHoldingBell then
 				self.costume.bellStage = 1
 				Config.syncConfigs["bellStage"] = 1
 			end
 		end)
 
-		events.ITEM_RENDER:register(function (item, mode)
+		events.ITEM_RENDER:register(function(item, mode)
 			if item.id == "minecraft:bell" then
 				if mode == "FIRST_PERSON_LEFT_HAND" then
 					ModelAlias.alias.avatar.leftArmBottom.Handbell:setPos(4, -13.5, 0.5)
@@ -571,24 +1211,24 @@ local BlueArchiveCharacter = {
 			end
 		end)
 
-		EventManager.events["ON_CONFIG_SYNC"]:register(function (configData)
+		EventManager.events["ON_CONFIG_SYNC"]:register(function(configData)
 			self.costume.songIndex = configData["songIndex"] or 0
 			self.costume.bellStage = configData["bellStage"] or 1
 		end)
-	end;
+	end,
 }
 
 ---Exスキル1後のハンドベルで演奏できるクリスマスソングを決める。
 ---@param index integer 曲のインデックス番号
 function pings.selectChristmasSong(index)
-    BlueArchiveCharacter.costume.songIndex = index
-    local task = models.models.ex_skill_1.MusicStand.MusicStandBookHolder:getTask("music_stand_book_holder")
-    if task ~= nil then
-        task:setText("§8"..BlueArchiveCharacter.costume.songs[index].name)
-    end
-    if host:isHost() then
+	BlueArchiveCharacter.costume.songIndex = index
+	local task = models.models.ex_skill_1.MusicStand.MusicStandBookHolder:getTask("music_stand_book_holder")
+	if task ~= nil then
+		task:setText("§8" .. BlueArchiveCharacter.costume.songs[index].name)
+	end
+	if host:isHost() then
 		Config.syncConfigs["songIndex"] = index
-    end
+	end
 end
 
 return BlueArchiveCharacter

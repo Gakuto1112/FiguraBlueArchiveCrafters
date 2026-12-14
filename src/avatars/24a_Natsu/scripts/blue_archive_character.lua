@@ -53,185 +53,242 @@
 ---@type Character24a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "24a_Natsu";
+		avatarName = "24a_Natsu",
 
 		birth = {
-			month = 12;
-			day = 4;
-		};
-	};
+			month = 12,
+			day = 4,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CLOSED2 = vectors.vec2(6, 0);
-			ANGRY = vectors.vec2(8, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CLOSED2 = vectors.vec2(6, 0),
+			ANGRY = vectors.vec2(8, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			CENTER = vectors.vec2(4, 0);
-			CLOSED2 = vectors.vec2(5, 0);
-			INVERTED = vectors.vec2(6, 0);
-			ANGRY_INVERTED = vectors.vec2(8, 0);
-			ANGRY = vectors.vec2(9, 0);
-			ANGRY_CENTER = vectors.vec2(10, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			CENTER = vectors.vec2(4, 0),
+			CLOSED2 = vectors.vec2(5, 0),
+			INVERTED = vectors.vec2(6, 0),
+			ANGRY_INVERTED = vectors.vec2(8, 0),
+			ANGRY = vectors.vec2(9, 0),
+			ANGRY_CENTER = vectors.vec2(10, 0),
+		},
 
 		mouth = {
-			TRIANGLE = vectors.vec2(0, 0);
-			HAT = vectors.vec2(1, 0);
-			HAPPY = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-		};
-	};
+			TRIANGLE = vectors.vec2(0, 0),
+			HAT = vectors.vec2(1, 0),
+			HAPPY = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+		},
+	},
 
 	arms = {
 		callbacks = {
-			onArmStateChanged = function (_, right, left)
+			onArmStateChanged = function(_, right, left)
 				if right == "GUN_MAIN_HAND" and left == "GUN_OFF_HAND" then
 					local isLeftHanded = player:isLeftHanded()
-					if (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem().id == "minecraft:shield" and isLeftHanded) then
-						return {right = "GUN_MAIN_HAND", left = "SHIELD_HAND"}
+					if
+						(player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)
+						or (player:getHeldItem().id == "minecraft:shield" and isLeftHanded)
+					then
+						return { right = "GUN_MAIN_HAND", left = "SHIELD_HAND" }
 					end
 				elseif right == "GUN_OFF_HAND" and left == "GUN_MAIN_HAND" then
 					local isLeftHanded = player:isLeftHanded()
-					if (player:getHeldItem().id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded) then
-						return {right = "SHIELD_HAND", left = "GUN_MAIN_HAND"}
+					if
+						(player:getHeldItem().id == "minecraft:shield" and not isLeftHanded)
+						or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)
+					then
+						return { right = "SHIELD_HAND", left = "GUN_MAIN_HAND" }
 					end
 				end
-			end;
+			end,
 
-			onAdditionalRightArmProcess = function (_, state)
+			onAdditionalRightArmProcess = function(_, state)
 				if state == "GUN_OFF_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id == "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)) and Arms.armState.right == "GUN_OFF_HAND" then
+						if
+							(
+								(player:getHeldItem().id == "minecraft:shield" and not isLeftHanded)
+								or (player:getHeldItem(true).id == "minecraft:shield" and isLeftHanded)
+							) and Arms.armState.right == "GUN_OFF_HAND"
+						then
 							Arms:setArmState("SHIELD_HAND", nil)
 						end
 					end, "right_arm_tick")
 					Arms:registerRightArmRenderEvent("GUN_OFF_HAND")
 					return true
 				elseif state == "SHIELD_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id ~= "minecraft:shield" and not isLeftHanded) or (player:getHeldItem(true).id ~= "minecraft:shield" and isLeftHanded)) and Arms.armState.right == "SHIELD_HAND" then
+						if
+							(
+								(player:getHeldItem().id ~= "minecraft:shield" and not isLeftHanded)
+								or (player:getHeldItem(true).id ~= "minecraft:shield" and isLeftHanded)
+							) and Arms.armState.right == "SHIELD_HAND"
+						then
 							Arms:setArmState("GUN_OFF_HAND", nil)
 						end
 					end, "right_arm_tick")
-					events.RENDER:register(function (delta, context)
+					events.RENDER:register(function(delta, context)
 						local isSwingingArm = player:isSwingingArm() and not player:isLeftHanded()
-						ModelAlias.alias.avatar.rightArm:setParentType((isSwingingArm or context == "FIRST_PERSON") and "RightArm" or "Body")
-						ModelAlias.alias.avatar.rightArm:setRot(isSwingingArm and vectors.vec3() or vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 40, 30, 0))
+						ModelAlias.alias.avatar.rightArm:setParentType(
+							(isSwingingArm or context == "FIRST_PERSON") and "RightArm" or "Body"
+						)
+						ModelAlias.alias.avatar.rightArm:setRot(
+							isSwingingArm and vectors.vec3()
+								or vectors.vec3(
+									math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 40,
+									30,
+									0
+								)
+						)
 					end, "right_arm_render")
 				end
-			end;
+			end,
 
-			onAdditionalLeftArmProcess = function (_, state)
+			onAdditionalLeftArmProcess = function(_, state)
 				if state == "GUN_OFF_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id == "minecraft:shield" and isLeftHanded) or (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)) and Arms.armState.left == "GUN_OFF_HAND" then
+						if
+							(
+								(player:getHeldItem().id == "minecraft:shield" and isLeftHanded)
+								or (player:getHeldItem(true).id == "minecraft:shield" and not isLeftHanded)
+							) and Arms.armState.left == "GUN_OFF_HAND"
+						then
 							Arms:setArmState(nil, "SHIELD_HAND")
 						end
 					end, "left_arm_tick")
 					Arms:registerLeftArmRenderEvent("GUN_OFF_HAND")
 					return true
 				elseif state == "SHIELD_HAND" then
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local isLeftHanded = player:isLeftHanded()
-						if ((player:getHeldItem().id ~= "minecraft:shield" and isLeftHanded) or (player:getHeldItem(true).id ~= "minecraft:shield" and not isLeftHanded)) and Arms.armState.left == "SHIELD_HAND" then
+						if
+							(
+								(player:getHeldItem().id ~= "minecraft:shield" and isLeftHanded)
+								or (player:getHeldItem(true).id ~= "minecraft:shield" and not isLeftHanded)
+							) and Arms.armState.left == "SHIELD_HAND"
+						then
 							Arms:setArmState(nil, "GUN_OFF_HAND")
 						end
 					end, "left_arm_tick")
-					events.RENDER:register(function (delta, context)
+					events.RENDER:register(function(delta, context)
 						local isSwingingArm = player:isSwingingArm() and player:isLeftHanded()
-						ModelAlias.alias.avatar.leftArm:setParentType((isSwingingArm or context == "FIRST_PERSON") and "LeftArm" or "Body")
-						ModelAlias.alias.avatar.leftArm:setRot(isSwingingArm and vectors.vec3() or vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * -2.5 + 40, -30, 0))
+						ModelAlias.alias.avatar.leftArm:setParentType(
+							(isSwingingArm or context == "FIRST_PERSON") and "LeftArm" or "Body"
+						)
+						ModelAlias.alias.avatar.leftArm:setRot(
+							isSwingingArm and vectors.vec3()
+								or vectors.vec3(
+									math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * -2.5 + 40,
+									-30,
+									0
+								)
+						)
 					end, "left_arm_render")
-				end;
-			end;
-		};
-	};
+				end
+			end,
+		},
+	},
 
 	skirt = {
-		skirtModels = {};
-	};
+		skirtModels = {},
+	},
 
 	gun = {
-		scale = 0.5;
+		scale = 0.5,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(0, -6, -2.5);
-					left = vectors.vec3(0, -6, -2.5);
-				};
+					right = vectors.vec3(0, -6, -2.5),
+					left = vectors.vec3(0, -6, -2.5),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(-1.5, -7, -2.5);
-					left = vectors.vec3(1.3, -7, -2.5);
-				};
-			};
+					right = vectors.vec3(-1.5, -7, -2.5),
+					left = vectors.vec3(1.3, -7, -2.5),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.firework_rocket.blast";
-			pitch = 1;
-		};
-	};
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
+		},
+	},
 
-	placementObjects = {
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "STRIKER";
+			formationType = "STRIKER",
 
-			models = {models.models.ex_skill_1.Pillagers, models.models.ex_skill_1.AnimationArrow, ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1};
+			models = {
+				models.models.ex_skill_1.Pillagers,
+				models.models.ex_skill_1.AnimationArrow,
+				ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1,
+			},
 
-			animations = {"main", "gun", "shield_item", "ex_skill_1"};
+			animations = { "main", "gun", "shield_item", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(15, -35, 0);
-					pos = vectors.vec3(25, 26, -39);
-				};
+					rot = vectors.vec3(15, -35, 0),
+					pos = vectors.vec3(25, 26, -39),
+				},
 
 				fin = {
-					rot = vectors.vec3(30, -25, 0);
-					pos = vectors.vec3(4, 32, 8);
-				};
-			};
+					rot = vectors.vec3(30, -25, 0),
+					pos = vectors.vec3(4, 32, 8),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function (self)
+				onPreAnimation = function(self)
 					if not self.exSkill.primary.isInitialized then
-						models.models.ex_skill_1.Pillagers:setPrimaryTexture("RESOURCE", "minecraft:textures/entity/illager/pillager.png")
-						models.models.ex_skill_1.AnimationArrow:setPrimaryTexture("RESOURCE", "minecraft:textures/entity/projectiles/arrow.png")
-						ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1:newItem("ex_skill_1_item_1")
+						models.models.ex_skill_1.Pillagers:setPrimaryTexture(
+							"RESOURCE",
+							"minecraft:textures/entity/illager/pillager.png"
+						)
+						models.models.ex_skill_1.AnimationArrow:setPrimaryTexture(
+							"RESOURCE",
+							"minecraft:textures/entity/projectiles/arrow.png"
+						)
+						ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1
+							:newItem("ex_skill_1_item_1")
 							:setItem("minecraft:milk_bucket")
 
 						for i = 1, 2 do
-							models.models.ex_skill_1.Pillagers["Pillager"..i]["Pillager"..i.."RightArm"]:newItem("ex_skill_1_pillager_"..i.."_crossbow")
+							models.models.ex_skill_1.Pillagers["Pillager" .. i]["Pillager" .. i .. "RightArm"]
+								:newItem("ex_skill_1_pillager_" .. i .. "_crossbow")
 								:setItem("minecraft:crossbow")
 								:setPos(0, -12, -2)
 								:setRot(0, 0, -135)
 						end
-						for _, part in ipairs({"Head", "Body", "RightArm", "LeftArm", "RightLeg", "LeftLeg"}) do
-							models.models.ex_skill_1.Pillagers["Pillager2"]["Pillager2" .. part]:addChild(ModelUtils:copyModel(models.models.ex_skill_1.Pillagers.Pillager1["Pillager1" .. part]))
+						for _, part in ipairs({ "Head", "Body", "RightArm", "LeftArm", "RightLeg", "LeftLeg" }) do
+							models.models.ex_skill_1.Pillagers["Pillager2"]["Pillager2" .. part]:addChild(
+								ModelUtils:copyModel(models.models.ex_skill_1.Pillagers.Pillager1["Pillager1" .. part])
+							)
 						end
 
 						self.exSkill.primary.isInitialized = true
@@ -240,11 +297,15 @@ local BlueArchiveCharacter = {
 					models.models.shield_item.Item:setParentType("None")
 
 					FaceParts:setEmotion("NORMAL", "CENTER", "HAT", 34, true)
-				end;
+				end,
 
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 0 then
-						ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.rightArmBottom, ModelAlias.alias.avatar.body)
+						ModelUtils.moveTo(
+							ModelAlias.alias.avatar.gun,
+							ModelAlias.alias.avatar.rightArmBottom,
+							ModelAlias.alias.avatar.body
+						)
 						ModelAlias.alias.avatar.gun = ModelAlias.alias.avatar.rightArmBottom.Gun
 						ModelAlias.alias.avatar.gun:setPos()
 						ModelAlias.alias.avatar.gun:setRot()
@@ -283,29 +344,70 @@ local BlueArchiveCharacter = {
 						sounds:playSound("minecraft:entity.player.levelup", playerPos, 1, 1)
 						sounds:playSound("minecraft:entity.item.pickup", playerPos, 1, 1.5)
 					elseif tick == 86 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.rightArmBottom.ExSkillItemAnchor1)
 						local bodyYaw = player:getBodyYaw()
 						local hasShader = client:hasShaderPack()
 						for i = 1, 17 do
-							particles:newParticle("minecraft:end_rod", anchorPos)
+							particles
+								:newParticle("minecraft:end_rod", anchorPos)
 								:setScale(0.1)
-								:setVelocity(vectors.rotateAroundAxis(bodyYaw * -1 + 30, vectors.rotateAroundAxis(20, vectors.rotateAroundAxis(i * 20, 0, 0.01 + math.random() * 0.02, 0, 0, 0, 1), 1, 0, 0), 0, 1, 0))
+								:setVelocity(
+									vectors.rotateAroundAxis(
+										bodyYaw * -1 + 30,
+										vectors.rotateAroundAxis(
+											20,
+											vectors.rotateAroundAxis(i * 20, 0, 0.01 + math.random() * 0.02, 0, 0, 0, 1),
+											1,
+											0,
+											0
+										),
+										0,
+										1,
+										0
+									)
+								)
 								:setGravity(0)
-								:setColor((math.random() < 0.5 and vectors.vec3(0.993, 0.819, 0.99) or vectors.vec3(0.994, 0.988, 0.721)):scale(hasShader and 0.5 or 1))
+								:setColor(
+									(math.random() < 0.5 and vectors.vec3(0.993, 0.819, 0.99) or vectors.vec3(
+										0.994,
+										0.988,
+										0.721
+									)):scale(hasShader and 0.5 or 1)
+								)
 								:setLifetime(40)
 						end
 					end
 
 					if tick <= 76 then
-						local shotChances = {math.random() < 0.05, math.random() < 0.05}
+						local shotChances = { math.random() < 0.05, math.random() < 0.05 }
 						if shotChances[1] or shotChances[2] then
 							local bodyYaw = player:getBodyYaw()
-							local playerAnchorPos = player:getPos():copy():add(vectors.rotateAroundAxis(bodyYaw * -1, -0.25, 1, 0, 0, 1, 0))
+							local playerAnchorPos =
+								player:getPos():copy():add(vectors.rotateAroundAxis(bodyYaw * -1, -0.25, 1, 0, 0, 1, 0))
 							for i = 1, 2 do
 								if shotChances[i] then
-									local anchorPos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.Pillagers["Pillager"..i]["Pillager"..i.."RightArm"]["Pillager"..i.."ArrowAnchor"])
+									local anchorPos = ModelUtils.getModelWorldPos(
+										models.models.ex_skill_1.Pillagers["Pillager" .. i]["Pillager" .. i .. "RightArm"]["Pillager" .. i .. "ArrowAnchor"]
+									)
 									local offsetRot = math.random() * 360
-									Character24a_ExSkillArrowManager:spawn(anchorPos, playerAnchorPos:copy():sub(anchorPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1, vectors.rotateAroundAxis(offsetRot, 0, 1, 0, 0, 0, 1), 0, 1, 0))):normalize())
+									Character24a_ExSkillArrowManager:spawn(
+										anchorPos,
+										playerAnchorPos
+											:copy()
+											:sub(
+												anchorPos:copy():add(
+													vectors.rotateAroundAxis(
+														bodyYaw * -1,
+														vectors.rotateAroundAxis(offsetRot, 0, 1, 0, 0, 0, 1),
+														0,
+														1,
+														0
+													)
+												)
+											)
+											:normalize()
+									)
 
 									sounds:playSound("minecraft:item.crossbow.shoot", anchorPos, 0.5, 1)
 								end
@@ -313,16 +415,30 @@ local BlueArchiveCharacter = {
 						end
 
 						if math.random() < 0.04 then
-							sounds:playSound("minecraft:entity.pillager.ambient", ModelUtils.getModelWorldPos(models.models.ex_skill_1.Pillagers.Pillager1.Pillager1RightArm.Pillager1ArrowAnchor), 0.5, 1)
+							sounds:playSound(
+								"minecraft:entity.pillager.ambient",
+								ModelUtils.getModelWorldPos(
+									models.models.ex_skill_1.Pillagers.Pillager1.Pillager1RightArm.Pillager1ArrowAnchor
+								),
+								0.5,
+								1
+							)
 						end
 					end
-				end;
+				end,
 
-				onPostAnimation = function (_, forcedStop)
-					ModelUtils.moveTo(ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.body, ModelAlias.alias.avatar.rightArmBottom)
+				onPostAnimation = function(_, forcedStop)
+					ModelUtils.moveTo(
+						ModelAlias.alias.avatar.gun,
+						ModelAlias.alias.avatar.body,
+						ModelAlias.alias.avatar.rightArmBottom
+					)
 					ModelAlias.alias.avatar.gun = ModelAlias.alias.avatar.body.Gun
 					models.models.shield_item.Item:setParentType("Item")
-					for _, modelPart in ipairs({ModelAlias.alias.avatar.gun, ModelAlias.alias.avatar.faceParts.Eyes.EyeShines}) do
+					for _, modelPart in ipairs({
+						ModelAlias.alias.avatar.gun,
+						ModelAlias.alias.avatar.faceParts.Eyes.EyeShines,
+					}) do
 						modelPart:setVisible(false)
 					end
 					ModelAlias.alias.avatar.faceParts.Eyes.EyeShines.LeftEyeShine:setPos()
@@ -330,18 +446,18 @@ local BlueArchiveCharacter = {
 					if forcedStop then
 						Character24a_ExSkillArrowManager:removeAll()
 					end
-				end;
-			};
+				end,
+			},
 
 			---このExスキルが初期化されたかどうか。
 			---@type boolean
-			isInitialized = false;
-		};
-	};
+			isInitialized = false,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
-	};
+		isAltCostumeEnabled = false,
+	},
 
 	bubble = {
 		callbacks = {
@@ -360,218 +476,216 @@ local BlueArchiveCharacter = {
 				elseif type == "SWEAT" then
 					FaceParts:setEmotion("CLOSED2", "CLOSED2", "HAT", duration, true)
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				ModelAlias.alias.avatar.faceParts.Eyes.EyeShines:setVisible(false)
-				for _, modelPart in ipairs({ModelAlias.alias.avatar.rightEye, ModelAlias.alias.avatar.leftEye}) do
+				for _, modelPart in ipairs({ ModelAlias.alias.avatar.rightEye, ModelAlias.alias.avatar.leftEye }) do
 					modelPart:setRot()
 				end
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "TRIANGLE";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "TRIANGLE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.head.SideTail:setScale(1, 0.65, 1)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onBeforeModelCopy = function ()
+			onBeforeModelCopy = function()
 				ModelAlias.alias.avatar.faceParts.Eyes.EyeShines:setVisible(false)
-			end;
+			end,
 
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.head.SideTail:setRot(30, 0, 20)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.head.SideTail:setRot(-17.5, 0, -2.5)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.Cowlick};
+				models = { ModelAlias.alias.avatar.head.Cowlick },
 
 				x = {
 					vertical = {
-						min = -82.5;
-						neutral = -57.5;
-						max = -27.5;
+						min = -82.5,
+						neutral = -57.5,
+						max = -27.5,
 
 						bodyY = {
-							multiplayer = -40;
-							min = -82.5;
-							max = -27.5;
-						};
-					};
+							multiplayer = -40,
+							min = -82.5,
+							max = -27.5,
+						},
+					},
 
 					horizontal = {
-						min = -82.5;
-						neutral = -67.5;
-						max = -27.5;
+						min = -82.5,
+						neutral = -67.5,
+						max = -27.5,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -82.5;
-							max = -27.5;
-						};
-					};
-				};
+							multiplayer = -80,
+							min = -82.5,
+							max = -27.5,
+						},
+					},
+				},
 
 				y = {
 					vertical = {
-						min = 30;
-						neutral = 30;
-						max = 30;
-					};
+						min = 30,
+						neutral = 30,
+						max = 30,
+					},
 
 					horizontal = {
-						min = 30;
-						neutral = 30;
-						max = 30;
-					};
-				};
-			};
+						min = 30,
+						neutral = 30,
+						max = 30,
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.SideTail};
+				models = { ModelAlias.alias.avatar.head.SideTail },
 
 				x = {
 					vertical = {
-						min = -90;
-						neutral = 0;
-						max = 90;
+						min = -90,
+						neutral = 0,
+						max = 90,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 90;
-						};
-					};
+							multiplayer = -80,
+							min = -90,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -45;
-						neutral = 45;
-						max = 45;
+						min = -45,
+						neutral = 45,
+						max = 45,
 
 						headX = {
-							multiplayer = -80;
-							min = -45;
-							max = 45;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -45,
+							max = 45,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.SideTail.SideTailZPivot};
+				models = { ModelAlias.alias.avatar.head.SideTail.SideTailZPivot },
 
 				z = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 60;
+						min = 0,
+						neutral = 0,
+						max = 60,
 
 						headZ = {
-							multiplayer = -80;
-							min = 0;
-							max = 60;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 60,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = 0;
-							max = 60;
-						};
+							multiplayer = 0.05,
+							min = 0,
+							max = 60,
+						},
 
 						bodyY = {
-							multiplayer = -40;
-							min = 0;
-							max = 60;
-						};
-					};
-				};
-			};
+							multiplayer = -40,
+							min = 0,
+							max = 60,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.FrontHair};
+				models = { ModelAlias.alias.avatar.body.FrontHair },
 
 				x = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 80;
-						sneakOffset = 30;
+						min = 0,
+						neutral = 0,
+						max = 80,
+						sneakOffset = 30,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 80;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = 0;
-							max = 80;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 80;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 80,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 80;
-						max = 80;
+						min = 0,
+						neutral = 80,
+						max = 80,
 
 						bodyX = {
-							multiplayer = -160;
-							min = 0;
-							max = 80;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = -160,
+							min = 0,
+							max = 80,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		---Exスキルで使用する矢のインスタンスクラス
 		---@type Character24a.ExSkillArrow
 		Character24a_ExSkillArrow = require("scripts.ex_skill_arrow")
@@ -596,48 +710,64 @@ local BlueArchiveCharacter = {
 		Character24a_PieManager = Character24a_PieManager.new()
 		Character24a_PieManager.init()
 
-		ModelAlias.alias.avatar.gun.Cake:newItem("gun_cake_strap")
-			:setItem("minecraft:cake")
-			:setScale(0.19)
+		ModelAlias.alias.avatar.gun.Cake:newItem("gun_cake_strap"):setItem("minecraft:cake"):setScale(0.19)
 
-		KeyManager:register("pie_throwing", "Eat this and cheer up", "key.keyboard.v"):onPress(function ()
+		KeyManager:register("pie_throwing", "Eat this and cheer up", "key.keyboard.v"):onPress(function()
 			if ExSkill:getCanPlayAnimation() and not Character24a_PieThrowing:getIsAnimationPlaying() then
 				pings.throwPie()
 			end
 		end)
 
-		events.ITEM_RENDER:register(function (item, mode)
+		events.ITEM_RENDER:register(function(item, mode)
 			if item.id == "minecraft:shield" then
-                if mode == "FIRST_PERSON_LEFT_HAND" then
-                    local leftHanded = player:isLeftHanded()
-                    if player:getActiveItemTime() > 0 and ((player:getActiveHand() == "OFF_HAND" and not leftHanded) or (player:getActiveHand() == "MAIN_HAND" and leftHanded)) then
-                        models.models.shield_item.Item:setPos(5, -14, -1)
-                        models.models.shield_item.Item:setRot(0, 0, -5)
-                    else
-                        models.models.shield_item.Item:setPos(4, -16, 1)
-                        models.models.shield_item.Item:setRot(0, 0, 5)
-                    end
-                elseif mode == "FIRST_PERSON_RIGHT_HAND" then
-                    local leftHanded = player:isLeftHanded()
-                    if player:getActiveItemTime() > 0 and ((player:getActiveHand() == "MAIN_HAND" and not leftHanded) or (player:getActiveHand() == "OFF_HAND" and leftHanded)) then
-                        models.models.shield_item.Item:setPos(-5, -12.5, -1)
-                        models.models.shield_item.Item:setRot(0, 0, 5)
-                    else
-                        models.models.shield_item.Item:setPos(-4, -16, 1)
-                        models.models.shield_item.Item:setRot(0, 0, -5)
-                    end
+				if mode == "FIRST_PERSON_LEFT_HAND" then
+					local leftHanded = player:isLeftHanded()
+					if
+						player:getActiveItemTime() > 0
+						and (
+							(player:getActiveHand() == "OFF_HAND" and not leftHanded)
+							or (player:getActiveHand() == "MAIN_HAND" and leftHanded)
+						)
+					then
+						models.models.shield_item.Item:setPos(5, -14, -1)
+						models.models.shield_item.Item:setRot(0, 0, -5)
+					else
+						models.models.shield_item.Item:setPos(4, -16, 1)
+						models.models.shield_item.Item:setRot(0, 0, 5)
+					end
+				elseif mode == "FIRST_PERSON_RIGHT_HAND" then
+					local leftHanded = player:isLeftHanded()
+					if
+						player:getActiveItemTime() > 0
+						and (
+							(player:getActiveHand() == "MAIN_HAND" and not leftHanded)
+							or (player:getActiveHand() == "OFF_HAND" and leftHanded)
+						)
+					then
+						models.models.shield_item.Item:setPos(-5, -12.5, -1)
+						models.models.shield_item.Item:setRot(0, 0, 5)
+					else
+						models.models.shield_item.Item:setPos(-4, -16, 1)
+						models.models.shield_item.Item:setRot(0, 0, -5)
+					end
 				elseif mode == "THIRD_PERSON_LEFT_HAND" then
-                    if Arms.armState.left == "SHIELD_HAND" then
-                        if player:isCrouching() then
-                            models.models.shield_item.Item:setPos(0, -11, 0)
-                            models.models.shield_item.Item:setRot(80, 5, 30)
-                        else
-                            models.models.shield_item.Item:setPos(0, -12, -2)
-                            models.models.shield_item.Item:setRot(55, 20, 25)
-                        end
-                    else
+					if Arms.armState.left == "SHIELD_HAND" then
+						if player:isCrouching() then
+							models.models.shield_item.Item:setPos(0, -11, 0)
+							models.models.shield_item.Item:setRot(80, 5, 30)
+						else
+							models.models.shield_item.Item:setPos(0, -12, -2)
+							models.models.shield_item.Item:setRot(55, 20, 25)
+						end
+					else
 						local leftHanded = player:isLeftHanded()
-						if player:getActiveItemTime() > 0 and ((player:getActiveHand() == "OFF_HAND" and not leftHanded) or (player:getActiveHand() == "MAIN_HAND" and leftHanded)) then
+						if
+							player:getActiveItemTime() > 0
+							and (
+								(player:getActiveHand() == "OFF_HAND" and not leftHanded)
+								or (player:getActiveHand() == "MAIN_HAND" and leftHanded)
+							)
+						then
 							models.models.shield_item.Item:setPos(0, -13, -1)
 							models.models.shield_item.Item:setRot(40, 20, 15)
 						else
@@ -646,30 +776,36 @@ local BlueArchiveCharacter = {
 						end
 					end
 				elseif mode == "THIRD_PERSON_RIGHT_HAND" then
-                    if Arms.armState.right == "SHIELD_HAND" then
-                        if player:isCrouching() then
-                            models.models.shield_item.Item:setPos(0, -11, 0)
-                            models.models.shield_item.Item:setRot(80, -5, -30)
-                        else
-                            models.models.shield_item.Item:setPos(0, -12, -2)
-                            models.models.shield_item.Item:setRot(55, -20, -25)
-                        end
-                    else
+					if Arms.armState.right == "SHIELD_HAND" then
+						if player:isCrouching() then
+							models.models.shield_item.Item:setPos(0, -11, 0)
+							models.models.shield_item.Item:setRot(80, -5, -30)
+						else
+							models.models.shield_item.Item:setPos(0, -12, -2)
+							models.models.shield_item.Item:setRot(55, -20, -25)
+						end
+					else
 						local leftHanded = player:isLeftHanded()
-						if player:getActiveItemTime() > 0 and ((player:getActiveHand() == "MAIN_HAND" and not leftHanded) or (player:getActiveHand() == "OFF_HAND" and leftHanded)) then
+						if
+							player:getActiveItemTime() > 0
+							and (
+								(player:getActiveHand() == "MAIN_HAND" and not leftHanded)
+								or (player:getActiveHand() == "OFF_HAND" and leftHanded)
+							)
+						then
 							models.models.shield_item.Item:setPos(0, -13, -1)
 							models.models.shield_item.Item:setRot(40, -20, -15)
 						else
 							models.models.shield_item.Item:setPos(1, -13, 2)
 							models.models.shield_item.Item:setRot(0, -80, 0)
 						end
-                    end
+					end
 				end
 
 				return models.models.shield_item.Item
 			end
 		end)
-	end;
+	end,
 }
 
 ---パイ投げのpingメソッド

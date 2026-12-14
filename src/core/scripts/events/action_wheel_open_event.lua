@@ -2,17 +2,17 @@
 local ActionWheelOpenEvent = {
 	---コンストラクタ
 	---@return ActionWheelOpenEvent instance
-	new = function ()
+	new = function()
 		---@type ActionWheelOpenEvent
 		local instance = MiscUtils.instantiate(ActionWheelOpenEvent, AbstractEvent)
 
 		return instance
-	end;
+	end,
 
 	---初期化関数
-	init = function (self)
+	init = function(self)
 		EventManager.events["ON_ACTION_WHEEL_OPEN"] = self:new()
-	end;
+	end,
 }
 
 return ActionWheelOpenEvent

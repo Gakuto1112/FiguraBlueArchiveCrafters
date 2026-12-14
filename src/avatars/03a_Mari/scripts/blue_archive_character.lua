@@ -63,122 +63,128 @@
 ---@type Character03a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "03a_Mari";
+		avatarName = "03a_Mari",
 
 		birth = {
-			month = 9;
-			day = 12;
-		};
-	};
+			month = 9,
+			day = 12,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			NARROW1 = vectors.vec2(5, 0);
-			NARROW2 = vectors.vec2(7, 0);
-			CLOSED2 = vectors.vec2(8, 0);
-			INVERTED = vectors.vec2(9, 0);
-			TEAR = vectors.vec2(11, 0);
-			UNEQUAL = vectors.vec2(12, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			NARROW1 = vectors.vec2(5, 0),
+			NARROW2 = vectors.vec2(7, 0),
+			CLOSED2 = vectors.vec2(8, 0),
+			INVERTED = vectors.vec2(9, 0),
+			TEAR = vectors.vec2(11, 0),
+			UNEQUAL = vectors.vec2(12, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			NARROW1 = vectors.vec2(5, 0);
-			NARROW2 = vectors.vec2(6, 0);
-			CLOSED2 = vectors.vec2(7, 0);
-			INVERTED = vectors.vec2(9, 0);
-			TEAR = vectors.vec2(10, 0);
-			UNEQUAL = vectors.vec2(11, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			NARROW1 = vectors.vec2(5, 0),
+			NARROW2 = vectors.vec2(6, 0),
+			CLOSED2 = vectors.vec2(7, 0),
+			INVERTED = vectors.vec2(9, 0),
+			TEAR = vectors.vec2(10, 0),
+			UNEQUAL = vectors.vec2(11, 0),
+		},
 
 		mouth = {
-			CLOSED = vectors.vec2(1, 0);
-			SMILE = vectors.vec2(2, 0);
-			OPENED = vectors.vec2(3, 0);
-			ANXIOUS = vectors.vec2(4, 0);
-			TRIANGLE = vectors.vec2(5, 0);
-			TRIANGLE2 = vectors.vec2(6, 0);
-			TIRED = vectors.vec2(7, 0);
-			OPENED2 = vectors.vec2(8, 0);
-			SMALL = vectors.vec2(9, 0);
-			TRIANGLE3 = vectors.vec2(0, 0);
-		};
-	};
+			CLOSED = vectors.vec2(1, 0),
+			SMILE = vectors.vec2(2, 0),
+			OPENED = vectors.vec2(3, 0),
+			ANXIOUS = vectors.vec2(4, 0),
+			TRIANGLE = vectors.vec2(5, 0),
+			TRIANGLE2 = vectors.vec2(6, 0),
+			TIRED = vectors.vec2(7, 0),
+			OPENED2 = vectors.vec2(8, 0),
+			SMALL = vectors.vec2(9, 0),
+			TRIANGLE3 = vectors.vec2(0, 0),
+		},
+	},
 
-	arms = {
-
-	};
+	arms = {},
 
 	skirt = {
-		skirtModels = {ModelAlias.alias.avatar.body.Robe};
-	};
+		skirtModels = { ModelAlias.alias.avatar.body.Robe },
+	},
 
 	gun = {
-		scale = 0.75;
+		scale = 0.75,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(-0.5, 0, -5);
-					left = vectors.vec3(1, 0, -5);
-				};
+					right = vectors.vec3(-0.5, 0, -5),
+					left = vectors.vec3(1, 0, -5),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(0, -0.5, -5);
-					left = vectors.vec3(0, -0.5, -5);
-				};
-			};
+					right = vectors.vec3(0, -0.5, -5),
+					left = vectors.vec3(0, -0.5, -5),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.iron_golem.hurt";
-			pitch = 2;
-		};
-	};
+			name = "minecraft:entity.iron_golem.hurt",
+			pitch = 2,
+		},
+	},
 
-	placementObjects = {
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "SPECIAL";
+			formationType = "SPECIAL",
 
-			models = {};
+			models = {},
 
-			animations = {"main"};
+			animations = { "main" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 150, -3);
-					pos = vectors.vec3(25, 25, -21);
-				};
+					rot = vectors.vec3(0, 150, -3),
+					pos = vectors.vec3(25, 25, -21),
+				},
 
 				fin = {
-					rot = vectors.vec3(0, 180, 0);
-					pos = vectors.vec3(0, 23, -36);
-				};
-			};
+					rot = vectors.vec3(0, 180, 0),
+					pos = vectors.vec3(0, 23, -36),
+				},
+			},
 
 			callbacks = {
-				onAnimationTick = function (_, tick)
+				onAnimationTick = function(_, tick)
 					if tick == 0 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "CLOSED", 14, true)
 					elseif tick == 5 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root.ExSkillParticleAnchor1)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root.ExSkillParticleAnchor1)
 						local bodyYaw = player:getBodyYaw()
 						for _ = 1, 30 do
-							particles:newParticle("minecraft:cherry_leaves", anchorPos:copy():add(math.random() - 0.5, math.random() * 2 - 1, math.random() - 0.5)):setColor(0.2, 1, 0.2):setVelocity(vectors.rotateAroundAxis(-bodyYaw, 0.1, 0, 0, 0, 1, 0))
+							particles
+								:newParticle(
+									"minecraft:cherry_leaves",
+									anchorPos
+										:copy()
+										:add(math.random() - 0.5, math.random() * 2 - 1, math.random() - 0.5)
+								)
+								:setColor(0.2, 1, 0.2)
+								:setVelocity(vectors.rotateAroundAxis(-bodyYaw, 0.1, 0, 0, 0, 1, 0))
 						end
 					elseif tick == 14 then
 						FaceParts:setEmotion("NARROW1", "NARROW1", "CLOSED", 2, true)
@@ -189,52 +195,87 @@ local BlueArchiveCharacter = {
 					elseif tick == 59 then
 						local playerPos = player:getPos()
 						for _ = 1, 100 do
-							particles:newParticle("minecraft:dust 1 1 1 1", playerPos:copy():add(math.random() * 4 - 2, 0, math.random() * 4 - 2)):setColor(1, 1, 1):setLifetime(100)
+							particles
+								:newParticle(
+									"minecraft:dust 1 1 1 1",
+									playerPos:copy():add(math.random() * 4 - 2, 0, math.random() * 4 - 2)
+								)
+								:setColor(1, 1, 1)
+								:setLifetime(100)
 						end
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root.ExSkillParticleAnchor3)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.root.ExSkillParticleAnchor3)
 						local bodyYaw = player:getBodyYaw()
 						for _ = 1, 50 do
-							particles:newParticle("minecraft:dust 1 1 1 1", anchorPos:copy():add(vectors.rotateAroundAxis(-bodyYaw, vectors.rotateAroundAxis(math.random() * 360, 0, 1.25, 0, 0, 0, 1), 0, 1, 0))):setColor(1, 1, 1):setVelocity(vectors.rotateAroundAxis(-bodyYaw, 0, 0, math.random() * 0.1 + 0.05, 0, 1, 0)):setLifetime(40)
+							particles
+								:newParticle(
+									"minecraft:dust 1 1 1 1",
+									anchorPos:copy():add(
+										vectors.rotateAroundAxis(
+											-bodyYaw,
+											vectors.rotateAroundAxis(math.random() * 360, 0, 1.25, 0, 0, 0, 1),
+											0,
+											1,
+											0
+										)
+									)
+								)
+								:setColor(1, 1, 1)
+								:setVelocity(
+									vectors.rotateAroundAxis(-bodyYaw, 0, 0, math.random() * 0.1 + 0.05, 0, 1, 0)
+								)
+								:setLifetime(40)
 						end
 						sounds:playSound("minecraft:block.beacon.activate", playerPos, 1, 1.5)
 					end
 					if tick >= 24 then
-						local anchorPos = ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.rightArmBottom.ExSkillParticleAnchor2)
+						local anchorPos =
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.rightArmBottom.ExSkillParticleAnchor2)
 						for _ = 1, 2 do
-							particles:newParticle("minecraft:wax_off", anchorPos:copy():add(math.random() * 0.4 - 0.2, 0, math.random() * 0.4 - 0.2)):setScale(0.15):setVelocity(0, math.random() * 0.025, 0):setColor(1, 1, 0.875)
+							particles
+								:newParticle(
+									"minecraft:wax_off",
+									anchorPos:copy():add(math.random() * 0.4 - 0.2, 0, math.random() * 0.4 - 0.2)
+								)
+								:setScale(0.15)
+								:setVelocity(0, math.random() * 0.025, 0)
+								:setColor(1, 1, 0.875)
 						end
 					end
 					if tick % 3 == 0 and tick <= 50 then
 						sounds:playSound("minecraft:entity.parrot.ambient", player:getPos(), (50 - tick) / 50, 1.5)
 					end
-				end
-			};
-		};
-	};
+				end,
+			},
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = true;
+		isAltCostumeEnabled = true,
 
 		callbacks = {
-			onAltChange = function (_, isAlt)
-				for _, modelPart in ipairs({ModelAlias.alias.avatar.head.Veil, ModelAlias.alias.avatar.body.VeilBody}) do
+			onAltChange = function(_, isAlt)
+				for _, modelPart in ipairs({ ModelAlias.alias.avatar.head.Veil, ModelAlias.alias.avatar.body.VeilBody }) do
 					modelPart:setVisible(not isAlt)
 				end
 				ModelAlias.alias.avatar.head.Ears:setVisible(isAlt)
-			end;
+			end,
 
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "CHEST_PLATE" then
 					ModelAlias.alias.avatar.body.FrontHair:setPos(0, 0, isVisible and -1 or 0)
 					ModelAlias.alias.avatar.body.VeilBody:setPos(0, 0, isVisible and 1 or 0)
 				elseif parts == "LEGGINGS" then
-					for _, modelPart in ipairs({models.models.main.Avatar.UpperBody.Body.Robe, models.models.main.Avatar.UpperBody.Body.BackRibbon}) do
+					for _, modelPart in ipairs({
+						models.models.main.Avatar.UpperBody.Body.Robe,
+						models.models.main.Avatar.UpperBody.Body.BackRibbon,
+					}) do
 						modelPart:setVisible(not isVisible)
 					end
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	bubble = {
 		callbacks = {
@@ -252,198 +293,206 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("TEAR", "TEAR", "TIRED", duration, true)
 					end
 				end
-			end;
+			end,
 
 			onStop = function(_, _, forcedStop)
 				if forcedStop then
 					FaceParts:resetEmotion()
 				end
-			end;
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "SMILE";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "SMILE",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.body.Robe:setPos(0, 1, 0)
 				ModelAlias.alias.head_block_avatar.body.Robe:setScale(1.85, 0.45, 2)
 				ModelAlias.alias.head_block_avatar.body.BackRibbon:setPos(0, 1, 0)
 				ModelAlias.alias.head_block_avatar.body.BackRibbon.BackRibbonBottom:setRot(-57.5, 0, 0)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function (_, isAltCostume)
+			onPhase1 = function(_, isAltCostume)
 				if isAltCostume then
-					for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.Ears.RightEarPivot, ModelAlias.alias.dummy_avatar.head.Ears.LeftEarPivot}) do
+					for _, modelPart in ipairs({
+						ModelAlias.alias.dummy_avatar.head.Ears.RightEarPivot,
+						ModelAlias.alias.dummy_avatar.head.Ears.LeftEarPivot,
+					}) do
 						modelPart:setRot(-30, 0, 0)
 					end
 				else
-					for _, modelPart in ipairs({ModelAlias.alias.dummy_avatar.head.Veil.VeilEar.RightVeilEarPivot, ModelAlias.alias.dummy_avatar.head.Veil.VeilEar.LeftVeilEarPivot}) do
+					for _, modelPart in ipairs({
+						ModelAlias.alias.dummy_avatar.head.Veil.VeilEar.RightVeilEarPivot,
+						ModelAlias.alias.dummy_avatar.head.Veil.VeilEar.LeftVeilEarPivot,
+					}) do
 						modelPart:setRot(-30, 0, 0)
 					end
 				end
 				ModelAlias.alias.dummy_avatar.lowerBody:setVisible(false)
 				ModelAlias.alias.dummy_avatar.body.Robe:setRot()
 				ModelAlias.alias.dummy_avatar.body.Robe:setScale(1.85, 0.35, 2)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.lowerBody:setVisible(true)
 				ModelAlias.alias.dummy_avatar.body.Robe:setRot(30, 0, 0)
 				ModelAlias.alias.dummy_avatar.body.Robe:setScale(1.2, 1, 1)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = false;
-	};
+		isVehicleReplacementEnabled = false,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.body.VeilBody};
+				models = { ModelAlias.alias.avatar.body.VeilBody },
 
 				x = {
 					vertical = {
-						min = -80;
-						neutral = 0;
-						max = 0;
+						min = -80,
+						neutral = 0,
+						max = 0,
 
 						bodyX = {
-							multiplayer = -160;
-							min = -80;
-							max = 0;
-						};
+							multiplayer = -160,
+							min = -80,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 160;
-							min = -80;
-							max = 0;
-						};
+							multiplayer = 160,
+							min = -80,
+							max = 0,
+						},
 
 						bodyRot = {
-							multiplayer = 0.1;
-							min = -80;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = 0.1,
+							min = -80,
+							max = 0,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.FrontHair};
+				models = { ModelAlias.alias.avatar.body.FrontHair },
 
 				x = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 80;
-						sneakOffset = 30;
+						min = 0,
+						neutral = 0,
+						max = 80,
+						sneakOffset = 30,
 
 						bodyX = {
-							multiplayer = -80;
-							min = 0;
-							max = 80;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
 
 						bodyY = {
-							multiplayer = -80;
-							min = 0;
-							max = 80;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
 
 						bodyRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 80;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 80,
+						},
+					},
 
 					horizontal = {
-						min = 0;
-						neutral = 80;
-						max = 80;
+						min = 0,
+						neutral = 80,
+						max = 80,
 
 						bodyX = {
-							multiplayer = -160;
-							min = 0;
-							max = 80;
-						};
-					};
-				};
-			};
+							multiplayer = -160,
+							min = 0,
+							max = 80,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.body.BackRibbon.BackRibbonBottom};
+				models = { ModelAlias.alias.avatar.body.BackRibbon.BackRibbonBottom },
 
 				x = {
 					vertical = {
-						min = -150;
-						neutral = 0;
-						max = 0;
+						min = -150,
+						neutral = 0,
+						max = 0,
 
 						bodyX = {
-							multiplayer = -80;
-							min = -65;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -65,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 160;
-							min = -150;
-							max = 0;
-						};
+							multiplayer = 160,
+							min = -150,
+							max = 0,
+						},
 
 						bodyRot = {
-							multiplayer = 0.1;
-							min = -65;
-							max = 0;
-						};
-					};
-				};
-			};
-		};
-	};
+							multiplayer = 0.1,
+							min = -65,
+							max = 0,
+						},
+					},
+				},
+			},
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function ()
+	init = function()
 		ModelAlias.alias.avatar.head.Ears:setVisible(false)
 
 		---前ティックに脚とスカートの調整をしたかどうか
 		---@type boolean
-		local shouldAdjustLegsPrev = false;
+		local shouldAdjustLegsPrev = false
 
 		---前ティックは脚を隠すべきだったかどうか
 		---@type boolean
-		local shouldHideLegsPrev = false;
+		local shouldHideLegsPrev = false
 
-		events.TICK:register(function ()
+		events.TICK:register(function()
 			if not client:isPaused() then
 				local robeVisible = ModelAlias.alias.avatar.body.Robe:getVisible()
 				local shouldHideLegs = robeVisible and player:getVehicle() ~= nil
 				if shouldHideLegs and not shouldHideLegsPrev then
 					ModelAlias.alias.avatar.legs:setVisible(false)
 					ModelAlias.alias.avatar.body.Robe:setScale(1.85, 0.35, 2)
-					for _, modelPart in ipairs({ModelAlias.alias.avatar.body.Robe, ModelAlias.alias.avatar.body.Robe.Robe2, ModelAlias.alias.avatar.body.Robe.Robe2.Robe3}) do
+					for _, modelPart in ipairs({
+						ModelAlias.alias.avatar.body.Robe,
+						ModelAlias.alias.avatar.body.Robe.Robe2,
+						ModelAlias.alias.avatar.body.Robe.Robe2.Robe3,
+					}) do
 						modelPart:setScale()
 					end
 				elseif not shouldHideLegs and shouldHideLegsPrev then
@@ -453,10 +502,14 @@ local BlueArchiveCharacter = {
 
 				local shouldAdjustLegs = robeVisible and not shouldHideLegs
 				if shouldAdjustLegs and not shouldAdjustLegsPrev then
-					events.RENDER:register(function ()
+					events.RENDER:register(function()
 						local rightLegRotX = vanilla_model.RIGHT_LEG:getOriginRot().x
 						ModelAlias.alias.avatar.legs.RightLeg:setRot(rightLegRotX * -0.55, 0, 0)
-						ModelAlias.alias.avatar.legs.LeftLeg:setRot(vanilla_model.LEFT_LEG:getOriginRot().x * -0.55, 0, 0)
+						ModelAlias.alias.avatar.legs.LeftLeg:setRot(
+							vanilla_model.LEFT_LEG:getOriginRot().x * -0.55,
+							0,
+							0
+						)
 						local rightLegRotAbs = math.abs(rightLegRotX)
 						ModelAlias.alias.avatar.body.Robe:setScale(1, 1, rightLegRotAbs * 0.0025 + 1)
 						local robeScale2 = vectors.vec3(rightLegRotAbs * -0.000625 + 1, 1, rightLegRotAbs * 0.00125 + 1)
@@ -465,11 +518,15 @@ local BlueArchiveCharacter = {
 					end, "costume_default_render")
 				elseif not shouldAdjustLegs and shouldAdjustLegsPrev then
 					events.RENDER:remove("costume_default_render")
-					for _, modelPart in ipairs({ModelAlias.alias.avatar.rightLeg, ModelAlias.alias.avatar.leftLeg}) do
+					for _, modelPart in ipairs({ ModelAlias.alias.avatar.rightLeg, ModelAlias.alias.avatar.leftLeg }) do
 						modelPart:setRot()
 					end
 					if not shouldHideLegs then
-						for _, modelPart in ipairs({ModelAlias.alias.avatar.body.Robe, ModelAlias.alias.avatar.body.Robe.Robe2, ModelAlias.alias.avatar.body.Robe.Robe2.Robe3}) do
+						for _, modelPart in ipairs({
+							ModelAlias.alias.avatar.body.Robe,
+							ModelAlias.alias.avatar.body.Robe.Robe2,
+							ModelAlias.alias.avatar.body.Robe.Robe2.Robe3,
+						}) do
 							modelPart:setScale()
 						end
 					end
@@ -479,7 +536,7 @@ local BlueArchiveCharacter = {
 				shouldAdjustLegsPrev = shouldAdjustLegs
 			end
 		end)
-	end;
+	end,
 }
 
 return BlueArchiveCharacter

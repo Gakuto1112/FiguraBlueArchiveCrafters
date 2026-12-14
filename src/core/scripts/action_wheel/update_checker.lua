@@ -20,81 +20,103 @@
 ---@field package responseHandler Future.HttpResponse|nil httpレスポンスのハンドラ
 ---@field package textAnimationCount integer 新しいバージョン表示のテキストのアニメーションのカウンター
 local UpdateChecker = {
-	AVATAR_VERSION = "v3.5.0";
-	UPDATE_CHECK_ENDPOINT_URI = "https://api.github.com/repos/Gakuto1112/FiguraBlueArchiveCrafters/tags";
-	RELEASE_PAGE_URL = "https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/releases/tag/";
+	AVATAR_VERSION = "v3.5.0",
+	UPDATE_CHECK_ENDPOINT_URI = "https://api.github.com/repos/Gakuto1112/FiguraBlueArchiveCrafters/tags",
+	RELEASE_PAGE_URL = "https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/releases/tag/",
 
-	latestVersion = "v0.0.0";
-	checkerStatus = "INIT";
-	lastCheckTime = 0;
-	requestStatus = 0;
-	responseHandler = nil;
-	textAnimationCount = 0;
+	latestVersion = "v0.0.0",
+	checkerStatus = "INIT",
+	lastCheckTime = 0,
+	requestStatus = 0,
+	responseHandler = nil,
+	textAnimationCount = 0,
 
-    ---初期化関数
-    ---@param self UpdateChecker
-    init = function (self)
-        if host:isHost() then
+	---初期化関数
+	---@param self UpdateChecker
+	init = function(self)
+		if host:isHost() then
 			self.latestVersion = Config:loadConfig("PUBLIC", "update_checker.latest_version", "v0.0.0")
 			self.lastCheckTime = Config:loadConfig("PUBLIC", "update_checker.last_update_check_time", 0)
 
-            models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l2"):setText(self.AVATAR_VERSION)
+			models.models.action_wheel_gui.Gui.VersionDisplay
+				:getTask("action_wheel.gui.version_display.l2")
+				:setText(self.AVATAR_VERSION)
 
-            if client:getSystemTime() >= self.lastCheckTime + 86400000 then
-                self:checkUpdate()
-            else
-                if StringUtils.isNewerVersion(self.latestVersion, self.AVATAR_VERSION) then
-                    self:showNewUpdateMessage()
-                    self.checkerStatus = "UPDATE_AVAILABLE"
-                else
-                    self.checkerStatus = "LATEST"
-                end
-            end
+			if client:getSystemTime() >= self.lastCheckTime + 86400000 then
+				self:checkUpdate()
+			else
+				if StringUtils.isNewerVersion(self.latestVersion, self.AVATAR_VERSION) then
+					self:showNewUpdateMessage()
+					self.checkerStatus = "UPDATE_AVAILABLE"
+				else
+					self.checkerStatus = "LATEST"
+				end
+			end
 
-			EventManager.events["ON_ACTION_WHEEL_OPEN"]:register(function ()
-				local textTask = models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l4")
+			EventManager.events["ON_ACTION_WHEEL_OPEN"]:register(function()
+				local textTask =
+					models.models.action_wheel_gui.Gui.VersionDisplay:getTask("action_wheel.gui.version_display.l4")
 				if self.checkerStatus == "UPDATE_AVAILABLE" then
-						events.TICK:register(function ()
+					events.TICK:register(function()
 						if math.floor(self.textAnimationCount / 20) % 2 == 0 then
-							textTask:setText("§6§n" .. Locale:getLocalizedText("action_wheel.gui.update_check.update_available"):format(self.latestVersion))
+							textTask:setText(
+								"§6§n"
+									.. Locale:getLocalizedText("action_wheel.gui.update_check.update_available")
+										:format(self.latestVersion)
+							)
 						else
-							textTask:setText("§n" .. Locale:getLocalizedText("action_wheel.gui.update_check.update_available"):format(self.latestVersion))
+							textTask:setText(
+								"§n"
+									.. Locale:getLocalizedText("action_wheel.gui.update_check.update_available")
+										:format(self.latestVersion)
+							)
 						end
 						self.textAnimationCount = self.textAnimationCount + 1
 					end, "update_check_text_animation_tick")
 				elseif self.checkerStatus == "ERROR_REQUEST_FAILED" then
-					textTask:setText(Locale:getLocalizedText("action_wheel.gui.update_check.error_request_failed"):format(tostring(self.requestStatus)))
+					textTask:setText(
+						Locale:getLocalizedText("action_wheel.gui.update_check.error_request_failed")
+							:format(tostring(self.requestStatus))
+					)
 				else
-					textTask:setText(Locale:getLocalizedText("action_wheel.gui.update_check." .. StringUtils.lower(self.checkerStatus)))
+					textTask:setText(
+						Locale:getLocalizedText(
+							"action_wheel.gui.update_check." .. StringUtils.lower(self.checkerStatus)
+						)
+					)
 				end
 			end)
 
-			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function ()
+			EventManager.events["ON_ACTION_WHEEL_CLOSE"]:register(function()
 				events.TICK:remove("update_check_text_animation_tick")
 				self.textAnimationCount = 0
 			end)
-        end
-    end;
+		end
+	end,
 
-    ---新FBACバージョンのお知らせを表示する。
-    ---@param self UpdateChecker
-    showNewUpdateMessage = function (self)
-        print(Locale:getLocalizedText("action_wheel.gui.update_check.update_available"):format(tostring(self.latestVersion)))
-        sounds:playSound("minecraft:entity.experience_orb.pickup", player:getPos(), 1, 1)
-    end;
+	---新FBACバージョンのお知らせを表示する。
+	---@param self UpdateChecker
+	showNewUpdateMessage = function(self)
+		print(
+			Locale:getLocalizedText("action_wheel.gui.update_check.update_available")
+				:format(tostring(self.latestVersion))
+		)
+		sounds:playSound("minecraft:entity.experience_orb.pickup", player:getPos(), 1, 1)
+	end,
 
-    ---FBACアップデートの確認を行う。
-    ---@param self UpdateChecker
-    checkUpdate = function (self)
-        if host:isHost() and self.checkerStatus ~= "CHECKING" then
-            self.checkerStatus = "CHECKING"
-			NetUtils:fetch(self.UPDATE_CHECK_ENDPOINT_URI, function (status, data)
+	---FBACアップデートの確認を行う。
+	---@param self UpdateChecker
+	checkUpdate = function(self)
+		if host:isHost() and self.checkerStatus ~= "CHECKING" then
+			self.checkerStatus = "CHECKING"
+			NetUtils:fetch(self.UPDATE_CHECK_ENDPOINT_URI, function(status, data)
 				if status == "SUCCESS" then
 					---@cast data Buffer
 					local jsonData = NetUtils.toJson(data)
 					if type(jsonData) == "table" then
 						if jsonData[1] ~= nil and jsonData[1].name ~= nil then
-							local isNewer, isIncomparable = StringUtils.isNewerVersion(jsonData[1].name, self.AVATAR_VERSION)
+							local isNewer, isIncomparable =
+								StringUtils.isNewerVersion(jsonData[1].name, self.AVATAR_VERSION)
 							if not isIncomparable then
 								if isNewer then
 									--新しいバージョンがある
@@ -128,7 +150,7 @@ local UpdateChecker = {
 				end
 			end)
 		end
-	end;
+	end,
 }
 
 return UpdateChecker

@@ -6,10 +6,10 @@
 ---@field package color Vector3 流れ星パーティクルの色
 ---@field package lifetime number 流れ星の残り時間を測るカウンター
 local ExSkillShootingStar = {
-    ---コンストラクタ
+	---コンストラクタ
 	---@param pos Vector3 流れ星をスポーンするワールド座標
 	---@param dir Vector3 流れ星を流す方向
-	new = function (pos, dir)
+	new = function(pos, dir)
 		---@type Character23b.ExSkillShootingStar
 		local instance = MiscUtils.instantiate(Character23b_ExSkillShootingStar, SpawnObject)
 
@@ -22,18 +22,19 @@ local ExSkillShootingStar = {
 
 		instance.callbacks = {
 			---@param self Character23b.ExSkillShootingStar
-			onInit = function (self)
+			onInit = function(self)
 				local color1 = vectors.vec3(1, 0.75, 1)
 				local color2 = vectors.vec3(0.75, 1, 1)
 				self.color = color2:copy():sub(color1):scale(math.random()):add(color1)
-				self.object = particles:newParticle("minecraft:firework", self.currentPos)
+				self.object = particles
+					:newParticle("minecraft:firework", self.currentPos)
 					:setScale(25)
 					:setColor(self.color)
 					:setLifetime(self.lifetime)
-			end;
+			end,
 
 			---@param self Character23b.ExSkillShootingStar
-			onTick = function (self)
+			onTick = function(self)
 				--オブジェクトの位置を強制更新
 				self.object:setPos(self.nextPos)
 				self.currentPos = self.nextPos:copy()
@@ -42,7 +43,11 @@ local ExSkillShootingStar = {
 				self.nextPos = self.currentPos:copy():add(self.dir:copy():scale(10))
 
 				for i = 0, 3 do
-					particles:newParticle("minecraft:end_rod", self.nextPos:copy():sub(self.currentPos):scale(i / 4):add(self.currentPos))
+					particles
+						:newParticle(
+							"minecraft:end_rod",
+							self.nextPos:copy():sub(self.currentPos):scale(i / 4):add(self.currentPos)
+						)
 						:setScale(10)
 						:setColor(self.color)
 						:setLifetime(16)
@@ -53,16 +58,16 @@ local ExSkillShootingStar = {
 					self.shouldDeinit = true
 				end
 				self.lifetime = self.lifetime - 1
-			end;
+			end,
 
 			---@param self Character23b.ExSkillShootingStar
-			onRender = function (self, delta)
+			onRender = function(self, delta)
 				self.object:setPos(self.nextPos:copy():sub(self.currentPos):scale(delta):add(self.currentPos))
-			end;
+			end,
 		}
 
 		return instance
-	end;
+	end,
 }
 
 return ExSkillShootingStar

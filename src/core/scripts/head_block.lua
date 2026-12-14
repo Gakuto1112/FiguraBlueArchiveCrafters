@@ -1,35 +1,38 @@
 ---@class (exact) HeadBlock 頭ブロックのモデルを制御するクラス
 ---@field package forceGenerateCount integer 強制的に頭ブロックを生成するまでのカウンター。これが発火するのはアバタープレイヤーがオフラインの時のみ。
 local HeadBlock = {
-	forceGenerateCount = 2;
+	forceGenerateCount = 2,
 
-    ---初期化関数
-    ---@param self HeadBlock
-    init = function (self)
+	---初期化関数
+	---@param self HeadBlock
+	init = function(self)
 		---@diagnostic disable-next-line: discard-returns
 		models:newPart("script_head_block")
 
-		events.ENTITY_INIT:register(function ()
+		events.ENTITY_INIT:register(function()
 			self.forceGenerateCount = 0
 			events.WORLD_TICK:remove("head_block_world_tick")
 		end)
 
-        events.WORLD_TICK:register(function ()
-            self.forceGenerateCount = self.forceGenerateCount - 1
-            if self.forceGenerateCount == 0 then
-                self:generateHeadBlockModel(false)
-                events.WORLD_TICK:remove("head_block_world_tick")
-            end
-        end, "head_block_world_tick")
-    end;
+		events.WORLD_TICK:register(function()
+			self.forceGenerateCount = self.forceGenerateCount - 1
+			if self.forceGenerateCount == 0 then
+				self:generateHeadBlockModel(false)
+				events.WORLD_TICK:remove("head_block_world_tick")
+			end
+		end, "head_block_world_tick")
+	end,
 
 	---頭ブロックのモデルを作成する。
 	---@param self HeadBlock
 	---@param isAlt boolean バリエーションコスチュームを設定中かどうか
-	generateHeadBlockModel = function (self, isAlt)
+	generateHeadBlockModel = function(self, isAlt)
 		self.deleteHeadBlockModel()
 
-		if BlueArchiveCharacter.headBlock.callbacks ~= nil and BlueArchiveCharacter.headBlock.callbacks.onBeforeModelCopy ~= nil then
+		if
+			BlueArchiveCharacter.headBlock.callbacks ~= nil
+			and BlueArchiveCharacter.headBlock.callbacks.onBeforeModelCopy ~= nil
+		then
 			BlueArchiveCharacter.headBlock.callbacks.onBeforeModelCopy(BlueArchiveCharacter, isAlt)
 		end
 
@@ -58,16 +61,25 @@ local HeadBlock = {
 		ModelAlias.alias.head_block_avatar.rightLeg:setRot(90, -10, 0)
 		ModelAlias.alias.head_block_avatar.leftLeg:setRot(90, 10, 0)
 
-		ModelAlias.alias.head_block_avatar.rightEye:setUVPixels(BlueArchiveCharacter.faceParts.rightEye[BlueArchiveCharacter.headBlock.emotion.rightEye]:copy():scale(6))
-		ModelAlias.alias.head_block_avatar.leftEye:setUVPixels(BlueArchiveCharacter.faceParts.leftEye[BlueArchiveCharacter.headBlock.emotion.leftEye]:copy():scale(6))
-		ModelAlias.alias.head_block_avatar.mouth:setUVPixels(BlueArchiveCharacter.faceParts.mouth[BlueArchiveCharacter.headBlock.emotion.mouth]:copy():mul(16, 8))
+		ModelAlias.alias.head_block_avatar.rightEye:setUVPixels(
+			BlueArchiveCharacter.faceParts.rightEye[BlueArchiveCharacter.headBlock.emotion.rightEye]:copy():scale(6)
+		)
+		ModelAlias.alias.head_block_avatar.leftEye:setUVPixels(
+			BlueArchiveCharacter.faceParts.leftEye[BlueArchiveCharacter.headBlock.emotion.leftEye]:copy():scale(6)
+		)
+		ModelAlias.alias.head_block_avatar.mouth:setUVPixels(
+			BlueArchiveCharacter.faceParts.mouth[BlueArchiveCharacter.headBlock.emotion.mouth]:copy():mul(16, 8)
+		)
 
-		if BlueArchiveCharacter.headBlock.callbacks ~= nil and BlueArchiveCharacter.headBlock.callbacks.onAfterModelCopy ~= nil then
+		if
+			BlueArchiveCharacter.headBlock.callbacks ~= nil
+			and BlueArchiveCharacter.headBlock.callbacks.onAfterModelCopy ~= nil
+		then
 			BlueArchiveCharacter.headBlock.callbacks.onAfterModelCopy(BlueArchiveCharacter, isAlt)
 		end
 
 		if events.SKULL_RENDER:getRegisteredCount("skull_render") == 0 then
-			events.SKULL_RENDER:register(function (_, _, _, _, context)
+			events.SKULL_RENDER:register(function(_, _, _, _, context)
 				if context == "FIRST_PERSON_RIGHT_HAND" then
 					ModelAlias.alias.head_block_avatar.root:setPos(0, 2, 0)
 					ModelAlias.alias.head_block_avatar.root:setRot(0, -40, 0)
@@ -90,16 +102,16 @@ local HeadBlock = {
 				end
 			end, "skull_render")
 		end
-	end;
+	end,
 
 	---頭ブロックを削除する。
-	deleteHeadBlockModel = function ()
+	deleteHeadBlockModel = function()
 		if models.script_head_block.Skull ~= nil then
 			local skull = models.script_head_block.Skull
 			models.script_head_block:removeChild(skull)
 			skull:remove()
 		end
-	end;
+	end,
 }
 
 return HeadBlock

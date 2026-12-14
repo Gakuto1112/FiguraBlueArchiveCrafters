@@ -68,65 +68,74 @@
 ---@type Character10a
 local BlueArchiveCharacter = {
 	basic = {
-		avatarName = "10a_Iroha";
+		avatarName = "10a_Iroha",
 
 		birth = {
-			month = 11;
-			day = 16;
-		};
-	};
+			month = 11,
+			day = 16,
+		},
+	},
 
 	faceParts = {
 		rightEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(2, 0); --必須
-			TIRED = vectors.vec2(3, 0); --必須
-			CLOSED = vectors.vec2(4, 0); --必須
-			CENTER = vectors.vec2(6, 0);
-			CLOSED2 = vectors.vec2(7, 0);
-			ANGRY = vectors.vec2(9, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			CENTER = vectors.vec2(6, 0),
+			CLOSED2 = vectors.vec2(7, 0),
+			ANGRY = vectors.vec2(9, 0),
+		},
 
 		leftEye = {
-			NORMAL = vectors.vec2(0, 0); --必須
-			SURPRISED = vectors.vec2(1, 0); --必須
-			TIRED = vectors.vec2(2, 0); --必須
-			CLOSED = vectors.vec2(3, 0); --必須
-			INVERTED = vectors.vec2(4, 0);
-			CLOSED2 = vectors.vec2(6, 0);
-			CENTER = vectors.vec2(7, 0);
-			ANGRY_INVERTED = vectors.vec2(9, 0);
-			ANGRY = vectors.vec2(10, 0);
-		};
+			NORMAL = vectors.vec2(0, 0), --必須
+			SURPRISED = vectors.vec2(1, 0), --必須
+			TIRED = vectors.vec2(2, 0), --必須
+			CLOSED = vectors.vec2(3, 0), --必須
+			INVERTED = vectors.vec2(4, 0),
+			CLOSED2 = vectors.vec2(6, 0),
+			CENTER = vectors.vec2(7, 0),
+			ANGRY_INVERTED = vectors.vec2(9, 0),
+			ANGRY = vectors.vec2(10, 0),
+		},
 
 		mouth = {
-			CLOSED = vectors.vec2(0, 0);
-			SMALL = vectors.vec2(1, 0);
-			SIGH = vectors.vec2(2, 0);
-			ANXIOUS = vectors.vec2(3, 0);
-			SMILE = vectors.vec2(4, 0);
-		};
-	};
+			CLOSED = vectors.vec2(0, 0),
+			SMALL = vectors.vec2(1, 0),
+			SIGH = vectors.vec2(2, 0),
+			ANXIOUS = vectors.vec2(3, 0),
+			SMILE = vectors.vec2(4, 0),
+		},
+	},
 
 	arms = {
 		callbacks = {
-			onArmStateChanged = function (self, right, left)
+			onArmStateChanged = function(self, right, left)
 				if self.costume.isRidingTank then
 					if self.costume.tankTick <= 35 then
-						return {right = "DEFAULT", left = "DEFAULT"}
+						return { right = "DEFAULT", left = "DEFAULT" }
 					else
-						return {right = right == "GUN_MAIN_HAND" and "TANK_GUN_MAIN_HAND" or (right == "GUN_OFF_HAND" and "TANK_GUN_OFF_HAND" or right), left = left == "GUN_MAIN_HAND" and "TANK_GUN_MAIN_HAND" or (left == "GUN_OFF_HAND" and "TANK_GUN_OFFHAND" or left)}
+						return {
+							right = right == "GUN_MAIN_HAND" and "TANK_GUN_MAIN_HAND"
+								or (right == "GUN_OFF_HAND" and "TANK_GUN_OFF_HAND" or right),
+							left = left == "GUN_MAIN_HAND" and "TANK_GUN_MAIN_HAND"
+								or (left == "GUN_OFF_HAND" and "TANK_GUN_OFFHAND" or left),
+						}
 					end
 				end
-			end;
+			end,
 
-			onAdditionalRightArmProcess = function (self, state)
+			onAdditionalRightArmProcess = function(self, state)
 				if state == "TANK_GUN_MAIN_HAND" then
 					--虎丸搭乗中の武器の構え
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						if Arms.armState.right == "TANK_GUN_MAIN_HAND" then
 							Arms:processArmSwingCount()
-							if player:isSwingingArm() and not player:isLeftHanded() and self.costume.shootTick == -1 then
+							if
+								player:isSwingingArm()
+								and not player:isLeftHanded()
+								and self.costume.shootTick == -1
+							then
 								ModelAlias.alias.avatar.rightArm:setParentType("RightArm")
 							else
 								ModelAlias.alias.avatar.rightArm:setParentType("Body")
@@ -136,32 +145,57 @@ local BlueArchiveCharacter = {
 							end
 						end
 					end, "right_arm_tick")
-					events.RENDER:register(function (delta)
+					events.RENDER:register(function(delta)
 						local headRot = vanilla_model.HEAD:getOriginRot()
-						ModelAlias.alias.avatar.rightArm:setRot(((player:isSwingingArm() and not player:isLeftHanded()) or self.costume.shootTick >= 0) and vectors.vec3() or vectors.vec3(headRot.x + math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 90, 70, 0))
+						ModelAlias.alias.avatar.rightArm:setRot(
+							((player:isSwingingArm() and not player:isLeftHanded()) or self.costume.shootTick >= 0)
+									and vectors.vec3()
+								or vectors.vec3(
+									headRot.x + math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 90,
+									70,
+									0
+								)
+						)
 					end, "right_arm_render")
 				elseif state == "TANK_GUN_OFF_HAND" then
 					--虎丸搭乗中の武器を持っていない手
 					local isHolding = false
 					events.TICK:remove("right_arm_tick")
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local heldItem = player:getHeldItem(not player:isLeftHanded())
 						local isNewerNbt = StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.20.5")
-						isHolding = player:getActiveItem().id == "minecraft:bow" or (heldItem.id == "minecraft:crossbow" and ((isNewerNbt and #heldItem.tag["minecraft:charged_projectiles"] >= 1) or (not isNewerNbt and heldItem.tag.Charged == 1)))
-						ModelAlias.alias.avatar.rightArm:setParentType((isHolding or self.costume.shootTick >= 0) and "Body" or "RightArm")
+						isHolding = player:getActiveItem().id == "minecraft:bow"
+							or (
+								heldItem.id == "minecraft:crossbow"
+								and (
+									(isNewerNbt and #heldItem.tag["minecraft:charged_projectiles"] >= 1)
+									or (not isNewerNbt and heldItem.tag.Charged == 1)
+								)
+							)
+						ModelAlias.alias.avatar.rightArm:setParentType(
+							(isHolding or self.costume.shootTick >= 0) and "Body" or "RightArm"
+						)
 					end, "right_arm_tick")
 					events.RENDER:remove("right_arm_render")
-					events.RENDER:register(function (delta)
-						ModelAlias.alias.avatar.rightArm:setRot(isHolding and vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 35, 0, 0) or vectors.vec3())
+					events.RENDER:register(function(delta)
+						ModelAlias.alias.avatar.rightArm:setRot(
+							isHolding
+									and vectors.vec3(
+										math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 35,
+										0,
+										0
+									)
+								or vectors.vec3()
+						)
 					end, "right_arm_render")
 				end
-			end;
+			end,
 
-			onAdditionalLeftArmProcess = function (self, state)
+			onAdditionalLeftArmProcess = function(self, state)
 				if state == "TANK_GUN_MAIN_HAND" then
 					--虎丸搭乗中の武器の構え
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						if Arms.armState.left == "TANK_GUN_MAIN_HAND" then
 							Arms:processArmSwingCount()
 							if player:isSwingingArm() and player:isLeftHanded() and self.costume.shootTick == -1 then
@@ -174,91 +208,118 @@ local BlueArchiveCharacter = {
 							end
 						end
 					end, "left_arm_tick")
-					events.RENDER:register(function (delta)
+					events.RENDER:register(function(delta)
 						local headRot = vanilla_model.HEAD:getOriginRot()
-						ModelAlias.alias.avatar.leftArm:setRot(((player:isSwingingArm() and player:isLeftHanded()) or self.costume.shootTick >= 0) and vectors.vec3() or vectors.vec3(headRot.x + math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 90, 90, 0))
+						ModelAlias.alias.avatar.leftArm:setRot(
+							((player:isSwingingArm() and player:isLeftHanded()) or self.costume.shootTick >= 0)
+									and vectors.vec3()
+								or vectors.vec3(
+									headRot.x + math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 90,
+									90,
+									0
+								)
+						)
 					end, "left_arm_render")
 				elseif state == "TANK_GUN_OFF_HAND" then
 					--虎丸搭乗中の武器を持っていない手
 					local isHolding = false
 					events.TICK:remove("left_arm_tick")
-					events.TICK:register(function ()
+					events.TICK:register(function()
 						Arms:processArmSwingCount()
 						local heldItem = player:getHeldItem(player:isLeftHanded())
 						local isNewerNbt = StringUtils.isNewerOrEqualVersion(client:getVersion(), "1.20.5")
-						isHolding = player:getActiveItem().id == "minecraft:bow" or (heldItem.id == "minecraft:crossbow" and ((isNewerNbt and #heldItem.tag["minecraft:charged_projectiles"] >= 1) or (not isNewerNbt and heldItem.tag.Charged == 1)))
-						ModelAlias.alias.avatar.leftArm:setParentType((isHolding or self.costume.shootTick >= 0) and "Body" or "LeftArm")
+						isHolding = player:getActiveItem().id == "minecraft:bow"
+							or (
+								heldItem.id == "minecraft:crossbow"
+								and (
+									(isNewerNbt and #heldItem.tag["minecraft:charged_projectiles"] >= 1)
+									or (not isNewerNbt and heldItem.tag.Charged == 1)
+								)
+							)
+						ModelAlias.alias.avatar.leftArm:setParentType(
+							(isHolding or self.costume.shootTick >= 0) and "Body" or "LeftArm"
+						)
 					end, "left_arm_tick")
 					events.RENDER:remove("left_arm_render")
-					events.RENDER:register(function (delta)
-						ModelAlias.alias.avatar.leftArm:setRot(isHolding and vectors.vec3(math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 35, 0, 0) or vectors.vec3())
+					events.RENDER:register(function(delta)
+						ModelAlias.alias.avatar.leftArm:setRot(
+							isHolding
+									and vectors.vec3(
+										math.sin((Arms.swingCount + delta) / 100 * math.pi * 2) * 2.5 + 35,
+										0,
+										0
+									)
+								or vectors.vec3()
+						)
 					end, "left_arm_render")
 				end
-			end
-		};
-	};
+			end,
+		},
+	},
 
 	skirt = {
-		skirtModels = {};
-	};
+		skirtModels = {},
+	},
 
 	gun = {
-		scale = 0.4;
+		scale = 0.4,
 
 		gunPosition = {
 			hold = {
 				firstPersonPos = {
-					right = vectors.vec3(-0.5, -3.75, -3);
-					left = vectors.vec3(0.5, -3.75, -3);
-				};
+					right = vectors.vec3(-0.5, -3.75, -3),
+					left = vectors.vec3(0.5, -3.75, -3),
+				},
 
 				thirdPersonPos = {
-					right = vectors.vec3(0, -3.75, -3);
-					left = vectors.vec3(0, -3.75, -3);
-				};
-			};
+					right = vectors.vec3(0, -3.75, -3),
+					left = vectors.vec3(0, -3.75, -3),
+				},
+			},
 
 			put = {
-				type = "HIDDEN";
-			};
-		};
+				type = "HIDDEN",
+			},
+		},
 
 		sound = {
-			name = "minecraft:entity.iron_golem.hurt";
-			pitch = 2;
-		};
-	};
+			name = "minecraft:entity.iron_golem.hurt",
+			pitch = 2,
+		},
+	},
 
-	placementObjects = {
-
-	};
+	placementObjects = {},
 
 	exSkill = {
 		primary = {
-			formationType = "SPECIAL";
+			formationType = "SPECIAL",
 
-			models = {models.models.ex_skill_1.Tank, models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.ShineEffect, ModelAlias.alias.avatar.leftArmBottom.Book};
+			models = {
+				models.models.ex_skill_1.Tank,
+				models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.ShineEffect,
+				ModelAlias.alias.avatar.leftArmBottom.Book,
+			},
 
-			animations = {"main", "ex_skill_1"};
+			animations = { "main", "ex_skill_1" },
 
 			camera = {
 				start = {
-					rot = vectors.vec3(0, 155, 0);
-					pos = vectors.vec3(0, 43, -28);
-				};
+					rot = vectors.vec3(0, 155, 0),
+					pos = vectors.vec3(0, 43, -28),
+				},
 
 				fin = {
-					rot = vectors.vec3(-5, 280, 0);
-					pos = vectors.vec3(-8, 60.4, -388);
-				};
-			};
+					rot = vectors.vec3(-5, 280, 0),
+					pos = vectors.vec3(-8, 60.4, -388),
+				},
+			},
 
 			callbacks = {
-				onPreAnimation = function ()
+				onPreAnimation = function()
 					FaceParts:setEmotion("CENTER", "NORMAL", "CLOSED", 13, true)
-				end;
+				end,
 
-				onAnimationTick = function (self, tick)
+				onAnimationTick = function(self, tick)
 					if tick == 13 then
 						FaceParts:setEmotion("NORMAL", "CENTER", "SMALL", 6, true)
 						ModelAlias.alias.avatar.head.NoticeEffect:setVisible(true)
@@ -271,19 +332,43 @@ local BlueArchiveCharacter = {
 						ModelAlias.alias.avatar.head.NoticeEffect:setVisible(false)
 					elseif tick == 22 then
 						local bodyYaw = player:getBodyYaw() * -1 - 60
-						particles:newParticle("minecraft:electric_spark", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Book):add(vectors.rotateAroundAxis(bodyYaw, -0.25, 0.2, 0.1, 0, 1, 0))):setScale(0.5):setVelocity(vectors.rotateAroundAxis(bodyYaw, -0.1, 0.05, 0, 0, 1, 0)):setColor(1, 1, 0.608):setGravity(0.4)
+						particles
+							:newParticle(
+								"minecraft:electric_spark",
+								ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Book)
+									:add(vectors.rotateAroundAxis(bodyYaw, -0.25, 0.2, 0.1, 0, 1, 0))
+							)
+							:setScale(0.5)
+							:setVelocity(vectors.rotateAroundAxis(bodyYaw, -0.1, 0.05, 0, 0, 1, 0))
+							:setColor(1, 1, 0.608)
+							:setGravity(0.4)
 					elseif tick == 24 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SMALL", 10, true)
-						sounds:playSound("minecraft:block.chiseled_bookshelf.insert", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Book), 1, 1)
+						sounds:playSound(
+							"minecraft:block.chiseled_bookshelf.insert",
+							ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.leftArmBottom.Book),
+							1,
+							1
+						)
 					elseif tick == 26 then
 						local bodyYaw = player:getBodyYaw() * -1 - 60
-						particles:newParticle("minecraft:snowflake", ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth):add(vectors.rotateAroundAxis(bodyYaw, 0, 0, 0.2, 0, 1, 0))):setScale(0.5):setVelocity(vectors.rotateAroundAxis(bodyYaw, 0, -0.01, 0.05, 0, 1, 0)):setGravity(0):setLifetime(8)
+						particles
+							:newParticle(
+								"minecraft:snowflake",
+								ModelUtils.getModelWorldPos(ModelAlias.alias.avatar.mouth)
+									:add(vectors.rotateAroundAxis(bodyYaw, 0, 0, 0.2, 0, 1, 0))
+							)
+							:setScale(0.5)
+							:setVelocity(vectors.rotateAroundAxis(bodyYaw, 0, -0.01, 0.05, 0, 1, 0))
+							:setGravity(0)
+							:setLifetime(8)
 					elseif tick == 34 then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "ANXIOUS", 3, true)
 					elseif tick == 37 then
 						FaceParts:setEmotion("NORMAL", "NORMAL", "ANXIOUS", 35, true)
 					elseif tick == 40 then
-						self.exSkill.primary.engineSound = sounds:playSound("minecraft:entity.minecart.riding", player:getPos(), 0.25, 0.5)
+						self.exSkill.primary.engineSound =
+							sounds:playSound("minecraft:entity.minecart.riding", player:getPos(), 0.25, 0.5)
 					elseif tick == 62 then
 						sounds:playSound("minecraft:entity.player.levelup", player:getPos(), 1, 1.5)
 					elseif tick == 72 then
@@ -294,11 +379,17 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("CENTER", "NORMAL", "CLOSED", 16, true)
 					end
 					if (tick >= 51 and tick < 65) or (tick >= 74 and tick < 77) then
-						for _, modelPart in ipairs({models.models.ex_skill_1.Tank.RightCrawler.ExSkill1ParticleAnchor1, models.models.ex_skill_1.Tank.LeftCrawler.ExSkill1ParticleAnchor2}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Tank.RightCrawler.ExSkill1ParticleAnchor1,
+							models.models.ex_skill_1.Tank.LeftCrawler.ExSkill1ParticleAnchor2,
+						}) do
 							local anchorPos = ModelUtils.getModelWorldPos(modelPart)
 							for _ = 1, 5 do
 								local offsetPos = vectors.vec3(math.random() - 0.5, 0, math.random() - 0.5)
-								particles:newParticle("minecraft:electric_spark", anchorPos:copy():add(offsetPos)):setVelocity(offsetPos:copy():scale(0.1):add(0, 0.05, 0)):setColor(0.98, 0.784, 0.533)
+								particles
+									:newParticle("minecraft:electric_spark", anchorPos:copy():add(offsetPos))
+									:setVelocity(offsetPos:copy():scale(0.1):add(0, 0.05, 0))
+									:setColor(0.98, 0.784, 0.533)
 							end
 						end
 					end
@@ -306,119 +397,164 @@ local BlueArchiveCharacter = {
 						local anchorPos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank)
 						for _ = 1, 5 do
 							local offsetPos = vectors.vec3(math.random() * 7 - 3.5, 0, math.random() * 7 - 3.5)
-							particles:newParticle("minecraft:campfire_cosy_smoke", anchorPos:copy():add(offsetPos)):setScale(5):setVelocity(offsetPos:copy():scale(0.01):add(0, 0.025, 0))
+							particles
+								:newParticle("minecraft:campfire_cosy_smoke", anchorPos:copy():add(offsetPos))
+								:setScale(5)
+								:setVelocity(offsetPos:copy():scale(0.01):add(0, 0.025, 0))
 						end
 					end
 					if tick >= 51 and tick < 65 and tick % 2 == 0 then
-						for _, modelPart in ipairs({models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt, models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt,
+							models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt,
+						}) do
 							modelPart:setUVPixels(0, (tick % 4) / 2)
 						end
 					end
 					if tick >= 74 then
-						for _, modelPart in ipairs({models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt, models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt}) do
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt,
+							models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt,
+						}) do
 							modelPart:setUVPixels(0, (tick % 2))
 						end
 					end
 					if tick > 40 then
-						self.exSkill.primary.engineSound:setPos(ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank))
+						self.exSkill.primary.engineSound:setPos(
+							ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank)
+						)
 					end
 					if tick > 73 then
 						if tick % 2 == 0 then
-							sounds:playSound("minecraft:block.piston.extend", ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank), 0.5, 0.2 + (tick - 73) / 370)
-							sounds:playSound("minecraft:block.piston.contract", ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank), 0.5, 0.2 + (tick - 73) / 370)
+							sounds:playSound(
+								"minecraft:block.piston.extend",
+								ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank),
+								0.5,
+								0.2 + (tick - 73) / 370
+							)
+							sounds:playSound(
+								"minecraft:block.piston.contract",
+								ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank),
+								0.5,
+								0.2 + (tick - 73) / 370
+							)
 						end
 					end
-				end;
+				end,
 
-				onPostAnimation = function (self, forcedStop)
+				onPostAnimation = function(self, forcedStop)
 					self.exSkill.primary.engineSound = nil
 					if forcedStop then
 						ModelAlias.alias.avatar.head.NoticeEffect:setVisible(false)
 					end
-				end;
-			};
+				end,
+			},
 
 			---戦車のエンジン音のインスタンス
 			---@type Sound|nil
-			engineSound = nil;
-		};
-	};
+			engineSound = nil,
+		},
+	},
 
 	costume = {
-		isAltCostumeEnabled = false;
+		isAltCostumeEnabled = false,
 
 		callbacks = {
-			onArmorChange = function (_, parts, isVisible)
+			onArmorChange = function(_, parts, isVisible)
 				if parts == "HELMET" then
 					ModelAlias.alias.avatar.head.Hat:setVisible(not isVisible)
 				end
-			end;
-		};
+			end,
+		},
 
 		---戦車に乗っているかどうか
 		---@type boolean
-		isRidingTank = false;
+		isRidingTank = false,
 
 		---前ティックに戦車に乗っていたかどうか
 		---@type boolean
-		isRidingTankPrev = false;
+		isRidingTankPrev = false,
 
 		---前ティックに戦車のエンジンが起動していたかどうか
 		---@type boolean
-		isEngineActivePrev = false;
+		isEngineActivePrev = false,
 
 		---戦車に乗っているときのティックカウンター
 		---@type integer
-		tankTick = 0;
+		tankTick = 0,
 
 		---ラクダが座っているかどうか
 		---@type boolean
-		isCamelSitting = true;
+		isCamelSitting = true,
 
 		---ラクダのY軸の向き
 		---@type number
-		camelRot = 0;
+		camelRot = 0,
 
 		---前ティックの体の向き
 		---@type number
-		bodyYawPrev = 0;
+		bodyYawPrev = 0,
 
 		---戦車の車体の向きを更新すべきかどうか
 		---@type boolean
-		shouldUpdateBaseRot = true;
+		shouldUpdateBaseRot = true,
 
 		---砲弾を撃つ際のティックカウンター
 		---@type integer
-		shootTick = -1;
+		shootTick = -1,
 
 		---次の砲弾を撃つまでのクールダウン
 		---@type integer
-		shootCoolDown = 0;
+		shootCoolDown = 0,
 
 		---ヒント表示をしたかどうか。
 		---@type boolean
-		isTipShowed = false;
+		isTipShowed = false,
 
 		---イブキを搭乗させているかどうか。
 		---@type boolean
-		hasIbuki = false;
+		hasIbuki = false,
 
 		---前ティックにイブキを搭乗させていたかどうか。
 		---@type boolean
-		hadIbukiPrev = false;
-	};
+		hadIbukiPrev = false,
+	},
 
 	bubble = {
 		callbacks = {
-			onPlay = function (self, type, duration, showInGui)
+			onPlay = function(self, type, duration, showInGui)
 				if type == "GOOD" then
-					FaceParts:setEmotion("NORMAL", self.costume.isRidingTank and "INVERTED" or "NORMAL", "CLOSED", duration, true)
+					FaceParts:setEmotion(
+						"NORMAL",
+						self.costume.isRidingTank and "INVERTED" or "NORMAL",
+						"CLOSED",
+						duration,
+						true
+					)
 				elseif type == "HEART" then
-					FaceParts:setEmotion("NORMAL", self.costume.isRidingTank and "INVERTED" or "NORMAL", "SMILE", duration, true)
+					FaceParts:setEmotion(
+						"NORMAL",
+						self.costume.isRidingTank and "INVERTED" or "NORMAL",
+						"SMILE",
+						duration,
+						true
+					)
 				elseif type == "NOTE" then
-					FaceParts:setEmotion("ANGRY", self.costume.isRidingTank and "ANGRY_INVERTED" or "ANGRY", "SMILE", duration, true)
+					FaceParts:setEmotion(
+						"ANGRY",
+						self.costume.isRidingTank and "ANGRY_INVERTED" or "ANGRY",
+						"SMILE",
+						duration,
+						true
+					)
 				elseif type == "QUESTION" then
-					FaceParts:setEmotion("NORMAL", self.costume.isRidingTank and "INVERTED" or "NORMAL", "SMALL", duration, true)
+					FaceParts:setEmotion(
+						"NORMAL",
+						self.costume.isRidingTank and "INVERTED" or "NORMAL",
+						"SMALL",
+						duration,
+						true
+					)
 				elseif type == "SWEAT" then
 					if showInGui then
 						FaceParts:setEmotion("CLOSED2", "CLOSED2", "SIGH", duration, true)
@@ -426,200 +562,198 @@ local BlueArchiveCharacter = {
 						FaceParts:setEmotion("SURPRISED", "SURPRISED", "CLOSED", 60, true)
 					end
 				end
-			end
-		};
-	};
+			end,
+		},
+	},
 
-	headModel = {
-
-	};
+	headModel = {},
 
 	headBlock = {
 		emotion = {
-			rightEye = "NORMAL";
-			leftEye = "NORMAL";
-			mouth = "CLOSED";
-		};
+			rightEye = "NORMAL",
+			leftEye = "NORMAL",
+			mouth = "CLOSED",
+		},
 
 		callbacks = {
-			onAfterModelCopy = function ()
+			onAfterModelCopy = function()
 				ModelAlias.alias.head_block_avatar.head.BackHair:setScale(1, 0.67, 1)
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	portrait = {
-		includeModels = {};
-	};
+		includeModels = {},
+	},
 
 	deathAnimation = {
 		callbacks = {
-			onPhase1 = function ()
+			onPhase1 = function()
 				ModelAlias.alias.dummy_avatar.head.BackHair:setRot(20, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.BackHair:setOffsetPivot(0, 0, 4)
-			end;
+			end,
 
-			onPhase2 = function ()
+			onPhase2 = function()
 				ModelAlias.alias.dummy_avatar.head.BackHair:setRot(-20, 0, 0)
 				ModelAlias.alias.dummy_avatar.head.BackHair:setOffsetPivot()
-			end;
-		};
-	};
+			end,
+		},
+	},
 
 	actionWheelConfig = {
-		isVehicleReplacementEnabled = true;
-	};
+		isVehicleReplacementEnabled = true,
+	},
 
 	physics = {
 		physicData = {
 			{
-				models = {ModelAlias.alias.avatar.head.BackHair};
+				models = { ModelAlias.alias.avatar.head.BackHair },
 
 				x = {
 					vertical = {
-						min = -120;
-						neutral = 0;
-						max = 0;
-						sneakOffset = -30;
+						min = -120,
+						neutral = 0,
+						max = 0,
+						sneakOffset = -30,
 
-						headRotMultiplayer = -1;
+						headRotMultiplayer = -1,
 
 						headX = {
-							multiplayer = -80;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 0,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = 0.05,
+							min = -90,
+							max = 0,
+						},
 
 						bodyY = {
-							multiplayer = 80;
-							min = -120;
-							max = 0;
-						};
-					};
+							multiplayer = 80,
+							min = -120,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -135;
-						neutral = -30;
-						max = 0;
+						min = -135,
+						neutral = -30,
+						max = 0,
 
 						headX = {
-							multiplayer = -80;
-							min = -45;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = -80,
+							min = -45,
+							max = 0,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.Hat.RightHatRibbon};
+				models = { ModelAlias.alias.avatar.head.Hat.RightHatRibbon },
 
 				x = {
 					vertical = {
-						min = -5;
-						neutral = -5;
-						max = -5;
-					};
-				};
+						min = -5,
+						neutral = -5,
+						max = -5,
+					},
+				},
 
 				z = {
 					vertical = {
-						min = 0;
-						neutral = 0;
-						max = 150;
+						min = 0,
+						neutral = 0,
+						max = 150,
 
 						bodyY = {
-							multiplayer = -80;
-							min = 0;
-							max = 150;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 150,
+						},
 
 						headZ = {
-							multiplayer = -80;
-							min = 0;
-							max = 90;
-						};
+							multiplayer = -80,
+							min = 0,
+							max = 90,
+						},
 
 						headRot = {
-							multiplayer = -0.05;
-							min = 0;
-							max = 90;
-						};
-					};
+							multiplayer = -0.05,
+							min = 0,
+							max = 90,
+						},
+					},
 
 					horizontal = {
-						min = -150;
-						neutral = -10;
-						max = 35;
+						min = -150,
+						neutral = -10,
+						max = 35,
 
 						bodyX = {
-							multiplayer = 80;
-							min = -150;
-							max = 0;
-						};
-					};
-				};
-			};
+							multiplayer = 80,
+							min = -150,
+							max = 0,
+						},
+					},
+				},
+			},
 
 			{
-				models = {ModelAlias.alias.avatar.head.Hat.LeftHatRibbon};
+				models = { ModelAlias.alias.avatar.head.Hat.LeftHatRibbon },
 
 				x = {
 					vertical = {
-						min = -5;
-						neutral = -5;
-						max = -5;
-					};
-				};
+						min = -5,
+						neutral = -5,
+						max = -5,
+					},
+				},
 
 				z = {
 					vertical = {
-						min = -150;
-						neutral = 0;
-						max = 0;
+						min = -150,
+						neutral = 0,
+						max = 0,
 
 						bodyY = {
-							multiplayer = 80;
-							min = -150;
-							max = 0;
-						};
+							multiplayer = 80,
+							min = -150,
+							max = 0,
+						},
 
 						headZ = {
-							multiplayer = -80;
-							min = -90;
-							max = 0;
-						};
+							multiplayer = -80,
+							min = -90,
+							max = 0,
+						},
 
 						headRot = {
-							multiplayer = 0.05;
-							min = -90;
-							max = 0;
-						};
-					};
+							multiplayer = 0.05,
+							min = -90,
+							max = 0,
+						},
+					},
 
 					horizontal = {
-						min = -150;
-						neutral = -10;
-						max = 35;
+						min = -150,
+						neutral = -10,
+						max = 35,
 
 						bodyX = {
-							multiplayer = 80;
-							min = -150;
-							max = 0;
-						};
-					};
-				};
-			};
-		};
+							multiplayer = 80,
+							min = -150,
+							max = 0,
+						},
+					},
+				},
+			},
+		},
 
 		callbacks = {
-			onPhysicPerformed = function (_, model)
+			onPhysicPerformed = function(_, model)
 				if model == ModelAlias.alias.avatar.head.BackHair then
 					local rot = math.deg(math.asin(player:getLookDir().y)) - model:getRot().x
 					if rot < 0 then
@@ -628,14 +762,14 @@ local BlueArchiveCharacter = {
 						ModelAlias.alias.avatar.head.BackHair:setOffsetPivot()
 					end
 				end
-			end
-		};
-	};
+			end,
+		},
+	},
 
 	---初期化関数
 	---この関数は消しても構わない。
-    ---@param self Character10a
-    init = function (self)
+	---@param self Character10a
+	init = function(self)
 		---戦車の砲弾オブジェクトのインスタンスクラス
 		---@type Character10a.TankShell
 		Character10a_TankShell = require("scripts.tank_shell")
@@ -647,291 +781,487 @@ local BlueArchiveCharacter = {
 
 		Character10a_TankShellManager.init()
 
-        models.models.ex_skill_1.Tank:setColor(1, 1, 1)
-        for _, modelPart in ipairs({models.models.ex_skill_1.Tank.TankBody.PSLogo1, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3}) do
-            modelPart:newText("toramaru_logo_text"):setText("§e万魔殿"):setPos(0, 2.25, 0):setScale(0.2):setAlignment("CENTER"):setOutline(true):setOutlineColor(0.404, 0.306, 0.051)
-        end
-        models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setPrimaryTexture("RESOURCE", "minecraft:textures/entity/signs/hanging/oak.png")
-        models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:newText("toramaru_sign_text_1"):setText("§0§l巡回中"):setPos(-1, -9, 0.5):setRot(0, 90, 0):setScale(0.5):setAlignment("CENTER")
-        models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:newText("toramaru_sign_text_2"):setText("§0§l巡回中"):setPos(1, -9, -0.5):setRot(0, -90, 0):setScale(0.5):setAlignment("CENTER")
+		models.models.ex_skill_1.Tank:setColor(1, 1, 1)
+		for _, modelPart in ipairs({
+			models.models.ex_skill_1.Tank.TankBody.PSLogo1,
+			models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2,
+			models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3,
+		}) do
+			modelPart
+				:newText("toramaru_logo_text")
+				:setText("§e万魔殿")
+				:setPos(0, 2.25, 0)
+				:setScale(0.2)
+				:setAlignment("CENTER")
+				:setOutline(true)
+				:setOutlineColor(0.404, 0.306, 0.051)
+		end
+		models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setPrimaryTexture(
+			"RESOURCE",
+			"minecraft:textures/entity/signs/hanging/oak.png"
+		)
+		models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign
+			:newText("toramaru_sign_text_1")
+			:setText("§0§l巡回中")
+			:setPos(-1, -9, 0.5)
+			:setRot(0, 90, 0)
+			:setScale(0.5)
+			:setAlignment("CENTER")
+		models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign
+			:newText("toramaru_sign_text_2")
+			:setText("§0§l巡回中")
+			:setPos(1, -9, -0.5)
+			:setRot(0, -90, 0)
+			:setScale(0.5)
+			:setAlignment("CENTER")
 
 		for i = 0, 9 do
-			models.models.ex_skill_1.Tank.TankBody.BaseBase1:newBlock("toramaru_log_"..i):setBlock("minecraft:oak_log[axis=z]"):setPos(36, -2, i * 8 - 41):setScale(0.5)
+			models.models.ex_skill_1.Tank.TankBody.BaseBase1
+				:newBlock("toramaru_log_" .. i)
+				:setBlock("minecraft:oak_log[axis=z]")
+				:setPos(36, -2, i * 8 - 41)
+				:setScale(0.5)
 		end
 		avatar:store("shouldReplaceVehicleModels", ActionWheelConfig.shouldReplaceVehicleModel)
 
-		KeyManager:register("tank_shoot", "Main gun aim, fire", "key.keyboard.v"):setOnPress(function ()
-			if self.costume.isRidingTank and self.costume.tankTick >= 36 and models.models.ex_skill_1.Tank:getColor() == vectors.vec3(1, 1, 1) then
+		KeyManager:register("tank_shoot", "Main gun aim, fire", "key.keyboard.v"):setOnPress(function()
+			if
+				self.costume.isRidingTank
+				and self.costume.tankTick >= 36
+				and models.models.ex_skill_1.Tank:getColor() == vectors.vec3(1, 1, 1)
+			then
 				if self.costume.shootCoolDown == 0 then
 					pings.tankShoot()
 				else
 					MiscUtils.playErrorSound()
-					print(Locale:getLocalizedText("message.tank_shot.in_cool_down"):format(math.ceil(self.costume.shootCoolDown / 20)))
+					print(
+						Locale:getLocalizedText("message.tank_shot.in_cool_down")
+							:format(math.ceil(self.costume.shootCoolDown / 20))
+					)
 				end
 			end
 		end)
 
-        events.TICK:register(function ()
-            if not client:isPaused() then
-                local vehicle = player:getVehicle()
-                self.costume.isRidingTank = false
-                self.costume.hasIbuki = false
-                if vehicle ~= nil then
-                    local passengers = vehicle:getPassengers()
-                    local controlledPassenger = vehicle:getControllingPassenger()
-                    local avatarVars = world.avatarVars()
-                    self.costume.hasIbuki = passengers[2] ~= nil and passengers[2]:hasAvatar() and avatarVars[passengers[2]:getUUID()].FBAC_Ibuki
-                    self.costume.isRidingTank = vehicle:getType() == "minecraft:camel" and controlledPassenger ~= nil and controlledPassenger:getName() == player:getName() and (#passengers == 1 or self.costume.hasIbuki) and ActionWheelConfig.shouldReplaceVehicleModel and player:getHealth() > 0
-                end
-                if self.costume.isRidingTank ~= self.costume.isRidingTankPrev then
-                    if self.costume.isRidingTank then
-                        renderer:setRenderVehicle(false)
-                        models.models.ex_skill_1.Tank:setVisible(true)
-                        ModelAlias.alias.avatar.root:setPos(-13, 16, 4)
-                        models.models.ex_skill_1.Tank:setOffsetPivot(0, 0, 8)
-                        CameraManager:setThirdPersonCameraDistance(8)
-                        Arms:setArmState("DEFAULT", "DEFAULT")
-                        animations["models.main"]["tank_start"]:play()
-                        animations["models.main"]["tank_idle"]:play()
-                        for _, animationName in ipairs({"tank_start", "tank_move"}) do
-                            animations["models.ex_skill_1"][animationName]:play()
-                        end
-                        FaceParts:setEmotion("NORMAL", "NORMAL", "CLOSED", 35, true)
-                        sounds:playSound("minecraft:block.iron_trapdoor.open", player:getPos(), 1, 0.5)
-                        avatar:store("isEngineActive", false)
-                        avatar:store("engineAnimTime", 0)
-                        avatar:store("shootingStart", false)
-                        avatar:store("isTankDied", false)
-                        events.TICK:register(function ()
-                            if not client:isPaused() then
-                                local camelRot = vehicle:getRot().y
-                                self.costume.isCamelSitting = (player:getPos():sub(vehicle:getPos()):length() - 1.51017) * -1.35 >= 0.04
-                                if vehicle:isMoving(true) then
-                                    self.costume.camelRot = camelRot
-                                end
-                                local bodyYaw = player:getBodyYaw()
-                                self.costume.shouldUpdateBaseRot = math.abs(bodyYaw - self.costume.bodyYawPrev) < 330
-                                local isEngineActive = self.costume.isRidingTank and (player:getPos():sub(vehicle:getPos()):length() - 1.51017) * -1.35 < 1 and models.models.ex_skill_1.Tank:getColor() == vectors.vec3(1, 1, 1)
-                                if isEngineActive and not self.costume.isEngineActivePrev then
-                                    animations["models.main"]["tank_idle_powered"]:play()
-                                    animations["models.ex_skill_1"]["tank_idle"]:play()
-                                    avatar:store("isEngineActive", true)
-                                elseif not isEngineActive and self.costume.isEngineActivePrev then
-                                    animations["models.main"]["tank_idle_powered"]:stop()
-                                    animations["models.ex_skill_1"]["tank_idle"]:stop()
-                                    avatar:store("isEngineActive", false)
-                                end
-                                if isEngineActive then
-                                    avatar:store("engineAnimTime", animations["models.main"]["tank_idle_powered"]:getTime())
-                                end
-                                animations["models.ex_skill_1"]["tank_move"]:setSpeed(Physics.velocityAverage[5][2] * 2.5)
-                                local beltOffset = math.floor(models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerWheel1:getTrueRot().x / 20) % 2
-                                for _, modelPart in ipairs({models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt, models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt}) do
-                                    modelPart:setUVPixels(0, beltOffset)
-                                end
-                                if FaceParts.blinkCount == 0 and FaceParts.emotionCount == 0 then
-                                    FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED", 2, true)
-                                else
-                                    FaceParts:setEmotion("NORMAL", "INVERTED", "CLOSED", 1)
-                                end
-                                if self.costume.tankTick == 36 then
-                                    if Gun.currentGunPosition == "RIGHT" then
-                                        Arms:setArmState("TANK_GUN_MAIN_HAND", "TANK_GUN_OFF_HAND")
-                                    elseif Gun.currentGunPosition == "LEFT" then
-                                        Arms:setArmState("TANK_GUN_OFF_HAND", "TANK_GUN_MAIN_HAND")
-                                    end
-                                    if host:isHost() and not self.costume.isTipShowed then
-                                        print(Locale:getLocalizedText("message.tank_shot.tip_1"):format(KeyManager.keyMappings["tank_shoot"].keybind:getKeyName()))
-                                        self.costume.isTipShowed = true
-                                    end
-                                end
-                                if self.costume.tankTick % 2 == 0 and isEngineActive then
-                                    sounds:playSound(self.costume.tankTick % 4 == 0 and "minecraft:block.piston.extend" or "minecraft:block.piston.contract", vehicle:getPos(), 0.02, 0.5)
-                                end
-                                if self.costume.tankTick % 2 == 0 and isEngineActive then
-                                    local anchorPos = vehicle:getPos()
-                                    sounds:playSound(self.costume.tankTick % 4 == 0 and "minecraft:block.piston.extend" or "minecraft:block.piston.contract", vehicle:getPos(), 0.02, 0.5)
-                                    local velocity = vehicle:getVelocity():mul(1, 0, 1):length()
-                                    if velocity >= 0.1 then
-                                        local volume = math.min(0.67 * velocity - 0.06, 0.2)
-                                        local pitch = 0.25 * velocity + 0.175 + math.random() * 0.02 - 0.01
-                                        sounds:playSound("minecraft:block.piston.extend", anchorPos, volume, pitch)
-                                        sounds:playSound("minecraft:block.piston.contract", anchorPos, volume, pitch)
-                                    end
-                                end
-                                local health = vehicle:getNbt().Health
-                                if health < 16 then
-                                    local playerPos = player:getPos()
-                                    if health < 8 then
-                                        particles:newParticle("minecraft:flame", playerPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1 , math.random() * 5 - 2.5, math.random() * 3 - 1.5, math.random() * 7 - 3.5, 0, 1, 0)))
-                                    end
-                                    particles:newParticle("minecraft:large_smoke", playerPos:copy():add(vectors.rotateAroundAxis(bodyYaw * -1 , math.random() * 5 - 2.5, math.random() * 3 - 1.5, math.random() * 7 - 3.5, 0, 1, 0)))
-                                end
-                                if self.costume.hasIbuki ~= self.costume.hadIbukiPrev then
-                                    if self.costume.hasIbuki then
-                                        animations["models.ex_skill_1"]["tank_ibuki_start"]:setSpeed(1)
-                                        animations["models.ex_skill_1"]["tank_ibuki_start"]:play()
-                                        sounds:playSound("minecraft:block.iron_trapdoor.open", player:getPos(), 1, 1.5)
-                                    else
-                                        animations["models.ex_skill_1"]["tank_ibuki_start"]:setSpeed(-1)
-                                        sounds:playSound("minecraft:block.iron_trapdoor.close", player:getPos(), 1, 1.5)
-                                    end
-                                end
-
-                                if self.costume.shootTick >= 0 then
-                                    self.costume.shootTick = self.costume.shootTick + 1
-                                    if self.costume.shootTick == 2 then
-                                        avatar:store("shootingStart", false)
-                                    elseif self.costume.shootTick == 13 then
-                                        local anchorPos = ModelUtils.getModelWorldPos(models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.MuzzleAnchor1)
-                                        Character10a_TankShellManager:spawn(anchorPos, vectors.vec3(models.models.ex_skill_1.Tank.TankBody.Turret.Cannon:getRot().x * -1, player:getBodyYaw() * -1, 0))
-                                        for _ = 1, 10 do
-                                            particles:newParticle("minecraft:large_smoke", anchorPos:copy():add(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5)):setScale(2)
-                                        end
-                                        sounds:playSound("minecraft:entity.firework_rocket.large_blast", player:getPos(), 1, 1)
-                                    elseif self.costume.shootTick == 38 then
-                                        self.costume.shootTick = -1
-                                    end
-                                end
-
-                                self.costume.tankTick = self.costume.isRidingTank and self.costume.tankTick + 1 or 0
-                                self.costume.isEngineActivePrev = isEngineActive
-                                self.costume.bodyYawPrev = bodyYaw
-                                self.costume.hadIbukiPrev = self.costume.hasIbuki
-                            end
-                        end, "tank_tick")
-                        events.RENDER:register(function (delta)
-                            if not client:isPaused() then
-                                local bodyYaw = player:getBodyYaw(delta)
-                                local baseRot = bodyYaw - self.costume.camelRot
-                                local lookDir = player:getLookDir()
-                                local turretRot = math.clamp(math.deg(math.asin(lookDir.y)), -15, 25)
-                                local heightOffset = (player:getPos(delta):sub(vehicle:getPos(delta)):length() - 1.51017) * -1.35
-                                ModelAlias.alias.avatar.root:setPos(-13, 16 + heightOffset * 16, 4)
-                                models.models.ex_skill_1.Tank:setPos(0, -24.5 + heightOffset * 16, models.models.ex_skill_1.ShootAnimAnchor:getAnimPos().z)
-                                models.models.ex_skill_1.Tank.TankBody.Turret.Cannon:setRot(turretRot, 0, 0)
-                                models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setRot(turretRot * -1, 0, 0)
-                                if vehicle:isMoving(true) then
-                                    for _, modelPart in ipairs({models.models.ex_skill_1.Tank, models.models.ex_skill_1.Tank.TankBody.Turret}) do
-                                        modelPart:setRot()
-                                    end
-                                elseif self.costume.isCamelSitting then
-                                    models.models.ex_skill_1.Tank:setRot()
-                                    models.models.ex_skill_1.Tank.TankBody.Turret:setRot()
-                                elseif self.costume.shouldUpdateBaseRot then
-                                    models.models.ex_skill_1.Tank:setRot(0, baseRot, 0)
-                                    models.models.ex_skill_1.Tank.TankBody.Turret:setRot(0, baseRot * -1, 0)
-                                end
-
-                                if renderer:isFirstPerson() then
-                                    renderer:setCameraPos(0.75, 0, 0)
-                                    local animOffset = vectors.rotateAroundAxis(bodyYaw * -1, 0, models.models.ex_skill_1.IdleAnimAnchor:getAnimPos().y, models.models.ex_skill_1.ShootAnimAnchor:getAnimPos().z * -1, 0, 1, 0):scale(0.0625)
-                                    CameraManager.setCameraPivot(vectors.rotateAroundAxis(bodyYaw * -1, 0, heightOffset + 1, -0.45, 0, 1, 0):add(animOffset))
-                                    renderer:setEyeOffset(vectors.rotateAroundAxis(bodyYaw * -1, 0.75, heightOffset + 1, -0.45, 0, 1, 0):add(animOffset))
-                                else
-                                    CameraManager.setCameraPivot(vectors.vec3(0, heightOffset * 0.75, 0))
-                                    renderer:setEyeOffset(0, heightOffset * 0.75, 0)
-                                end
-                            end
-                        end, "tank_render")
-
-                        events.ON_PLAY_SOUND:register(function (id, pos, _, _, _, _, path)
-                            if pos:copy():sub(vehicle:getPos()):length() < 2 and path ~= nil then
-                                if id:match("^minecraft:entity.camel") ~= nil or id == "minecraft:entity.horse.land" then
-                                    if id == "minecraft:entity.camel.step" then
-                                        sounds:playSound("minecraft:block.wool.step", pos, 0.25, 1)
-                                    elseif id == "minecraft:entity.horse.land" then
-                                        sounds:playSound("minecraft:block.wool.step", pos, 1, 1)
-                                    elseif id == "minecraft:entity.camel.dash" then
-                                        sounds:playSound("minecraft:entity.blaze.hurt", pos, 1, 1.5)
-                                    elseif id == "minecraft:entity.camel.dash_ready" then
-                                        sounds:playSound("minecraft:block.dispenser.fail", pos, 1, 2)
-                                    elseif id == "minecraft:entity.camel.hurt" then
-                                        sounds:playSound("minecraft:block.anvil.place", pos, 1, 2)
-                                    elseif id == "minecraft:entity.camel.death" then
-                                        models.models.ex_skill_1.Tank:setColor(0.2, 0.2, 0.2)
-                                        for _, modelPart in ipairs({models.models.ex_skill_1.Tank.TankBody.PSLogo1, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3}) do
-                                            modelPart:getTask("toramaru_logo_text"):setText("§0万魔殿"):setOutlineColor(0, 0, 0)
-                                        end
-										for i = 0, 9 do
-											models.models.ex_skill_1.Tank.TankBody.BaseBase1:getTask("toramaru_log_"..i):setLight(0)
-										end
-                                        local playerPos = player:getPos()
-                                        local bodyYaw = player:getBodyYaw()
-                                        particles:newParticle("minecraft:explosion_emitter", playerPos)
-                                        for _ = 0, 50 do
-                                            local offsetPos = vectors.rotateAroundAxis(bodyYaw * -1 , math.random() * 5 - 2.5, math.random() * 3 - 1.5, math.random() * 7 - 3.5, 0, 1, 0)
-                                            particles:newParticle("minecraft:poof", playerPos:copy():add(offsetPos)):setColor(vectors.vec3(1, 1, 1):scale(math.random() * 0.1 + 0.2)):setScale(5):setVelocity(offsetPos:copy():scale(0.05))
-                                        end
-                                        sounds:playSound("minecraft:entity.generic.explode", pos, 1, 1)
-                                        Bubble:play("SWEAT", 40, false)
-                                        avatar:store("isTankDied", true)
-                                    end
-                                    return true
-                                end
-                            end
-                        end, "tank_on_play_sound")
-                    else
-                        events.TICK:remove("tank_tick")
-                        events.RENDER:remove("tank_render")
-                        events.ON_PLAY_SOUND:remove("tank_on_play_sound")
-                        renderer:setRenderVehicle(true)
-                        models.models.ex_skill_1.Tank:setVisible(false)
-                        for _, modelPart in ipairs({models.models.ex_skill_1.Tank, models.models.ex_skill_1.Tank.TankBody.Turret, models.models.ex_skill_1.Tank.TankBody.Turret.Cannon}) do
-                            modelPart:setPos()
-                            modelPart:setRot()
-                        end
-                        models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setRot()
-                        models.models.ex_skill_1.Tank:setColor(1, 1, 1)
-                        for _, modelPart in ipairs({models.models.ex_skill_1.Tank.TankBody.PSLogo1, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2, models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3}) do
-                            modelPart:getTask("toramaru_logo_text"):setText("§e万魔殿"):setOutlineColor(0.404, 0.306, 0.051)
-                        end
-						for i = 0, 9 do
-							models.models.ex_skill_1.Tank.TankBody.BaseBase1:getTask("toramaru_log_"..i):setLight()
+		events.TICK:register(function()
+			if not client:isPaused() then
+				local vehicle = player:getVehicle()
+				self.costume.isRidingTank = false
+				self.costume.hasIbuki = false
+				if vehicle ~= nil then
+					local passengers = vehicle:getPassengers()
+					local controlledPassenger = vehicle:getControllingPassenger()
+					local avatarVars = world.avatarVars()
+					self.costume.hasIbuki = passengers[2] ~= nil
+						and passengers[2]:hasAvatar()
+						and avatarVars[passengers[2]:getUUID()].FBAC_Ibuki
+					self.costume.isRidingTank = vehicle:getType() == "minecraft:camel"
+						and controlledPassenger ~= nil
+						and controlledPassenger:getName() == player:getName()
+						and (#passengers == 1 or self.costume.hasIbuki)
+						and ActionWheelConfig.shouldReplaceVehicleModel
+						and player:getHealth() > 0
+				end
+				if self.costume.isRidingTank ~= self.costume.isRidingTankPrev then
+					if self.costume.isRidingTank then
+						renderer:setRenderVehicle(false)
+						models.models.ex_skill_1.Tank:setVisible(true)
+						ModelAlias.alias.avatar.root:setPos(-13, 16, 4)
+						models.models.ex_skill_1.Tank:setOffsetPivot(0, 0, 8)
+						CameraManager:setThirdPersonCameraDistance(8)
+						Arms:setArmState("DEFAULT", "DEFAULT")
+						animations["models.main"]["tank_start"]:play()
+						animations["models.main"]["tank_idle"]:play()
+						for _, animationName in ipairs({ "tank_start", "tank_move" }) do
+							animations["models.ex_skill_1"][animationName]:play()
 						end
-                        ModelAlias.alias.avatar.root:setPos()
-                        CameraManager:setThirdPersonCameraDistance(4)
-                        CameraManager.setCameraPivot()
-                        renderer:setEyeOffset()
-                        for _, animationName in ipairs({"tank_start", "tank_idle", "tank_idle_powered", "tank_shoot_right", "tank_shoot_left"}) do
-                            animations["models.main"][animationName]:stop()
-                        end
-                        for _, animationName in ipairs({"tank_start", "tank_idle", "tank_move", "tank_shoot"}) do
-                            animations["models.ex_skill_1"][animationName]:stop()
-                        end
-                        if Gun.currentGunPosition == "RIGHT" then
-                            Arms:setArmState("GUN_MAIN_HAND", "GUN_OFF_HAND")
-                        elseif Gun.currentGunPosition == "LEFT" then
-                            Arms:setArmState("GUN_OFF_HAND", "GUN_MAIN_HAND")
-                        end
-                        avatar:store("isEngineActive", false)
-                        avatar:store("engineAnimTime", 0)
-                        avatar:store("isTankDied", false)
-                        self.costume.tankTick = 0
-                        self.costume.shootTick = -1
-                        self.costume.isEngineActivePrev = false
-                        self.costume.hadIbukiPrev = false
-                    end
-                end
+						FaceParts:setEmotion("NORMAL", "NORMAL", "CLOSED", 35, true)
+						sounds:playSound("minecraft:block.iron_trapdoor.open", player:getPos(), 1, 0.5)
+						avatar:store("isEngineActive", false)
+						avatar:store("engineAnimTime", 0)
+						avatar:store("shootingStart", false)
+						avatar:store("isTankDied", false)
+						events.TICK:register(function()
+							if not client:isPaused() then
+								local camelRot = vehicle:getRot().y
+								self.costume.isCamelSitting = (player:getPos():sub(vehicle:getPos()):length() - 1.51017)
+										* -1.35
+									>= 0.04
+								if vehicle:isMoving(true) then
+									self.costume.camelRot = camelRot
+								end
+								local bodyYaw = player:getBodyYaw()
+								self.costume.shouldUpdateBaseRot = math.abs(bodyYaw - self.costume.bodyYawPrev) < 330
+								local isEngineActive = self.costume.isRidingTank
+									and (player:getPos():sub(vehicle:getPos()):length() - 1.51017) * -1.35 < 1
+									and models.models.ex_skill_1.Tank:getColor() == vectors.vec3(1, 1, 1)
+								if isEngineActive and not self.costume.isEngineActivePrev then
+									animations["models.main"]["tank_idle_powered"]:play()
+									animations["models.ex_skill_1"]["tank_idle"]:play()
+									avatar:store("isEngineActive", true)
+								elseif not isEngineActive and self.costume.isEngineActivePrev then
+									animations["models.main"]["tank_idle_powered"]:stop()
+									animations["models.ex_skill_1"]["tank_idle"]:stop()
+									avatar:store("isEngineActive", false)
+								end
+								if isEngineActive then
+									avatar:store(
+										"engineAnimTime",
+										animations["models.main"]["tank_idle_powered"]:getTime()
+									)
+								end
+								animations["models.ex_skill_1"]["tank_move"]:setSpeed(
+									Physics.velocityAverage[5][2] * 2.5
+								)
+								local beltOffset = math.floor(
+									models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerWheel1:getTrueRot().x / 20
+								) % 2
+								for _, modelPart in ipairs({
+									models.models.ex_skill_1.Tank.RightCrawler.RightCrawlerBelt,
+									models.models.ex_skill_1.Tank.LeftCrawler.LeftCrawlerBelt,
+								}) do
+									modelPart:setUVPixels(0, beltOffset)
+								end
+								if FaceParts.blinkCount == 0 and FaceParts.emotionCount == 0 then
+									FaceParts:setEmotion("CLOSED", "CLOSED", "CLOSED", 2, true)
+								else
+									FaceParts:setEmotion("NORMAL", "INVERTED", "CLOSED", 1)
+								end
+								if self.costume.tankTick == 36 then
+									if Gun.currentGunPosition == "RIGHT" then
+										Arms:setArmState("TANK_GUN_MAIN_HAND", "TANK_GUN_OFF_HAND")
+									elseif Gun.currentGunPosition == "LEFT" then
+										Arms:setArmState("TANK_GUN_OFF_HAND", "TANK_GUN_MAIN_HAND")
+									end
+									if host:isHost() and not self.costume.isTipShowed then
+										print(
+											Locale:getLocalizedText("message.tank_shot.tip_1")
+												:format(KeyManager.keyMappings["tank_shoot"].keybind:getKeyName())
+										)
+										self.costume.isTipShowed = true
+									end
+								end
+								if self.costume.tankTick % 2 == 0 and isEngineActive then
+									sounds:playSound(
+										self.costume.tankTick % 4 == 0 and "minecraft:block.piston.extend"
+											or "minecraft:block.piston.contract",
+										vehicle:getPos(),
+										0.02,
+										0.5
+									)
+								end
+								if self.costume.tankTick % 2 == 0 and isEngineActive then
+									local anchorPos = vehicle:getPos()
+									sounds:playSound(
+										self.costume.tankTick % 4 == 0 and "minecraft:block.piston.extend"
+											or "minecraft:block.piston.contract",
+										vehicle:getPos(),
+										0.02,
+										0.5
+									)
+									local velocity = vehicle:getVelocity():mul(1, 0, 1):length()
+									if velocity >= 0.1 then
+										local volume = math.min(0.67 * velocity - 0.06, 0.2)
+										local pitch = 0.25 * velocity + 0.175 + math.random() * 0.02 - 0.01
+										sounds:playSound("minecraft:block.piston.extend", anchorPos, volume, pitch)
+										sounds:playSound("minecraft:block.piston.contract", anchorPos, volume, pitch)
+									end
+								end
+								local health = vehicle:getNbt().Health
+								if health < 16 then
+									local playerPos = player:getPos()
+									if health < 8 then
+										particles:newParticle(
+											"minecraft:flame",
+											playerPos:copy():add(
+												vectors.rotateAroundAxis(
+													bodyYaw * -1,
+													math.random() * 5 - 2.5,
+													math.random() * 3 - 1.5,
+													math.random() * 7 - 3.5,
+													0,
+													1,
+													0
+												)
+											)
+										)
+									end
+									particles:newParticle(
+										"minecraft:large_smoke",
+										playerPos:copy():add(
+											vectors.rotateAroundAxis(
+												bodyYaw * -1,
+												math.random() * 5 - 2.5,
+												math.random() * 3 - 1.5,
+												math.random() * 7 - 3.5,
+												0,
+												1,
+												0
+											)
+										)
+									)
+								end
+								if self.costume.hasIbuki ~= self.costume.hadIbukiPrev then
+									if self.costume.hasIbuki then
+										animations["models.ex_skill_1"]["tank_ibuki_start"]:setSpeed(1)
+										animations["models.ex_skill_1"]["tank_ibuki_start"]:play()
+										sounds:playSound("minecraft:block.iron_trapdoor.open", player:getPos(), 1, 1.5)
+									else
+										animations["models.ex_skill_1"]["tank_ibuki_start"]:setSpeed(-1)
+										sounds:playSound("minecraft:block.iron_trapdoor.close", player:getPos(), 1, 1.5)
+									end
+								end
 
-                self.costume.isRidingTankPrev = self.costume.isRidingTank
-                self.costume.shootCoolDown = math.max(self.costume.shootCoolDown - 1, 0)
-            end
-        end)
+								if self.costume.shootTick >= 0 then
+									self.costume.shootTick = self.costume.shootTick + 1
+									if self.costume.shootTick == 2 then
+										avatar:store("shootingStart", false)
+									elseif self.costume.shootTick == 13 then
+										local anchorPos = ModelUtils.getModelWorldPos(
+											models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.MuzzleAnchor1
+										)
+										Character10a_TankShellManager:spawn(
+											anchorPos,
+											vectors.vec3(
+												models.models.ex_skill_1.Tank.TankBody.Turret.Cannon:getRot().x * -1,
+												player:getBodyYaw() * -1,
+												0
+											)
+										)
+										for _ = 1, 10 do
+											particles
+												:newParticle(
+													"minecraft:large_smoke",
+													anchorPos
+														:copy()
+														:add(
+															math.random() - 0.5,
+															math.random() - 0.5,
+															math.random() - 0.5
+														)
+												)
+												:setScale(2)
+										end
+										sounds:playSound(
+											"minecraft:entity.firework_rocket.large_blast",
+											player:getPos(),
+											1,
+											1
+										)
+									elseif self.costume.shootTick == 38 then
+										self.costume.shootTick = -1
+									end
+								end
 
-        avatar:store("FBAC_Iroha", true)
-    end;
+								self.costume.tankTick = self.costume.isRidingTank and self.costume.tankTick + 1 or 0
+								self.costume.isEngineActivePrev = isEngineActive
+								self.costume.bodyYawPrev = bodyYaw
+								self.costume.hadIbukiPrev = self.costume.hasIbuki
+							end
+						end, "tank_tick")
+						events.RENDER:register(function(delta)
+							if not client:isPaused() then
+								local bodyYaw = player:getBodyYaw(delta)
+								local baseRot = bodyYaw - self.costume.camelRot
+								local lookDir = player:getLookDir()
+								local turretRot = math.clamp(math.deg(math.asin(lookDir.y)), -15, 25)
+								local heightOffset = (
+									player:getPos(delta):sub(vehicle:getPos(delta)):length() - 1.51017
+								) * -1.35
+								ModelAlias.alias.avatar.root:setPos(-13, 16 + heightOffset * 16, 4)
+								models.models.ex_skill_1.Tank:setPos(
+									0,
+									-24.5 + heightOffset * 16,
+									models.models.ex_skill_1.ShootAnimAnchor:getAnimPos().z
+								)
+								models.models.ex_skill_1.Tank.TankBody.Turret.Cannon:setRot(turretRot, 0, 0)
+								models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setRot(
+									turretRot * -1,
+									0,
+									0
+								)
+								if vehicle:isMoving(true) then
+									for _, modelPart in ipairs({
+										models.models.ex_skill_1.Tank,
+										models.models.ex_skill_1.Tank.TankBody.Turret,
+									}) do
+										modelPart:setRot()
+									end
+								elseif self.costume.isCamelSitting then
+									models.models.ex_skill_1.Tank:setRot()
+									models.models.ex_skill_1.Tank.TankBody.Turret:setRot()
+								elseif self.costume.shouldUpdateBaseRot then
+									models.models.ex_skill_1.Tank:setRot(0, baseRot, 0)
+									models.models.ex_skill_1.Tank.TankBody.Turret:setRot(0, baseRot * -1, 0)
+								end
+
+								if renderer:isFirstPerson() then
+									renderer:setCameraPos(0.75, 0, 0)
+									local animOffset = vectors
+										.rotateAroundAxis(
+											bodyYaw * -1,
+											0,
+											models.models.ex_skill_1.IdleAnimAnchor:getAnimPos().y,
+											models.models.ex_skill_1.ShootAnimAnchor:getAnimPos().z * -1,
+											0,
+											1,
+											0
+										)
+										:scale(0.0625)
+									CameraManager.setCameraPivot(
+										vectors
+											.rotateAroundAxis(bodyYaw * -1, 0, heightOffset + 1, -0.45, 0, 1, 0)
+											:add(animOffset)
+									)
+									renderer:setEyeOffset(
+										vectors
+											.rotateAroundAxis(bodyYaw * -1, 0.75, heightOffset + 1, -0.45, 0, 1, 0)
+											:add(animOffset)
+									)
+								else
+									CameraManager.setCameraPivot(vectors.vec3(0, heightOffset * 0.75, 0))
+									renderer:setEyeOffset(0, heightOffset * 0.75, 0)
+								end
+							end
+						end, "tank_render")
+
+						events.ON_PLAY_SOUND:register(function(id, pos, _, _, _, _, path)
+							if pos:copy():sub(vehicle:getPos()):length() < 2 and path ~= nil then
+								if
+									id:match("^minecraft:entity.camel") ~= nil
+									or id == "minecraft:entity.horse.land"
+								then
+									if id == "minecraft:entity.camel.step" then
+										sounds:playSound("minecraft:block.wool.step", pos, 0.25, 1)
+									elseif id == "minecraft:entity.horse.land" then
+										sounds:playSound("minecraft:block.wool.step", pos, 1, 1)
+									elseif id == "minecraft:entity.camel.dash" then
+										sounds:playSound("minecraft:entity.blaze.hurt", pos, 1, 1.5)
+									elseif id == "minecraft:entity.camel.dash_ready" then
+										sounds:playSound("minecraft:block.dispenser.fail", pos, 1, 2)
+									elseif id == "minecraft:entity.camel.hurt" then
+										sounds:playSound("minecraft:block.anvil.place", pos, 1, 2)
+									elseif id == "minecraft:entity.camel.death" then
+										models.models.ex_skill_1.Tank:setColor(0.2, 0.2, 0.2)
+										for _, modelPart in ipairs({
+											models.models.ex_skill_1.Tank.TankBody.PSLogo1,
+											models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2,
+											models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3,
+										}) do
+											modelPart
+												:getTask("toramaru_logo_text")
+												:setText("§0万魔殿")
+												:setOutlineColor(0, 0, 0)
+										end
+										for i = 0, 9 do
+											models.models.ex_skill_1.Tank.TankBody.BaseBase1
+												:getTask("toramaru_log_" .. i)
+												:setLight(0)
+										end
+										local playerPos = player:getPos()
+										local bodyYaw = player:getBodyYaw()
+										particles:newParticle("minecraft:explosion_emitter", playerPos)
+										for _ = 0, 50 do
+											local offsetPos = vectors.rotateAroundAxis(
+												bodyYaw * -1,
+												math.random() * 5 - 2.5,
+												math.random() * 3 - 1.5,
+												math.random() * 7 - 3.5,
+												0,
+												1,
+												0
+											)
+											particles
+												:newParticle("minecraft:poof", playerPos:copy():add(offsetPos))
+												:setColor(vectors.vec3(1, 1, 1):scale(math.random() * 0.1 + 0.2))
+												:setScale(5)
+												:setVelocity(offsetPos:copy():scale(0.05))
+										end
+										sounds:playSound("minecraft:entity.generic.explode", pos, 1, 1)
+										Bubble:play("SWEAT", 40, false)
+										avatar:store("isTankDied", true)
+									end
+									return true
+								end
+							end
+						end, "tank_on_play_sound")
+					else
+						events.TICK:remove("tank_tick")
+						events.RENDER:remove("tank_render")
+						events.ON_PLAY_SOUND:remove("tank_on_play_sound")
+						renderer:setRenderVehicle(true)
+						models.models.ex_skill_1.Tank:setVisible(false)
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Tank,
+							models.models.ex_skill_1.Tank.TankBody.Turret,
+							models.models.ex_skill_1.Tank.TankBody.Turret.Cannon,
+						}) do
+							modelPart:setPos()
+							modelPart:setRot()
+						end
+						models.models.ex_skill_1.Tank.TankBody.Turret.Cannon.HangingSign:setRot()
+						models.models.ex_skill_1.Tank:setColor(1, 1, 1)
+						for _, modelPart in ipairs({
+							models.models.ex_skill_1.Tank.TankBody.PSLogo1,
+							models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo2,
+							models.models.ex_skill_1.Tank.TankBody.Turret.PSLogo3,
+						}) do
+							modelPart
+								:getTask("toramaru_logo_text")
+								:setText("§e万魔殿")
+								:setOutlineColor(0.404, 0.306, 0.051)
+						end
+						for i = 0, 9 do
+							models.models.ex_skill_1.Tank.TankBody.BaseBase1:getTask("toramaru_log_" .. i):setLight()
+						end
+						ModelAlias.alias.avatar.root:setPos()
+						CameraManager:setThirdPersonCameraDistance(4)
+						CameraManager.setCameraPivot()
+						renderer:setEyeOffset()
+						for _, animationName in ipairs({
+							"tank_start",
+							"tank_idle",
+							"tank_idle_powered",
+							"tank_shoot_right",
+							"tank_shoot_left",
+						}) do
+							animations["models.main"][animationName]:stop()
+						end
+						for _, animationName in ipairs({ "tank_start", "tank_idle", "tank_move", "tank_shoot" }) do
+							animations["models.ex_skill_1"][animationName]:stop()
+						end
+						if Gun.currentGunPosition == "RIGHT" then
+							Arms:setArmState("GUN_MAIN_HAND", "GUN_OFF_HAND")
+						elseif Gun.currentGunPosition == "LEFT" then
+							Arms:setArmState("GUN_OFF_HAND", "GUN_MAIN_HAND")
+						end
+						avatar:store("isEngineActive", false)
+						avatar:store("engineAnimTime", 0)
+						avatar:store("isTankDied", false)
+						self.costume.tankTick = 0
+						self.costume.shootTick = -1
+						self.costume.isEngineActivePrev = false
+						self.costume.hadIbukiPrev = false
+					end
+				end
+
+				self.costume.isRidingTankPrev = self.costume.isRidingTank
+				self.costume.shootCoolDown = math.max(self.costume.shootCoolDown - 1, 0)
+			end
+		end)
+
+		avatar:store("FBAC_Iroha", true)
+	end,
 }
 
 ---虎丸の弾を発射する。
 function pings.tankShoot()
-    animations["models.main"]["tank_shoot"]:play()
-    animations["models.main"]["tank_shoot_"..(player:isLeftHanded() and "left" or "right")]:play()
-    animations["models.ex_skill_1"]["tank_shoot"]:play()
-    FaceParts:setEmotion("ANGRY", "ANGRY_INVERTED", "CLOSED", 38, true)
-    avatar:store("shootingStart", true)
-    BlueArchiveCharacter.costume.shootTick = 0
-    BlueArchiveCharacter.costume.shootCoolDown = 100
+	animations["models.main"]["tank_shoot"]:play()
+	animations["models.main"]["tank_shoot_" .. (player:isLeftHanded() and "left" or "right")]:play()
+	animations["models.ex_skill_1"]["tank_shoot"]:play()
+	FaceParts:setEmotion("ANGRY", "ANGRY_INVERTED", "CLOSED", 38, true)
+	avatar:store("shootingStart", true)
+	BlueArchiveCharacter.costume.shootTick = 0
+	BlueArchiveCharacter.costume.shootCoolDown = 100
 end
 
 return BlueArchiveCharacter

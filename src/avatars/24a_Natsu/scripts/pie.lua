@@ -17,7 +17,7 @@
 local Pie = {
 	---コンストラクタ
 	---@param startPos Vector3 スポーンさせるパイの初期ワールド位置
-	new = function (startPos)
+	new = function(startPos)
 		---@type Character24a.Pie
 		local instance = MiscUtils.instantiate(Character24a_Pie, SpawnObject)
 
@@ -41,21 +41,21 @@ local Pie = {
 
 		instance.callbacks = {
 			---@param self Character24a.Pie
-			onInit = function (self)
+			onInit = function(self)
 				models.script_pie:addChild(self.object)
 				self.object:setVisible(true)
 
 				self.targetHistory[player:getName()] = true
-			end;
+			end,
 
 			---@param self Character24a.Pie
-			onDeinit = function (self)
+			onDeinit = function(self)
 				models.script_pie:removeChild(self.object)
 				self.object:remove()
-			end;
+			end,
 
 			---@param self Character24a.Pie
-			onTick = function (self)
+			onTick = function(self)
 				-- 跳ね飛ぶ時間の計算
 				if self.boundingTick == 0 then
 					if self.velocity == nil then
@@ -78,8 +78,13 @@ local Pie = {
 							--食べる演出を再生
 							if self.pieRemains < self.PIE_BOUNCE_COUNT then
 								for _ = 1, 10 do
-									local offsetPos = vectors.vec3(math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125)
-									particles:newParticle("minecraft:item minecraft:pumpkin_pie", self.currentPos)
+									local offsetPos = vectors.vec3(
+										math.random() * 0.25 - 0.125,
+										math.random() * 0.25 - 0.125,
+										math.random() * 0.25 - 0.125
+									)
+									particles
+										:newParticle("minecraft:item minecraft:pumpkin_pie", self.currentPos)
 										:setVelocity(offsetPos)
 								end
 								if self.pieRemains > 0 then
@@ -97,7 +102,8 @@ local Pie = {
 							self.targetHistory[self.targetPlayer:getName()] = true
 						else
 							if self.pieRemains == self.PIE_BOUNCE_COUNT then
-								self.velocity = vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, 0.75, -0.2, 0, 1, 0)
+								self.velocity =
+									vectors.rotateAroundAxis(player:getBodyYaw() * -1, 0, 0.75, -0.2, 0, 1, 0)
 							else
 								self.velocity = self.nextPos:copy():sub(self.currentPos)
 								self.velocity.y = self.velocity.y * -1
@@ -110,7 +116,11 @@ local Pie = {
 					-- 飛び跳ね先の座標を更新
 					self.nextTargetPos = self.targetPlayer:getPos():copy():add(0, 1, 0)
 
-					if not self.targetPlayer:isAlive() or self.targetPlayer:getPos():copy():sub(self.currentPos):length() > self.MAX_PIE_DISTANCE + self.BULGE then
+					if
+						not self.targetPlayer:isAlive()
+						or self.targetPlayer:getPos():copy():sub(self.currentPos):length()
+							> self.MAX_PIE_DISTANCE + self.BULGE
+					then
 						self.targetPlayer = nil
 					end
 				end
@@ -122,7 +132,11 @@ local Pie = {
 
 				-- 次のオブジェクトの位置を計算
 				if self.velocity == nil then
-					self.nextPos = self:getPiePos(self.currentTargetPos, self.nextTargetPos, 1 - (self.boundingTick / self.BOUNDING_LENGTH))
+					self.nextPos = self:getPiePos(
+						self.currentTargetPos,
+						self.nextTargetPos,
+						1 - (self.boundingTick / self.BOUNDING_LENGTH)
+					)
 				else
 					self.nextPos = self.currentPos:copy():add(self.velocity)
 					self.velocity.y = math.max(self.velocity.y - 0.15, -0.49)
@@ -132,8 +146,13 @@ local Pie = {
 				local block = raycast:block(self.currentPos, self.nextPos, "COLLIDER", "ANY")
 				if not self.getIsAir(block) then
 					for _ = 1, 10 do
-						local offsetPos = vectors.vec3(math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125, math.random() * 0.25 - 0.125)
-						particles:newParticle("minecraft:item minecraft:pumpkin_pie", self.currentPos)
+						local offsetPos = vectors.vec3(
+							math.random() * 0.25 - 0.125,
+							math.random() * 0.25 - 0.125,
+							math.random() * 0.25 - 0.125
+						)
+						particles
+							:newParticle("minecraft:item minecraft:pumpkin_pie", self.currentPos)
 							:setVelocity(offsetPos)
 					end
 
@@ -147,23 +166,23 @@ local Pie = {
 					self.shouldDeinit = true
 				end
 				self.lifetime = self.lifetime - 1
-			end;
+			end,
 
 			---@param self Character24a.Pie
-			onRender = function (self, delta)
+			onRender = function(self, delta)
 				self.object:setPos(self.nextPos:copy():sub(self.currentPos):scale(delta):add(self.currentPos):scale(16))
-			end;
-		};
+			end,
+		}
 
 		return instance
-	end;
+	end,
 
 	---指定したブロックステートが空気ブロックに属するものかどうかを返す。
 	---@param block BlockState チェックするブロックステート
 	---@return boolean isAir 指定したブロックステートが空気ブロックに属するものかどうか。
-	getIsAir = function (block)
+	getIsAir = function(block)
 		return block ~= nil and block:isAir()
-	end;
+	end,
 
 	---地点Aから地点Bまでパイを投げ、放物線を描きながら飛んでいくときの、指定した進行度での速度を返す。
 	---@param self Character24a.Pie
@@ -180,20 +199,20 @@ local Pie = {
 		local y = linearY + arcY
 
 		return vectors.vec3(x, y, z)
-	end;
+	end,
 
 	---地点Aから地点Bまでを描く放物線上の点のうち、Y座標が最も大きくなる点のワールド座標を返す。
 	---@param self Character24a.Pie
 	---@param posA Vector3 地点Aのワールド位置
 	---@param posB Vector3 地点Bのワールド位置
 	---@return Vector3 pos 指定した地点Aと地点Bの放物線上で最もY座標が大きくなる点のワールド位置
-	getMaxHeightPos = function (self, posA, posB)
+	getMaxHeightPos = function(self, posA, posB)
 		local denominator = 8 * self.BULGE
 		local delta = 0.5 + ((posB.y - posA.y) / denominator)
 		delta = math.max(0, math.min(1, delta))
 
 		return self:getPiePos(posA, posB, delta)
-	end;
+	end,
 
 	---パイ投げの軌道上に当たり判定のあるブロックが存在するか返す。
 	---当たり判定のチェックは、①地点Aからパイの軌道の最高点、②パイの軌道の最高点から地点Bまでの二分割にして行う。
@@ -201,7 +220,7 @@ local Pie = {
 	---@param posA Vector3 地点Aのワールド位置
 	---@param posB Vector3 地点Bのワールド位置
 	---@return boolean isBlocking パイ投げの軌道上に当たり判定のあるブロックが存在するかどうか。
-	getIsBlockingPieArc = function (self, posA, posB)
+	getIsBlockingPieArc = function(self, posA, posB)
 		local block1 = raycast:block(posA, self:getMaxHeightPos(posA, posB), "COLLIDER", "ANY")
 		if not self.getIsAir(block1) then
 			return true
@@ -209,7 +228,7 @@ local Pie = {
 
 		local block2 = raycast:block(self:getMaxHeightPos(posA, posB), posB, "COLLIDER", "ANY")
 		return not self.getIsAir(block2)
-	end;
+	end,
 
 	---パイ投擲先のプレイヤーのインスタンスを返す。
 	---ターゲットとなるプレイヤーは以下の条件に合うプレイヤーのうち、パイから最寄りのプレイヤーが選ばれる。
@@ -219,7 +238,7 @@ local Pie = {
 	--- 4. 自分自身ではない。
 	---@param self Character24a.Pie
 	---@return Player|nil targetPlayer ターゲットとなるプレイヤーのインスタンス。条件に合うプレイヤーがいない場合はnilを返す。
-	getTargetPlayer = function (self)
+	getTargetPlayer = function(self)
 		local nearestPlayer = nil
 		local nearestDistance = self.MAX_PIE_DISTANCE
 		for name, instance in pairs(world:getPlayers()) do
@@ -246,7 +265,7 @@ local Pie = {
 		end
 
 		return nearestPlayer
-	end;
-};
+	end,
+}
 
-return Pie;
+return Pie

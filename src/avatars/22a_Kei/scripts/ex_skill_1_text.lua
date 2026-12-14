@@ -14,14 +14,14 @@ local ExSkill1Text = {
 		"for _, skirtModel in ipairs(BlueArchiveCharacter.skirt.skirtModels) do",
 		"models.models.action_wheel_gui.Gui.VersionDisplay:getTask(\"action_wheel.gui.version_display.l3\"):setText(Locale:getLocalizedText(\"action_wheel.gui.update_check.locale_version\"):format(self.localeVersion or \"v?.?.?\"))",
 		"if Gun.currentGunPosition == \"RIGHT\" or Gun.currentGunPosition == \"LEFT\" then",
-		"local isLeftHanded = player:isLeftHanded()"
-	};
+		"local isLeftHanded = player:isLeftHanded()",
+	},
 
 	---コンストラクタ
-    ---@param pos Vector3 オブジェクトをスポーンさせる位置
+	---@param pos Vector3 オブジェクトをスポーンさせる位置
 	---@param face integer テキストの向きを決定する値（1: 下面, 2: 上面, 3: 左面, 4: 右面）
 	---@return Character22a.ExSkill1Text
-	new = function (pos, face)
+	new = function(pos, face)
 		---@type Character22a.ExSkill1Text
 		local instance = MiscUtils.instantiate(Character22a_ExSkill1Text, SpawnObject)
 
@@ -32,7 +32,7 @@ local ExSkill1Text = {
 
 		instance.callbacks = {
 			---@param self Character22a.ExSkill1Text
-			onInit = function (self)
+			onInit = function(self)
 				local text = Character22a_ExSkill1Text.textList[math.random(#Character22a_ExSkill1Text.textList)]
 				self.object:setText(text)
 				self.currentPos.z = self.currentPos.z + client.getTextWidth(text) / 4
@@ -52,15 +52,15 @@ local ExSkill1Text = {
 					self.object:setRot(0, 90, 0)
 					self.object:setAlignment("RIGHT")
 				end
-			end;
+			end,
 
 			---@param self Character22a.ExSkill1Text
-			onDeinit = function (self)
+			onDeinit = function(self)
 				models.models.ex_skill_1.CyberArea:removeTask(self.uuid)
-			end;
+			end,
 
 			---@param self Character22a.ExSkill1Text
-			onTick = function (self)
+			onTick = function(self)
 				--オブジェクトの位置を強制更新
 				self.currentPos = self.nextPos:copy()
 				self.object:setPos(self.currentPos)
@@ -69,16 +69,16 @@ local ExSkill1Text = {
 				end
 
 				self.nextPos = self.currentPos:copy():add(0, 0, -2)
-			end;
+			end,
 
 			---@param self Character22a.ExSkill1Text
-			onRender = function (self, delta, context)
+			onRender = function(self, delta, context)
 				self.object:setPos(self.nextPos:copy():sub(self.currentPos):scale(delta):add(self.currentPos))
-			end;
+			end,
 		}
 
 		return instance
-	end;
+	end,
 }
 
 return ExSkill1Text
