@@ -68,7 +68,7 @@
 通常は2~3週間程を製作に要しますが、最近は多忙により更新が遅れています。
 括弧内のリンクをクリックすると対象のissueに移動でき、そこで進捗を確認できます。
 
-（現在作成中のアバターはありません。）
+- 阿慈谷 ヒフミ（レーシング）（[#208](https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/issues/208)）
 
 ### 作成予定
 
@@ -76,7 +76,6 @@
 上から順に作成予定です。
 これはあくまでも予定であり、順番が変更されたり作成を中止したりする可能性があります。
 
-- 阿慈谷 ヒフミ（レーシング）（[#208](https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/issues/208)）
 - 栗村 アイリ（[#214](https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/issues/214)）
 - 伊原木 ヨシミ（[#215](https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/issues/215)）
 - 杏山 カズサ（[#114](https://github.com/Gakuto1112/FiguraBlueArchiveCrafters/issues/114)）
