@@ -155,7 +155,29 @@ local BlueArchiveCharacter = {
 		isAltCostumeEnabled = false,
 	},
 
-	bubble = {},
+	bubble = {
+		callbacks = {
+			onPlay = function(_, type, duration)
+				if type == "GOOD" then
+					FaceParts:setEmotion("NORMAL", "NORMAL", "OPENED", duration, true)
+				elseif type == "HEART" then
+					FaceParts:setEmotion("CLOSED", "CLOSED", "OPENED", duration, true)
+				elseif type == "NOTE" then
+					FaceParts:setEmotion("NORMAL", "NORMAL", "SMILE", duration, true)
+				elseif type == "QUESTION" then
+					FaceParts:setEmotion("NORMAL", "NORMAL", "CLOSED", duration, true)
+				elseif type == "SWEAT" then
+					FaceParts:setEmotion("WORRY", "WORRY", "ANXIOUS", duration, true)
+				end
+			end,
+
+			onStop = function(_, _, forcedStop)
+				if forcedStop then
+					FaceParts:resetEmotion()
+				end
+			end,
+		},
+	},
 
 	headModel = {},
 
