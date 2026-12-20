@@ -935,11 +935,11 @@ local BlueArchiveCharacter = {
 		Character07b_WhaleFloat = require("scripts.whale_float")
 
 		---Exスキル1のパーティクルインスタンスのクラス
-		---@type ExSkill1Particle
+		---@type Character07b.ExSkill1WaveParticle
 		Character07b_ExSkill1WaveParticle = require("scripts.ex_skill_1_wave_particle")
 
 		---Exスキル1のパーティクルマネージャーのクラス
-		---@type ExSkill1ParticleManager
+		---@type Character07b.ExSkill1WaveParticleManager
 		Character07b_ExSkill1WaveParticleManager = require("scripts.ex_skill_1_wave_particle_manager")
 		Character07b_ExSkill1WaveParticleManager = Character07b_ExSkill1WaveParticleManager.new()
 

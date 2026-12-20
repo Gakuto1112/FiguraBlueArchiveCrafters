@@ -9,6 +9,7 @@
 ---@field package pos Vector3 オブジェクトのワールド位置
 ---@field package rot number オブジェクトのワールド方向
 ---@field package lifeTime integer このオブジェクトが破棄されるまでの残り時間
+---@field public callbacks Character16a.SpawnObject.CallbackSet
 ---@field public new fun(pos: Vector3, rot: number): Character16a.RailObject コンストラクター
 local RailObject = {
 	---コンストラクタ

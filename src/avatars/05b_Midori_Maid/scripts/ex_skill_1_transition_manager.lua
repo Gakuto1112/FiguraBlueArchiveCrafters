@@ -1,5 +1,5 @@
 ---@class Character05b.ExSkill1TransitionManager : SpawnObjectManager Exスキル1で使用するトランジション効果のマネージャークラス
----@field public getObject fun(self: Character05b.ExSkill1TransitionManager, pos: Vector2): ExSkill1TextObject トランジションスプライトのインスタンスを生成して返す
+---@field public getObject fun(self: Character05b.ExSkill1TransitionManager, pos: Vector2): Character05b.ExSkill1TransitionSprite トランジションスプライトのインスタンスを生成して返す
 ---@field public spawn fun(self:  Character05b.ExSkill1TransitionManager, pos: Vector2) トランジションスプライトを生成する
 ---@field public play fun(self: Character05b.ExSkill1TransitionManager) トランジションを再生する
 ---@field public stop fun(self: Character05b.ExSkill1TransitionManager) トランジションを停止する
