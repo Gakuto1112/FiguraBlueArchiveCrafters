@@ -91,29 +91,29 @@ local BlueArchiveCharacter = {
 	},
 
 	gun = {
-		scale = 1.2,
+		scale = 1.5,
 
 		gunPosition = {
-			hold = {},
+			hold = {
+				firstPersonPos = {
+					right = vectors.vec3(0.5, 1, -5),
+					left = vectors.vec3(0.5, 1, -5),
+				},
+
+				thirdPersonPos = {
+					right = vectors.vec3(-1.75, 0, -6),
+					left = vectors.vec3(1.75, 0, -6),
+				},
+			},
 
 			put = {
-				type = "BODY",
-
-				pos = {
-					right = vectors.vec3(4.5, -3, 4),
-					left = vectors.vec3(-4.5, -3, 4),
-				},
-
-				rot = {
-					right = vectors.vec3(-90, 0, 0),
-					left = vectors.vec3(-90, 0, 0),
-				},
+				type = "HIDDEN",
 			},
 		},
 
 		sound = {
-			name = "minecraft:entity.iron_golem.hurt",
-			pitch = 2,
+			name = "minecraft:entity.firework_rocket.blast",
+			pitch = 1,
 		},
 	},
 
