@@ -1,10 +1,42 @@
+---右目のテクスチャの列挙型
+---@alias Character19c.RightEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "INVERTED" # 反対側を見る目
+---| "WORRY" # 困った目
+---| "WORRY_CENTER" # 困りつつ少し反対側を見る目
+---| "UNEQUAL" # 不等号目
+---| "SURPRISED_INVERTED" # 驚きつつ反対側を見る目
+---| "NORMAL_CENTER" # 少し反対側を見る目
+
+---左目のテクスチャの列挙型
+---@alias Character19c.LeftEyeTextures
+---| "NORMAL" # 通常
+---| "SURPRISED" # 驚いた目（ダメージを受けたときなど）
+---| "TIRED" # 疲れた目（死亡アニメーションなど）
+---| "CLOSED" # 閉じた目（瞬き、睡眠中など）
+---| "WORRY" # 困った目
+---| "WORRY_CENTER" # 困りつつ少し反対側を見る目
+---| "UNEQUAL" # 不等号目
+---| "WORRY_INVERTED" # 困りつつ反対側を見る目
+
 ---口のテクスチャの列挙型
----@alias Character00a.MouthTextures
----| "PLUSHIE" # 頭ブロックモデル用の口(他の口に置換可)
+---@alias Character19c.MouthTextures
+---| "NORMAL" # 通常
+---| "ANXIOUS" # への口
+---| "O" # オーの形の口
+---| "SURPRISED" # あんぐり口
+---| "SMILE" # にっこり口
+---| "OPENED" # 開いた口
+---| "OPENED_SMALL" # 小さく開いた口
+---| "ANXIOUS_SMALL" # 小さいへの口
+---| "CLOSED" # 閉じた口
 
----@class (exact) Character00a : BlueArchiveCharacter キャラクターシート
+---@class (exact) Character19c : BlueArchiveCharacter キャラクターシート
 
----@type Character00a
+---@type Character19c
 local BlueArchiveCharacter = {
 	basic = {
 		avatarName = "00a_Base",
@@ -18,9 +50,15 @@ local BlueArchiveCharacter = {
 	faceParts = {
 		rightEye = {
 			NORMAL = vectors.vec2(0, 0), --必須
-			SURPRISED = vectors.vec2(1, 0), --必須
-			TIRED = vectors.vec2(2, 0), --必須
-			CLOSED = vectors.vec2(3, 0), --必須
+			SURPRISED = vectors.vec2(2, 0), --必須
+			TIRED = vectors.vec2(3, 0), --必須
+			CLOSED = vectors.vec2(4, 0), --必須
+			INVERTED = vectors.vec2(5, 0),
+			WORRY = vectors.vec2(6, 0),
+			WORRY_CENTER = vectors.vec2(8, 0),
+			UNEQUAL = vectors.vec2(10, 0),
+			SURPRISED_INVERTED = vectors.vec2(12, 0),
+			NORMAL_CENTER = vectors.vec2(13, 0),
 		},
 
 		leftEye = {
@@ -28,10 +66,21 @@ local BlueArchiveCharacter = {
 			SURPRISED = vectors.vec2(1, 0), --必須
 			TIRED = vectors.vec2(2, 0), --必須
 			CLOSED = vectors.vec2(3, 0), --必須
+			WORRY = vectors.vec2(6, 0),
+			WORRY_CENTER = vectors.vec2(8, 0),
+			UNEQUAL = vectors.vec2(9, 0),
+			WORRY_INVERTED = vectors.vec2(10, 0),
 		},
 
 		mouth = {
-			PLUSHIE = vectors.vec2(0, 0),
+			ANXIOUS = vectors.vec2(0, 0),
+			O = vectors.vec2(1, 0),
+			SURPRISED = vectors.vec2(2, 0),
+			SMILE = vectors.vec2(3, 0),
+			OPENED = vectors.vec2(4, 0),
+			OPENED_SMALL = vectors.vec2(5, 0),
+			ANXIOUS_SMALL = vectors.vec2(6, 0),
+			CLOSED = vectors.vec2(7, 0),
 		},
 	},
 
@@ -114,7 +163,7 @@ local BlueArchiveCharacter = {
 		emotion = {
 			rightEye = "NORMAL",
 			leftEye = "NORMAL",
-			mouth = "PLUSHIE",
+			mouth = "OPENED",
 		},
 	},
 
