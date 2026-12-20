@@ -129,7 +129,80 @@ local BlueArchiveCharacter = {
 	},
 
 	physics = {
-		physicData = {},
+		physicData = {
+			{
+				models = { ModelAlias.alias.avatar.body.Hairs.FrontHair },
+
+				x = {
+					vertical = {
+						min = 0,
+						neutral = 0,
+						max = 80,
+						sneakOffset = 30,
+
+						bodyX = {
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
+
+						bodyY = {
+							multiplayer = -80,
+							min = 0,
+							max = 80,
+						},
+
+						bodyRot = {
+							multiplayer = -0.05,
+							min = 0,
+							max = 80,
+						},
+					},
+
+					horizontal = {
+						min = 0,
+						neutral = 80,
+						max = 80,
+
+						bodyX = {
+							multiplayer = -160,
+							min = 0,
+							max = 80,
+						},
+					},
+				},
+			},
+
+			{
+				models = { ModelAlias.alias.avatar.body.Hairs.BackHair },
+
+				x = {
+					vertical = {
+						min = -80,
+						neutral = 0,
+						max = 0,
+
+						bodyX = {
+							multiplayer = -80,
+							min = -80,
+							max = 0,
+						},
+
+						bodyY = {
+							multiplayer = 80,
+							min = -80,
+							max = 0,
+						},
+
+						bodyRot = {
+							multiplayer = 0.05,
+							min = -80,
+							max = 0,
+						},
+					},
+				},
+			},
+		},
 	},
 
 	---初期化関数
