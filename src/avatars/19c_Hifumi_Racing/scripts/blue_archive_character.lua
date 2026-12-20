@@ -278,7 +278,36 @@ local BlueArchiveCharacter = {
 
 	---初期化関数
 	---この関数は消しても構わない。
-	init = function() end,
+	init = function()
+		events.ITEM_RENDER:register(function(item, mode)
+			if item.id:match("minecraft:.+_banner") then
+				if mode == "FIRST_PERSON_LEFT_HAND" then
+					models.models.ex_skill_1.Flag:setPos(-2, -22, 18)
+					models.models.ex_skill_1.Flag:setRot(70, 0, 0)
+				elseif mode == "FIRST_PERSON_RIGHT_HAND" then
+					models.models.ex_skill_1.Flag:setPos(2, -22, 18)
+					models.models.ex_skill_1.Flag:setRot(70, 0, 0)
+				elseif mode == "THIRD_PERSON_LEFT_HAND" then
+					models.models.ex_skill_1.Flag:setPos(0, -30, 18)
+					models.models.ex_skill_1.Flag:setRot(90, 0, 90)
+				elseif mode == "THIRD_PERSON_RIGHT_HAND" then
+					models.models.ex_skill_1.Flag:setPos(0, -30, 18)
+					models.models.ex_skill_1.Flag:setRot(90, 0, 90)
+				elseif mode == "HEAD" then
+					models.models.ex_skill_1.Flag:setPos(0, -22, 0)
+					models.models.ex_skill_1.Flag:setRot(0, 0, 0)
+				end
+
+				if mode == "HEAD" then
+					models.models.ex_skill_1.Flag:setScale(0.25, 0.25, 0.25)
+				else
+					models.models.ex_skill_1.Flag:setScale(1, 1, 1)
+				end
+
+				return models.models.ex_skill_1.Flag
+			end
+		end)
+	end,
 }
 
 return BlueArchiveCharacter
